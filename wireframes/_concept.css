@@ -1,5 +1,5 @@
 /* Шкіра «Вечірнє вікно» (урок 6) поверх каркаса _frame.css.
-   Підключають лише month*.html і outages*.html — решта екранів лишається сірим вайрфреймом.
+   Підключають усі екрани. Правила одного екрана — у шарі _concept-<екран>.css.
    Значення — переважно токени з concept/tokens.css. Правки дизайнера після перенесення мають і власні числа:
    кольори головної кнопки і ховера меню, радіуси 12 і 16 px, висоту 88 px. Список — concept.md, «Правки після перенесення».
    Шари правок зведено: один селектор — одне правило. Повтор лишається лише там, де між правилами важливий порядок.
@@ -730,10 +730,14 @@
    Кнопка з адресою: на всю ширину зони, висота 88 px, діагональний градієнт відтінків лампи */
 .wf-main button.wf-primary, .wf-button.wf-primary {
   color: var(--color-on-accent);
-  background-image: linear-gradient(180deg, rgba(255, 214, 102, .50), rgba(255, 214, 102, 0));
+  background-image: linear-gradient(180deg, rgba(255, 214, 102, .50), rgba(255, 214, 102, 0)), linear-gradient(180deg, var(--color-accent-hover), var(--color-accent));
   border: 0;
   outline-offset: 3px;
   box-shadow: 0 10px 30px -6px rgba(242, 110, 50, .55);
+}
+/* Звичайна головна кнопка: той самий жовтий шар поверх градієнта лампи. Раніше шар закривав градієнт, і кнопка була блідою */
+.wf-main button.wf-primary:hover, .wf-button.wf-primary:hover {
+  background-image: linear-gradient(180deg, rgba(255, 214, 102, .50), rgba(255, 214, 102, 0)), linear-gradient(180deg, var(--color-accent-hover), var(--color-accent-hover));
 }
 .wf-zone--primary > footer > .wf-button.wf-primary--addr {
   width: 100%;

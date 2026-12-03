@@ -1,0 +1,106 @@
+/* ── Історія (history*.html): записи за місяцями ──
+   Розділ шкіри «Вечірнє вікно». Підключають лише history*.html, після _concept.css.
+   Місяць — біла картка на склі головної картки. Плитки місяця — тоновані, як чип на склі.
+   Цифри — шрифт продукту для сум і показників, табличні. Значення — лише токени. */
+
+/* Зона записів у головній картці: без свого відступу, вміст на одній лінії із заголовком сторінки.
+   Кроків місяця тут немає, тому обрізка зони не потрібна. Без неї тінь головної кнопки не обрізається */
+.wf-mainbox > .wf-zone--hist { padding: 0; clip-path: none; }
+
+/* Список місяців: між картками — 12 px. Після тексту або дії — 24 px */
+.wf-zone--hist > .wf-hist { margin: 0; gap: var(--space-3); }
+.wf-zone--hist > :not(.wf-hist) + .wf-hist { margin-top: var(--space-5); }
+
+/* Картка місяця: біла, м'який кут, внутрішній відступ 24 px */
+.wf-hist__month {
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+
+/* Голова картки: назва місяця шрифтом продукту і статус */
+.wf-hist__month > header { gap: var(--space-3); }
+.wf-hist__month h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-tight);
+}
+
+/* Плитки місяця: тоновані, однієї висоти, між ними 8 px */
+.wf-hist__grid { gap: var(--space-2); }
+.wf-hist__tile {
+  flex: 1 1 0;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+
+/* Підпис плитки: іконка в білому кружку, як у плитках «Подати показники» */
+.wf-hist__tile h4 {
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+.wf-hist__tile h4 iconify-icon {
+  box-sizing: content-box;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-panel);
+  font-size: var(--icon-sm);
+}
+.wf-hist__tile h4 iconify-icon[icon="tabler:sun"] { color: var(--color-accent-ink); }
+.wf-hist__tile h4 iconify-icon[icon="tabler:moon"] { color: var(--color-off); }
+
+/* Значення: показники і дата — шрифт продукту, табличні цифри */
+.wf-hist__value {
+  display: flex;
+  align-items: baseline;
+  column-gap: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-tight);
+  font-variant-numeric: tabular-nums;
+}
+.wf-hist__value .wf-unit { font-size: var(--fs-xs); }
+.wf-hist__sub { font-size: var(--fs-sm); color: var(--color-text-muted); }
+
+/* Низ картки: дія і строк поруч */
+.wf-hist__month > footer { gap: var(--space-2) var(--space-3); }
+.wf-hist__month > footer > .wf-muted { font-size: var(--fs-sm); }
+
+/* Скелет картки: смуги на тонованих плитках темніші, щоб їх було видно */
+.wf-hist__tile .wf-skeleton { background: var(--color-line); }
+.wf-hist__month > header .wf-skeleton { height: var(--fs-lg); }
+
+/* Скелет кнопок у зоні довідки: смуги на одній лінії */
+.wf-zone > footer:has(> .wf-skeleton) { align-items: center; }
+.wf-zone > footer > .wf-skeleton { margin: 0; }
+
+/* Помилка: цифри для звірки — біла панель, як картка місяця, показники шрифтом продукту */
+.wf-zone--hist > .wf-dl {
+  margin: var(--space-3) 0;
+  padding: var(--space-4) var(--space-5);
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+.wf-zone--hist > .wf-dl dt { color: var(--color-text-muted); }
+.wf-zone--hist > .wf-dl dt iconify-icon { font-size: var(--icon-sm); }
+.wf-zone--hist > .wf-dl dt iconify-icon[icon="tabler:sun"] { color: var(--color-accent-ink); }
+.wf-zone--hist > .wf-dl dt iconify-icon[icon="tabler:moon"] { color: var(--color-off); }
+.wf-zone--hist > .wf-dl .wf-big {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.wf-zone--hist > .wf-dl .wf-big .wf-unit { margin-left: var(--space-1); font-size: var(--fs-xs); }

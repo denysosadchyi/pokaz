@@ -14,18 +14,25 @@
   <script src="../_nav/tree.js?v=202611260852"></script>
   <script src="../_nav/nav.js?v=202611260852" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../concept/tokens.css">
+  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="_concept-account.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
   <div class="device" data-url="pokaz.ua/month">
 
     <!-- Шапка: спільний компонент — назва продукту, перемикач особового рахунку, період, баланс -->
     <header class="wf-header">
-      <a class="wf-product" href="month.html"><span class="wf-logo" aria-hidden="true">лого</span>Показ</a>
+      <a class="wf-product" href="month.html"><img class="wf-wordmark wf-wordmark--lockup" src="../concept/img/logo-pokaz-lockup.svg" alt="Показ" width="125" height="32"></a>
       <div class="wf-user">
-        <span class="wf-avatar" aria-hidden="true">НК</span>
+        <img class="wf-avatar wf-avatar--photo" src="../concept/img/avatar-natalia.jpg" alt="" width="36" height="36">
         <span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
-        <button class="wf-icon-button" type="button" aria-label="Налаштування"><i data-lucide="settings" aria-hidden="true"></i></button>
+        <button class="wf-icon-button" type="button" aria-label="Налаштування"><iconify-icon icon="tabler:settings" aria-hidden="true"></iconify-icon></button>
       </div>
     </header>
 
@@ -33,10 +40,10 @@
     <aside class="wf-sidebar" aria-label="Навігація">
       <div class="wf-account">
         <a class="wf-switcher" href="month.html" aria-haspopup="menu" aria-expanded="true" aria-controls="account-menu">
-          <span>вул. Липова, 14, кв. 27, Київ</span>
-          <i data-lucide="chevrons-up-down" aria-hidden="true"></i>
+          <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
         </a>
-        <p class="wf-account__meta">Рахунок № 2600 418 375</p>
+        <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
         <!-- Меню перемикача: відкрите. Поверх сторінки, під кнопкою. -->
         <!-- Клік за межами меню закриває його: прозорий шар-посилання на month.html -->
         <a class="wf-menu-backdrop" href="month.html" aria-label="Закрити меню" tabindex="-1"></a>
@@ -44,37 +51,30 @@
           <p class="wf-menu__label">Ваші рахунки</p>
           <div class="wf-menu__row">
             <a class="wf-menu__item" role="menuitemradio" aria-checked="true" href="month.html">
-              <span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
+              <iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
             </a>
-            <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27"><i data-lucide="pencil" aria-hidden="true"></i></a>
+            <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27"><iconify-icon icon="tabler:pencil" aria-hidden="true"></iconify-icon></a>
           </div>
           <div class="wf-menu__row">
             <a class="wf-menu__item" role="menuitemradio" aria-checked="false" href="month.html">
-              <span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
+              <iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
             </a>
-            <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8"><i data-lucide="pencil" aria-hidden="true"></i></a>
+            <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8"><iconify-icon icon="tabler:pencil" aria-hidden="true"></iconify-icon></a>
           </div>
-          <a class="wf-button wf-menu__add" role="menuitem" href="add-account.html"><i data-lucide="plus" aria-hidden="true"></i>Додати рахунок</a>
+          <a class="wf-button wf-menu__add" role="menuitem" href="add-account.html"><iconify-icon icon="tabler:plus" aria-hidden="true"></iconify-icon>Додати рахунок</a>
         </div>
       </div>
       <nav class="wf-nav" aria-label="Головна навігація">
         <ul>
-          <li><a href="month.html" aria-current="page"><i data-lucide="calendar-check" aria-hidden="true"></i>Подати показники</a></li>
-          <li><a href="bill.html"><i data-lucide="wallet" aria-hidden="true"></i>Сплатити<span class="wf-nav__badge" aria-label="до сплати 1 185,84 ₴">1 185,84 ₴</span></a></li>
-          <li><a href="history.html"><i data-lucide="history" aria-hidden="true"></i>Історія</a></li>
-          <li><a href="outages.html"><i data-lucide="power-off" aria-hidden="true"></i><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Наступне: сьогодні 18:00–22:00</small></span></a></li>
+          <li><a href="month.html" aria-current="page"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a></li>
+          <li><a href="bill.html"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge" aria-label="до сплати 1 185,84 ₴">1 185,84 ₴</span></a></li>
+          <li><a href="history.html"><iconify-icon icon="tabler:history" aria-hidden="true"></iconify-icon>Історія</a></li>
+          <li><a href="outages.html"><iconify-icon icon="tabler:bolt-off" aria-hidden="true"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span class="wf-nav__day" role="img" aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30."><b class="wf-nav__now" style="left: 39.6%" data-t="09:30"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span class="wf-nav__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
         </ul>
       </nav>
     </aside>
 
     <main class="wf-main">
-      <div class="wf-page-head">
-        <h1>Подати показники</h1>
-        <p>Лічильник № 0172 5543 · двозонний</p>
-        <div class="wf-page-info">
-          <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-        </div>
-      </div>
 
       <div class="wf-layout">
         <div class="wf-work">
@@ -82,20 +82,28 @@
           <!-- Зона 1. Статус місяця і наступний крок. Сутність «Місяць»: період, вікно подачі, наступний крок і його дата.
                Jobs: M, R5 (подача — головна дія першого екрана [o4]), H3 (дата наступного кроку).
                Порядок: відповідь → що робити і до коли → дія → кроки місяця. -->
-          <section class="wf-zone wf-zone--primary" aria-labelledby="month-status">
-            <ol class="wf-steps" aria-label="Кроки місяця">
-              <li aria-current="step"><span class="wf-steps__icon"><i data-lucide="gauge" aria-hidden="true"></i></span><span>чекає показників<small>зараз · до 5 листопада</small></span></li>
-              <li><span class="wf-steps__icon"><i data-lucide="circle-check" aria-hidden="true"></i></span><span>показники прийнято<small>одразу, як подасте</small></span></li>
-              <li><span class="wf-steps__icon"><i data-lucide="receipt" aria-hidden="true"></i></span><span>нараховано<small>8 листопада</small></span></li>
-              <li><span class="wf-steps__icon"><i data-lucide="wallet" aria-hidden="true"></i></span><span>сплачено<small>коли сплатите</small></span></li>
-            </ol>
-            <h2 id="month-status"><small>Листопад 2026</small>Залишилося 3 дні</h2>
-            <p>Орієнтовну суму побачите одразу. Виправити показники можна до 5 листопада включно.</p>
-            <footer>
-              <a class="wf-button wf-primary" href="reading.html"><i data-lucide="gauge" aria-hidden="true"></i>Подати показники</a>
-              <span class="wf-muted">вул. Липова, 14, кв. 27</span>
-            </footer>
-          </section>
+          <div class="wf-mainbox">
+          <div class="wf-page-head">
+            <h1>Подати показники</h1>
+            <p>Лічильник № 0172 5543 · двозонний</p>
+            <div class="wf-page-info">
+              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+            </div>
+          </div>
+            <section class="wf-zone wf-zone--primary" aria-labelledby="month-status">
+              <ol class="wf-steps" aria-label="Кроки місяця">
+                <li aria-current="step"><span class="wf-steps__icon"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon></span><span>Чекає показників<small>зараз · до 5 листопада</small></span></li>
+                <li><span class="wf-steps__icon"><iconify-icon icon="tabler:circle-check" aria-hidden="true"></iconify-icon></span><span>Показники прийнято<small>одразу, як подасте</small></span></li>
+                <li><span class="wf-steps__icon"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon></span><span>Нараховано<small>8 листопада</small></span></li>
+                <li><span class="wf-steps__icon"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon></span><span>Сплачено<small>коли сплатите</small></span></li>
+              </ol>
+              <h2 id="month-status"><small><span class="wf-period"><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Листопад 2026</span></small>Залишилося 3 дні</h2>
+              <p>Орієнтовну суму побачите одразу. Виправити показники можна до 5 листопада включно.</p>
+              <footer>
+                <a class="wf-button wf-primary wf-primary--addr" href="reading.html"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+              </footer>
+            </section>
+          </div>
 
         </div>
 
@@ -106,23 +114,23 @@
                попередні показники (jobs E1, M) — плитка-шапка + дві плитки зон День / Ніч. -->
           <section class="wf-bento" aria-label="Сума і попередні показники">
             <article class="wf-tile wf-tile--balance" aria-labelledby="balance">
-              <h2 id="balance"><i data-lucide="wallet" aria-hidden="true"></i>До сплати за листопад</h2>
+              <h2 id="balance"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>До сплати за листопад</h2>
               <p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
               <span class="wf-status">до сплати</span>
               <p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
               <a class="wf-button wf-tile__btn" href="bill.html">Сплатити</a>
             </article>
             <article class="wf-tile wf-tile--prev" aria-labelledby="last-reading">
-              <h2 id="last-reading"><i data-lucide="gauge" aria-hidden="true"></i>Попередні показники <span class="wf-status">прийнято</span></h2>
+              <h2 id="last-reading"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Попередні показники <span class="wf-status wf-status--ok">прийнято</span></h2>
               <p class="wf-muted">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну</p>
               <a class="wf-button wf-tile__btn" href="history.html">Історія</a>
             </article>
             <article class="wf-tile wf-tile--day">
-              <h3><i data-lucide="sun" aria-hidden="true"></i>День</h3>
+              <h3><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h3>
               <p class="wf-tile__value">12 480<span class="wf-unit">кВт·год</span></p>
             </article>
             <article class="wf-tile wf-tile--night">
-              <h3><i data-lucide="moon" aria-hidden="true"></i>Ніч</h3>
+              <h3><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h3>
               <p class="wf-tile__value">5 236<span class="wf-unit">кВт·год</span></p>
             </article>
           </section>
@@ -139,6 +147,5 @@
       <p class="wf-flow">Переходи: адреса → <a href="month.html">month.html</a> цієї адреси · Додати адресу → <a href="add-account.html">add-account.html</a>.</p>
   </aside>
 
-  <script>addEventListener("DOMContentLoaded", () => window.lucide && lucide.createIcons());</script>
 </body>
 </html>

@@ -19,18 +19,25 @@
   <script src="../_nav/tree.js?v=202611260852"></script>
   <script src="../_nav/nav.js?v=202611260852" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../concept/tokens.css">
+  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="_concept-bill.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
   <div class="device" data-url="pokaz.ua/bill">
 
     <!-- Шапка: спільний компонент — назва продукту, перемикач особового рахунку, період, баланс -->
     <header class="wf-header">
-      <a class="wf-product" href="month.html"><span class="wf-logo" aria-hidden="true">лого</span>Показ</a>
+      <a class="wf-product" href="month.html"><img class="wf-wordmark wf-wordmark--lockup" src="../concept/img/logo-pokaz-lockup.svg" alt="Показ" width="125" height="32"></a>
       <div class="wf-user">
-        <span class="wf-avatar" aria-hidden="true">НК</span>
+        <img class="wf-avatar wf-avatar--photo" src="../concept/img/avatar-natalia.jpg" alt="" width="36" height="36">
         <span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
-        <button class="wf-icon-button" type="button" aria-label="Налаштування"><i data-lucide="settings" aria-hidden="true"></i></button>
+        <button class="wf-icon-button" type="button" aria-label="Налаштування"><iconify-icon icon="tabler:settings" aria-hidden="true"></iconify-icon></button>
       </div>
     </header>
 
@@ -38,38 +45,37 @@
     <aside class="wf-sidebar" aria-label="Навігація">
       <div class="wf-account">
         <a class="wf-switcher" href="account-menu.html" aria-haspopup="menu">
-          <span>вул. Липова, 14, кв. 27, Київ</span>
-          <i data-lucide="chevrons-up-down" aria-hidden="true"></i>
+          <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
         </a>
-        <p class="wf-account__meta">Рахунок № 2600 418 375</p>
+        <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
       </div>
       <nav class="wf-nav" aria-label="Головна навігація">
         <ul>
-          <li><a href="month.html"><i data-lucide="calendar-check" aria-hidden="true"></i>Подати показники</a></li>
-          <li><a href="bill.html" aria-current="page"><i data-lucide="wallet" aria-hidden="true"></i>Сплатити<span class="wf-nav__badge wf-nav__badge--wait" aria-label="до сплати: завантажуємо">…</span></a></li>
-          <li><a href="history.html"><i data-lucide="history" aria-hidden="true"></i>Історія</a></li>
-          <li><a href="outages.html"><i data-lucide="power-off" aria-hidden="true"></i><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Наступне: сьогодні 18:00–22:00</small></span></a></li>
+          <li><a href="month.html"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a></li>
+          <li><a href="bill.html" aria-current="page"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge wf-nav__badge--wait" aria-label="до сплати: завантажуємо">…</span></a></li>
+          <li><a href="history.html"><iconify-icon icon="tabler:history" aria-hidden="true"></iconify-icon>Історія</a></li>
+          <li><a href="outages.html"><iconify-icon icon="tabler:bolt-off" aria-hidden="true"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span class="wf-nav__day" role="img" aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30."><b class="wf-nav__now" style="left: 39.6%" data-t="09:30"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span class="wf-nav__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
         </ul>
       </nav>
     </aside>
 
     <main class="wf-main" aria-busy="true">
-      <div class="wf-page-head">
-        <h1>Сплатити</h1>
-        <div class="wf-page-info">
-          <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-        </div>
-      </div>
 
       <div class="wf-layout">
         <div class="wf-work">
 
           <!-- Зона 1. Оплата. Смуги на місці суми, полів і головної дії. Кнопки «Сплатити» ще немає. -->
+          <div class="wf-mainbox">
+          <div class="wf-page-head">
+            <h1>Сплатити</h1>
+            <div class="wf-page-info">
+              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+            </div>
+          </div>
           <section class="wf-zone wf-zone--primary" aria-labelledby="pay">
-            <h2 id="pay"><i data-lucide="wallet" aria-hidden="true"></i>До сплати за листопад</h2>
-            <figure class="wf-ph wf-ph--sm">
-              <figcaption>Ілюстрація: гаманець</figcaption>
-            </figure>
+            <h2 id="pay"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>До сплати за листопад</h2>
+            <figure class="cx-photo cx-photo--pulse"><img src="../concept/img/us-lamp.jpg" alt="" width="1200" height="1837"></figure>
             <p class="wf-muted" role="status">Завантажуємо суму…</p>
             <span class="wf-skeleton wf-skeleton--lg" style="width: 40%"></span>
             <div class="wf-fields">
@@ -82,13 +88,12 @@
             </footer>
             <span class="wf-skeleton" style="width: 70%"></span>
           </section>
+          </div>
 
           <!-- Зона 2. Розшифровка. Смуги на місці плиток. -->
           <section class="wf-zone" aria-labelledby="breakdown">
-            <h2 id="breakdown"><i data-lucide="receipt" aria-hidden="true"></i>З чого складається сума</h2>
-            <figure class="wf-ph wf-ph--sm">
-              <figcaption>Ілюстрація: індикатор завантаження</figcaption>
-            </figure>
+            <h2 id="breakdown"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>З чого складається сума</h2>
+            <span class="wf-skeleton wf-breakdown-bar" aria-hidden="true"></span>
             <div class="wf-stats">
               <span class="wf-stat"><span class="wf-skeleton" style="width: 96px"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 120px"></span></span>
               <span class="wf-stat"><span class="wf-skeleton" style="width: 96px"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 120px"></span></span>
@@ -103,10 +108,8 @@
 
           <!-- Зона 3. Основа нарахування. Смуги на місці цифр показників, дати і підпису. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="basis">
-            <h2 id="basis"><i data-lucide="gauge" aria-hidden="true"></i>Показники лічильника</h2>
-            <figure class="wf-ph wf-ph--sm">
-              <figcaption>Ілюстрація: цифри лічильника</figcaption>
-            </figure>
+            <h2 id="basis"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Показники лічильника</h2>
+            <figure class="cx-photo cx-photo--pulse"><img src="../concept/img/us-meter.jpg" alt="" width="1200" height="675"></figure>
             <span class="wf-skeleton wf-skeleton--lg" style="width: 60%"></span>
             <span class="wf-skeleton wf-skeleton--lg" style="width: 60%"></span>
             <span class="wf-skeleton" style="width: 80%"></span>
@@ -125,6 +128,5 @@
       <p class="wf-flow">Переходи flow: Розшифровка прийшла → <a href="bill.html">bill.html</a> · не прийшла → <a href="bill-error.html">bill-error.html</a>.</p>
   </aside>
 
-  <script>addEventListener("DOMContentLoaded", () => window.lucide && lucide.createIcons());</script>
 </body>
 </html>

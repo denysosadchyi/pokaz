@@ -1,0 +1,229 @@
+/* ── Подати показники: reading*.html ──
+   Шкіра екрана форми поверх _concept.css. Два шляхи (фото і ручний ввід) — дві білі картки на склі головного блоку.
+   Між картками — коло «або». Значення — лише токени. Нові значення — у concept/tokens.css. */
+
+/* Лічильник: підпис над двома шляхами, без рамки */
+.wf-main .cx-meter { margin: var(--space-5) 0 0; padding: 0; border: 0; min-width: 0; }
+
+/* Зона форми в головному блоці — без своїх полів: текст на одній вертикалі із заголовком екрана */
+.wf-mainbox > .wf-zone--primary:has(.cx-meter, .cx-accepted) { padding: 0; }
+.cx-meter > legend {
+  display: flex; align-items: center; gap: var(--space-2);
+  margin-bottom: var(--space-3); padding: 0;
+  font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cx-meter > legend iconify-icon { font-size: var(--icon-sm); color: var(--color-icon); }
+
+/* Два шляхи — білі картки. Лінії між ними немає. «Або» — біле коло на межі карток */
+.cx-ways { align-items: stretch; column-gap: var(--space-7); }
+.cx-ways > div, .cx-accepted > article {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-inner);
+  background: var(--color-panel);
+}
+.cx-ways > div > *, .cx-accepted > article > * { margin: 0; }
+.cx-ways > :last-child::before { display: none; }
+.cx-ways > :last-child::after {
+  z-index: 1;
+  display: grid; place-items: center;
+  width: var(--size-touch); height: var(--size-touch); padding: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-chip);
+  color: var(--color-text-muted); font-size: var(--fs-xs); font-weight: var(--weight-medium);
+}
+
+/* Назва шляху: іконка в теплому колі */
+.cx-ways h3 { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-lg); font-weight: var(--weight-semibold); }
+.cx-ways h3 iconify-icon {
+  box-sizing: content-box; padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--bg-tint-1);
+  color: var(--color-accent-ink); font-size: var(--icon-sm);
+}
+.cx-ways .wf-muted { font-size: var(--fs-sm); }
+.cx-ways > div > .wf-button { margin-top: auto; }
+
+/* Поля показників: великі табличні цифри, межа як у вторинної кнопки */
+/* Поля День і Ніч — у спільних рядках (subgrid): мітка, поле і підпис стоять на одній лінії, навіть коли мітка в два рядки */
+.cx-ways .wf-pair { width: 100%; grid-template-rows: auto auto auto; column-gap: var(--space-4); row-gap: var(--space-2); }
+.cx-ways .wf-field { grid-row: span 3; grid-template-rows: subgrid; gap: var(--space-2); align-items: end; }
+.cx-ways .wf-field > small { align-self: start; }
+.cx-ways .wf-field > label, .cx-ways .wf-field > span:first-child {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 0;
+  font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text);
+}
+.cx-ways .wf-field input {
+  width: 100%; min-height: var(--control-h-lg); padding: 0 var(--space-4);
+  border: 0; border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong);
+  background: var(--color-panel); color: var(--color-text);
+  font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums;
+}
+.cx-ways .wf-field input:hover { box-shadow: inset 0 0 0 var(--border-control) var(--color-text-muted); }
+.cx-ways .wf-field small { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.cx-ways .wf-after-fields { margin-top: var(--space-1); }
+
+/* День — колір лампи, ніч — вечірній синій. Як у плитках month */
+.cx-ways iconify-icon[icon="tabler:sun"], .cx-accepted iconify-icon[icon="tabler:sun"] { color: var(--color-accent-ink); }
+.cx-ways iconify-icon[icon="tabler:moon"], .cx-accepted iconify-icon[icon="tabler:moon"] { color: var(--color-off); }
+
+/* Скелетон поля: та сама форма, що в поля. Світло повільно йде зліва направо */
+.cx-ways .wf-skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--color-surface-2) 30%, var(--color-line) 50%, var(--color-surface-2) 70%) 0 0 / 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cx-ways .wf-skeleton { animation: cx-shimmer 1.6s ease-in-out infinite; }
+  .wf-main iconify-icon[icon="tabler:loader-2"] { animation: cx-spin 1.2s linear infinite; }
+}
+@keyframes cx-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes cx-spin { to { transform: rotate(1turn); } }
+
+/* Фото лічильника. Рамка видошукача стоїть навколо цифр: тут ми читаємо показники.
+   Фото 16:9, тому рамка тримається на цифрах за будь-якої ширини */
+.cx-shot {
+  position: relative; width: 100%; margin: 0; overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+.cx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cx-shot::after {
+  content: ""; position: absolute; inset: 33% 25% 39%; pointer-events: none;
+  border: var(--border-control) solid var(--color-accent-ink);
+  border-radius: var(--radius-xs);
+}
+/* Знак стану фото: у лівому верхньому куті */
+.cx-shot__badge {
+  position: absolute; top: var(--space-3); left: var(--space-3);
+  display: grid; place-items: center;
+  width: var(--size-avatar); height: var(--size-avatar);
+  border-radius: var(--radius-pill);
+  background: var(--color-panel);
+}
+.cx-shot__badge iconify-icon { font-size: var(--icon-sm); }
+/* Нечітке фото: розмиття і рамка кольору троянди */
+.cx-shot--blur img { filter: blur(var(--space-1)); transform: scale(1.04); }
+.cx-shot--blur::after { border-color: var(--color-error-text); }
+.cx-shot--blur .cx-shot__badge { background: var(--color-error-bg); }
+.cx-shot--blur .cx-shot__badge iconify-icon { color: var(--color-error-text); }
+/* Прийняте фото: рамка і знак тихого зеленого */
+.cx-shot--ok::after { border-color: var(--color-success-text); }
+.cx-shot--ok .cx-shot__badge { background: var(--color-success-bg); }
+.cx-shot--ok .cx-shot__badge iconify-icon { color: var(--color-success-text); }
+/* Розпізнавання: лінія сканера йде по цифрах вниз і вгору */
+.cx-shot--scan::before {
+  content: ""; position: absolute; z-index: 1; left: 25%; right: 25%; top: 47%; height: var(--chart-now);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-ink);
+  box-shadow: var(--shadow-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cx-shot--scan::before { animation: cx-scan 1.6s ease-in-out infinite alternate; }
+}
+@keyframes cx-scan { from { top: 34%; } to { top: 60%; } }
+
+/* Значок стану в рядку з текстом: коло з тонованим фоном */
+.wf-media > .cx-badge {
+  width: calc(var(--size-step) * 2); margin: 0;
+  border-radius: var(--radius-pill);
+}
+.wf-media > .cx-badge iconify-icon { font-size: var(--fs-2xl); }
+.wf-media { align-items: center; }
+.wf-media p { margin: 0; }
+.cx-badge--accent { background: var(--glow-lamp), var(--color-panel); }
+.cx-badge--accent iconify-icon { color: var(--color-accent-ink); }
+.cx-badge--ok { background: var(--color-success-bg); }
+.cx-badge--ok iconify-icon { color: var(--color-success-text); }
+.cx-badge--error { background: var(--color-error-bg); }
+.cx-badge--error iconify-icon { color: var(--color-error-text); }
+
+/* Помилка: знак у рядку повідомлення — колір троянди */
+.wf-zone[role="alert"] .wf-hero iconify-icon { color: var(--color-error-text); font-size: var(--icon-md); }
+.wf-zone[role="alert"] .wf-media .wf-hero { margin: 0 0 var(--space-2); }
+/* Прийнято: знак у заголовку — тихий зелений */
+.wf-zone--primary[role="status"] > h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.wf-zone--primary[role="status"] > h2 > iconify-icon { color: var(--color-success-text); }
+
+/* Примітка під формою: іконка зліва від тексту */
+.wf-zone--primary > form + .wf-muted { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-4); font-size: var(--fs-sm); }
+.wf-zone--primary > form + .wf-muted iconify-icon { font-size: var(--icon-sm); color: var(--color-icon); }
+
+/* Головна кнопка форми — колір лампи, як «Подати показники» на month. Текст темний: контраст AA */
+.wf-main .wf-button.wf-primary.cx-submit, .wf-main button.wf-primary.cx-submit {
+  min-height: var(--control-h-lg);
+  background: var(--lamp-top), linear-gradient(135deg, var(--color-accent-hover), var(--color-accent));
+  color: var(--color-on-accent);
+  font-size: var(--fs-lg);
+}
+.wf-main .wf-button.wf-primary.cx-submit:hover { background: var(--lamp-top), var(--color-accent-hover); }
+.wf-main .cx-submit iconify-icon { color: currentColor; }
+
+/* Календар вікна подачі: листопад 2026, тиждень з понеділка. 1–5 — вікно, сьогодні — колір лампи */
+.cx-cal {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--chart-gap);
+  width: 100%; max-width: var(--cal-w); margin: 0 0 var(--space-4);
+  font-size: var(--fs-xs); line-height: 1; color: var(--color-text-muted); font-variant-numeric: tabular-nums;
+}
+.cx-cal span { display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: var(--radius-pill); }
+.cx-cal .is-window { background: var(--bg-tint-1); color: var(--color-text); font-weight: var(--weight-medium); }
+.cx-cal .is-today { background: var(--lamp-top), linear-gradient(135deg, var(--color-accent-hover), var(--color-accent)); color: var(--color-on-accent); }
+.cx-cal .is-done { background: var(--color-success-bg); color: var(--color-success-text); }
+.cx-cal .is-bill { box-shadow: inset 0 0 0 var(--border-control) var(--color-accent-ink); color: var(--color-text); font-weight: var(--weight-medium); }
+
+/* Зона довідки з календарем: календар зліва, список справа */
+.wf-context .wf-zone:has(> .cx-cal) {
+  display: grid; grid-template-columns: var(--cal-w) minmax(0, 1fr);
+  align-items: center; column-gap: var(--space-6);
+}
+.wf-context .wf-zone:has(> .cx-cal) > h2 { grid-column: 1 / -1; }
+.wf-context .wf-zone > .cx-cal { margin: 0; }
+
+/* Статус розпізнавання: іконка і текст в одному рядку */
+.cx-ways [role="status"] { display: flex; align-items: center; gap: var(--space-2); }
+.cx-ways [role="status"] iconify-icon { font-size: var(--icon-sm); color: var(--color-accent-ink); }
+
+/* Показники прийнято: картка цифр і фото поруч */
+.cx-accepted { align-items: stretch; }
+.cx-accepted > .cx-shot { align-self: center; border-radius: var(--radius-inner); }
+.cx-accepted h3 { font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+.cx-accepted .wf-dl { width: 100%; align-items: baseline; gap: var(--space-2) var(--space-5); }
+.cx-accepted .wf-dl dt { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); color: var(--color-text); }
+.cx-accepted .wf-dl dt iconify-icon { font-size: var(--icon-sm); }
+.cx-accepted .wf-dl dd.wf-big {
+  display: flex; align-items: baseline; gap: var(--space-1);
+  font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums;
+}
+.cx-accepted .wf-dl dd .wf-unit { font-size: var(--fs-xs); }
+.cx-accepted .wf-hero { align-items: center; font-variant-numeric: tabular-nums; }
+.cx-accepted .wf-dl + h3 { padding-top: var(--space-3); border-top: var(--border-hair) solid var(--color-line); width: 100%; }
+
+/* З чого складається сума: таблиця — біла картка, цифри табличні і праворуч */
+.cx-calc {
+  border-collapse: separate; border-spacing: 0; overflow: hidden;
+  margin-top: var(--space-5);
+  border-radius: var(--radius-inner);
+  background: var(--color-panel);
+  font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
+}
+.cx-calc caption { padding: 0 0 var(--space-2); font-size: var(--fs-sm); font-weight: var(--weight-medium); }
+.wf-main .cx-calc th, .wf-main .cx-calc td { padding: var(--space-3) var(--space-4); border-bottom: var(--border-hair) solid var(--color-line); }
+.wf-main .cx-calc thead th { font-size: var(--fs-xs); font-weight: var(--weight-medium); color: var(--color-text-muted); background: var(--color-surface-2); }
+.wf-main .cx-calc tbody th { font-size: var(--fs-sm); font-weight: var(--weight-regular); color: var(--color-text); }
+.wf-main .cx-calc tfoot th, .wf-main .cx-calc tfoot td { border-bottom: 0; font-size: var(--fs-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.cx-calc + .wf-muted { margin-top: var(--space-3); font-size: var(--fs-sm); }
+
+/* Вузька робоча колонка: шляхи один під одним, коло «або» між ними */
+@media (max-width: 960px) {
+  .cx-ways, .cx-accepted { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
+  .cx-ways > :last-child::after { left: 50%; top: calc(var(--space-7) / -2); }
+  .wf-context .wf-zone:has(> .cx-cal) { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
+}
+
+/* Число в тексті не рветься на два рядки: «12 480» */
+.cx-num { white-space: nowrap; font-variant-numeric: tabular-nums; }

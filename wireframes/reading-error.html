@@ -24,18 +24,25 @@
   <script src="../_nav/tree.js?v=202611260852"></script>
   <script src="../_nav/nav.js?v=202611260852" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../concept/tokens.css">
+  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="_concept-reading.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
   <div class="device" data-url="pokaz.ua/reading">
 
     <!-- Шапка: спільний компонент — назва продукту, перемикач особового рахунку, період, баланс -->
     <header class="wf-header">
-      <a class="wf-product" href="month.html"><span class="wf-logo" aria-hidden="true">лого</span>Показ</a>
+      <a class="wf-product" href="month.html"><img class="wf-wordmark wf-wordmark--lockup" src="../concept/img/logo-pokaz-lockup.svg" alt="Показ" width="125" height="32"></a>
       <div class="wf-user">
-        <span class="wf-avatar" aria-hidden="true">НК</span>
+        <img class="wf-avatar wf-avatar--photo" src="../concept/img/avatar-natalia.jpg" alt="" width="36" height="36">
         <span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
-        <button class="wf-icon-button" type="button" aria-label="Налаштування"><i data-lucide="settings" aria-hidden="true"></i></button>
+        <button class="wf-icon-button" type="button" aria-label="Налаштування"><iconify-icon icon="tabler:settings" aria-hidden="true"></iconify-icon></button>
       </div>
     </header>
 
@@ -44,29 +51,22 @@
     <aside class="wf-sidebar" aria-label="Навігація">
       <div class="wf-account">
         <button class="wf-switcher" type="button" aria-haspopup="menu" disabled>
-          <span>вул. Липова, 14, кв. 27, Київ</span>
-          <i data-lucide="chevrons-up-down" aria-hidden="true"></i>
+          <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
         </button>
-        <p class="wf-account__meta">Рахунок № 2600 418 375</p>
+        <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
       </div>
       <nav class="wf-nav" aria-label="Головна навігація">
         <ul>
-          <li><a href="month.html"><i data-lucide="calendar-check" aria-hidden="true"></i>Подати показники</a></li>
-          <li><a href="bill.html"><i data-lucide="wallet" aria-hidden="true"></i>Сплатити<span class="wf-nav__badge" aria-label="до сплати 1 185,84 ₴">1 185,84 ₴</span></a></li>
-          <li><a href="history.html"><i data-lucide="history" aria-hidden="true"></i>Історія</a></li>
-          <li><a href="outages.html"><i data-lucide="power-off" aria-hidden="true"></i><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Наступне: сьогодні 18:00–22:00</small></span></a></li>
+          <li><a href="month.html"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a></li>
+          <li><a href="bill.html"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge" aria-label="до сплати 1 185,84 ₴">1 185,84 ₴</span></a></li>
+          <li><a href="history.html"><iconify-icon icon="tabler:history" aria-hidden="true"></iconify-icon>Історія</a></li>
+          <li><a href="outages.html"><iconify-icon icon="tabler:bolt-off" aria-hidden="true"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span class="wf-nav__day" role="img" aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30."><b class="wf-nav__now" style="left: 39.6%" data-t="09:30"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span class="wf-nav__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
         </ul>
       </nav>
     </aside>
 
     <main class="wf-main">
-      <div class="wf-page-head">
-        <h1>Подати показники</h1>
-        <p>За фото або вручну</p>
-        <div class="wf-page-info">
-          <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-        </div>
-      </div>
 
       <div class="wf-layout">
         <div class="wf-work">
@@ -74,43 +74,47 @@
           <!-- Зона 1. Показники лічильника: повідомлення про нечітке фото, фото і ручні поля, попередні показники біля полів, головна дія.
                Сутності «Лічильник» і «Показники». Jobs: M, R1, R4, R5, R6, R7, E1, E4, H4 [?].
                Порядок: відповідь → що сталося і що робити → поля → дія. -->
+          <div class="wf-mainbox">
+          <div class="wf-page-head">
+            <h1>Подати показники</h1>
+            <p>За фото або вручну</p>
+            <div class="wf-page-info">
+              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+            </div>
+          </div>
           <section class="wf-zone wf-zone--primary" aria-labelledby="reading-meter" role="alert">
             <h2 id="reading-meter">Листопад 2026: <span class="wf-status">чекає показників</span></h2>
             <div class="wf-media">
-              <figure class="wf-ph wf-ph--sm">
-                <figcaption>Ілюстрація: нечітке фото лічильника</figcaption>
-              </figure>
+              <span class="cx-badge cx-badge--error" aria-hidden="true"><iconify-icon icon="tabler:photo-x"></iconify-icon></span>
               <div>
-                <p class="wf-hero"><i data-lucide="circle-alert" aria-hidden="true"></i><span class="wf-big">Не вдалося розпізнати цифри</span></p>
+                <p class="wf-hero"><iconify-icon icon="tabler:alert-circle" aria-hidden="true"></iconify-icon><span class="wf-big">Не вдалося розпізнати цифри</span></p>
                 <p>Фото нечітке. Зробіть нове або введіть цифри вручну. Попередні показники збережено.</p>
               </div>
             </div>
             <form id="reading-form">
-              <fieldset>
-                <legend>Лічильник № 0172 5543 · двозонний</legend>
+              <fieldset class="cx-meter">
+                <legend><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Лічильник № 0172 5543 · двозонний</legend>
                 <!-- Два рівноправні шляхи (бриф, рішення 2): фото і ручний ввід. Колонки однакової ширини. -->
-                <div class="wf-cols wf-cols--even wf-cols--or">
+                <div class="wf-cols wf-cols--even wf-cols--or cx-ways">
                   <div>
-                    <h3>За фото</h3>
-                    <figure class="wf-ph" style="min-height: 140px">
-                      <figcaption>Ваше фото: цифри нечіткі</figcaption>
-                    </figure>
+                    <h3><iconify-icon icon="tabler:camera" aria-hidden="true"></iconify-icon>За фото</h3>
+                    <figure class="cx-shot cx-shot--blur"><img src="../concept/img/us-meter.jpg" alt="Ваше фото: цифри нечіткі" width="1200" height="675"><span class="cx-shot__badge" aria-hidden="true"><iconify-icon icon="tabler:blur"></iconify-icon></span></figure>
                     <p class="wf-muted">Підійдіть ближче: цифри в кадрі, без відблиску.</p>
-                    <a class="wf-button" href="reading-loading.html"><i data-lucide="rotate-cw" aria-hidden="true"></i>Зробити нове фото</a>
+                    <a class="wf-button" href="reading-loading.html"><iconify-icon icon="tabler:refresh" aria-hidden="true"></iconify-icon>Зробити нове фото</a>
                   </div>
                   <div>
-                    <h3>Вручну</h3>
+                    <h3><iconify-icon icon="tabler:keyboard" aria-hidden="true"></iconify-icon>Вручну</h3>
                     <p class="wf-muted">Цифри до коми, як на лічильнику.</p>
                     <div class="wf-pair">
                       <div class="wf-field">
-                        <label for="reading-day"><i data-lucide="sun" aria-hidden="true"></i>День, кВт·год</label>
+                        <label for="reading-day"><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День, кВт·год</label>
                         <input id="reading-day" name="day" inputmode="numeric" autocomplete="off" aria-describedby="reading-day-prev" autofocus>
-                        <small id="reading-day-prev" class="wf-muted">Попередні: 12 480</small>
+                        <small id="reading-day-prev" class="wf-muted">Попередні: <span class="cx-num">12 480</span></small>
                       </div>
                       <div class="wf-field">
-                        <label for="reading-night"><i data-lucide="moon" aria-hidden="true"></i>Ніч, кВт·год</label>
+                        <label for="reading-night"><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч, кВт·год</label>
                         <input id="reading-night" name="night" inputmode="numeric" autocomplete="off" aria-describedby="reading-night-prev">
-                        <small id="reading-night-prev" class="wf-muted">Попередні: 5 236</small>
+                        <small id="reading-night-prev" class="wf-muted">Попередні: <span class="cx-num">5 236</span></small>
                       </div>
                     </div>
                     <p class="wf-muted wf-after-fields">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну. Нові показники не можуть бути меншими за попередні.</p>
@@ -119,10 +123,11 @@
               </fieldset>
             </form>
             <footer>
-              <a class="wf-button wf-primary" href="reading-success.html"><i data-lucide="send" aria-hidden="true"></i>Подати показники</a>
+              <a class="wf-button wf-primary cx-submit" href="reading-success.html"><iconify-icon icon="tabler:send" aria-hidden="true"></iconify-icon>Подати показники</a>
               <span class="wf-muted">для вул. Липова, 14, кв. 27</span>
             </footer>
           </section>
+          </div>
 
         </div>
 
@@ -130,10 +135,8 @@
 
           <!-- Зона 2. Строки: вікно подачі, виправлення, нарахування за середнім. Jobs: R2, R5, E2. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="reading-dates">
-            <h2 id="reading-dates"><i data-lucide="calendar" aria-hidden="true"></i>Строки</h2>
-            <figure class="wf-ph wf-ph--sm">
-              <figcaption>Ілюстрація: календар з вікном подачі</figcaption>
-            </figure>
+            <h2 id="reading-dates"><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Строки</h2>
+            <div class="cx-cal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span class="is-window">1</span><span class="is-window">2</span><span class="is-window is-today">3</span><span class="is-window">4</span><span class="is-window">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div>
             <ul class="wf-list">
               <li>Помилилися — виправте самі до 5 листопада включно.</li>
               <li>Не подали до 5 листопада — нарахуємо за середнім споживанням.</li>
@@ -156,6 +159,5 @@
     </ol>
   </aside>
 
-  <script>addEventListener("DOMContentLoaded", () => window.lucide && lucide.createIcons());</script>
 </body>
 </html>
