@@ -51,7 +51,8 @@
 .wf-mainbox .wf-media > div > * { margin: 0; }
 .wf-mainbox .wf-media > div > * + * { margin-top: var(--space-3); }
 
-/* Термін у стані: Fixel Display, як число на month.html. Іконка помилки — троянда */
+/* Термін у стані: Fixel Display, як число на month.html. Іконка помилки — троянда.
+   role="alert" стоїть на тексті помилки, а не на зоні. Так заголовок форми лишається нейтральним */
 .wf-mainbox .wf-hero { margin: 0; align-items: center; }
 .wf-mainbox .wf-hero .wf-big,
 .wf-mainbox .wf-hero .wf-big:not(:has(.wf-unit)) {
@@ -61,7 +62,7 @@
   letter-spacing: var(--tracking-display);
   line-height: var(--lh-tight);
 }
-.wf-zone[role="alert"] .wf-hero > iconify-icon { font-size: var(--icon-md); color: var(--color-error-text); }
+.wf-zone [role="alert"] .wf-hero > iconify-icon { font-size: var(--icon-md); color: var(--color-error-text); }
 
 /* Успіх: галочка в заголовку — тихий зелений; статус «підключено» — зелена пілюля */
 .wf-zone--primary[role="status"] > h2 { display: flex; align-items: center; gap: var(--space-2); }
@@ -83,7 +84,8 @@
 .wf-context .wf-list li { display: list-item; }
 .wf-context .wf-list li::marker { color: var(--color-accent-ink); }
 
-/* Схема платіжки: аркуш, угорі праворуч — номер рахунку кольору лампи. Під ним рядки і сума */
+/* Схема платіжки: аркуш, угорі праворуч — номер рахунку кольору лампи. Під ним рядки і сума.
+   Аркуш рівний, без повороту: так він не виходить за межі колонки */
 .cx-bill {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -94,7 +96,6 @@
   border-radius: var(--radius-sm);
   background: var(--color-panel);
   box-shadow: var(--shadow-float);
-  transform: rotate(-4deg);
 }
 .cx-bill > * { display: block; height: var(--space-1); border-radius: var(--radius-pill); background: var(--color-line); }
 .cx-bill__logo { width: 60%; height: var(--space-3); border-radius: var(--radius-xs); background: var(--color-surface-2); }
@@ -136,8 +137,9 @@
 .wf-sidebar .wf-switcher[disabled] { cursor: default; }
 .wf-sidebar .wf-switcher[disabled] > iconify-icon:last-child { opacity: .5; }
 
-/* ── Меню перемикача: біла картка над сторінкою, як ліва панель. Кут 24 px, поле 8 px, рядок 16 px = 24 − 8 ── */
-.wf-sidebar .wf-switcher[aria-expanded="true"] > iconify-icon:last-child { transform: rotate(180deg); }
+/* ── Меню перемикача: біла картка над сторінкою, як ліва панель. Кут 24 px, поле 8 px, рядок 16 px = 24 − 8.
+   Поточний рахунок позначає aria-current="true" (меню — група посилань, без role="menu") ── */
+/* Стрілка перемикача — вправо: меню відкривається поп-апом по центру, а не списком униз. Тому стрілка не обертається */
 .wf-menu {
   top: calc(100% + var(--space-2));
   width: max-content;
@@ -158,7 +160,7 @@
 }
 .wf-menu__row { gap: 0; border-radius: var(--radius-md); }
 .wf-menu__row:hover { background: var(--color-surface-2); }
-.wf-menu__row:has([aria-checked="true"]) { background: var(--color-surface-2); }
+.wf-menu__row:has([aria-current="true"]) { background: var(--color-surface-2); }
 .wf-menu__item {
   gap: var(--space-3);
   min-height: var(--size-touch);
@@ -170,7 +172,7 @@
 }
 .wf-menu__item > span { gap: var(--space-1); }
 .wf-menu__item small { font-size: var(--fs-2xs); font-weight: var(--weight-regular); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
-.wf-menu__item[aria-checked="true"] { font-weight: var(--weight-medium); }
+.wf-menu__item[aria-current="true"] { background: none; font-weight: var(--weight-medium); }
 
 /* Пін адреси — у білому кружку, як іконки плиток. Поточна адреса — пін кольору лампи */
 .wf-menu__item > iconify-icon {
@@ -182,7 +184,7 @@
   color: var(--color-icon);
   box-shadow: var(--shadow-icon);
 }
-.wf-menu__item[aria-checked="true"] > iconify-icon { color: var(--color-accent-ink); }
+.wf-menu__item[aria-current="true"] > iconify-icon { color: var(--color-accent-ink); }
 
 .wf-menu__edit {
   width: var(--size-touch);
@@ -200,3 +202,14 @@
   font-size: var(--fs-sm);
   text-decoration: none;
 }
+
+/* ── Меню перемикача — поп-ап по центру екрана, як поп-апи карток (рішення дизайнера).
+   Затемнення — те саме, що під поп-апом картки. Клік по затемненню закриває меню ── */
+.wf-modal--menu { align-items: center; padding: var(--space-5) var(--space-4); background: var(--color-scrim); }
+.wf-modal--menu .wf-menu-backdrop { position: absolute; inset: 0; z-index: 0; }
+.wf-modal--menu .wf-menu { position: relative; z-index: 1; top: auto; left: auto; width: min(480px, 100%); padding: var(--space-3); }
+/* Заголовок поп-апу — як у поп-апах карток: назва шрифтом продукту і кнопка «Закрити» праворуч */
+.wf-modal--menu .wf-menu__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-1) var(--space-1) var(--space-2) var(--space-3); }
+.wf-modal--menu .wf-menu__label { margin: 0; padding: 0; font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-display); color: var(--color-text); }
+.wf-modal--menu .wf-icon-button { background: var(--color-surface-2); border-radius: var(--radius-pill); }
+.wf-modal--menu .wf-icon-button:hover { background: var(--color-line); }

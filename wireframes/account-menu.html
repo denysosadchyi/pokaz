@@ -39,30 +39,11 @@
     <!-- Перемикач особового рахунку — у шапці. Сайдбар: глобальна навігація (sitemap.md, «Навігація») -->
     <aside class="wf-sidebar" aria-label="Навігація">
       <div class="wf-account">
-        <a class="wf-switcher" href="month.html" aria-haspopup="menu" aria-expanded="true" aria-controls="account-menu">
+        <a class="wf-switcher" href="month.html" aria-expanded="true" aria-controls="account-menu">
           <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
-          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
+          <iconify-icon icon="tabler:chevron-right" aria-hidden="true"></iconify-icon>
         </a>
         <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
-        <!-- Меню перемикача: відкрите. Поверх сторінки, під кнопкою. -->
-        <!-- Клік за межами меню закриває його: прозорий шар-посилання на month.html -->
-        <a class="wf-menu-backdrop" href="month.html" aria-label="Закрити меню" tabindex="-1"></a>
-        <div class="wf-menu" id="account-menu" role="menu" aria-label="Ваші рахунки">
-          <p class="wf-menu__label">Ваші рахунки</p>
-          <div class="wf-menu__row">
-            <a class="wf-menu__item" role="menuitemradio" aria-checked="true" href="month.html">
-              <iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
-            </a>
-            <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27"><iconify-icon icon="tabler:pencil" aria-hidden="true"></iconify-icon></a>
-          </div>
-          <div class="wf-menu__row">
-            <a class="wf-menu__item" role="menuitemradio" aria-checked="false" href="month.html">
-              <iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
-            </a>
-            <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8"><iconify-icon icon="tabler:pencil" aria-hidden="true"></iconify-icon></a>
-          </div>
-          <a class="wf-button wf-menu__add" role="menuitem" href="add-account.html"><iconify-icon icon="tabler:plus" aria-hidden="true"></iconify-icon>Додати рахунок</a>
-        </div>
       </div>
       <nav class="wf-nav" aria-label="Головна навігація">
         <ul>
@@ -138,10 +119,33 @@
         </aside>
       </div>
     </main>
+
+    <!-- Меню перемикача: відкрите. Поп-ап по центру екрана, як поп-апи карток.
+         Діалог зі списком посилань, не role="menu": у рядку є друге посилання «Редагувати». Поточний рахунок — aria-current.
+         Клік за межами поп-апу закриває його: прозорий шар-посилання на month.html -->
+    <div class="wf-modal wf-modal--menu" role="dialog" aria-modal="true" aria-labelledby="account-menu-title">
+      <a class="wf-menu-backdrop" href="month.html" aria-label="Закрити меню" tabindex="-1"></a>
+      <div class="wf-menu" id="account-menu">
+        <header class="wf-menu__head" role="none"><h2 class="wf-menu__label" id="account-menu-title">Ваші рахунки</h2><a class="wf-icon-button" href="month.html" aria-label="Закрити"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></a></header>
+        <div class="wf-menu__row">
+          <a class="wf-menu__item" aria-current="true" href="month.html">
+            <iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
+          </a>
+          <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27"><iconify-icon icon="tabler:pencil" aria-hidden="true"></iconify-icon></a>
+        </div>
+        <div class="wf-menu__row">
+          <a class="wf-menu__item" href="month.html">
+            <iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon><span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
+          </a>
+          <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8"><iconify-icon icon="tabler:pencil" aria-hidden="true"></iconify-icon></a>
+        </div>
+        <a class="wf-button wf-menu__add" href="add-account.html"><iconify-icon icon="tabler:plus" aria-hidden="true"></iconify-icon>Додати рахунок</a>
+      </div>
+    </div>
   </div>
 
   <aside class="wf-note">
-    <p>Вайрфрейм · меню перемикача особового рахунку, відкрите поверх «Подати показники». Сторінка під меню — month.html без змін.</p>
+    <p>Вайрфрейм · меню перемикача особового рахунку, відкрите поверх «Подати показники»: поп-ап по центру екрана, під ним затемнення. Сторінка під меню — month.html без змін.</p>
     <p>Список адрес: кожна — окремий рядок (адреса, номер рахунку, статус місяця); поточна виділена сірим фоном, без галочки. Друга адреса — приклад рахунку рідних (R7). Під списком — кнопка «Додати адресу». Номер рахунку в сайдбарі стоїть під кнопкою, а в меню — у рядку адреси, щоб розрізнити схожі адреси.</p>
     <p>«Учасники» і «Вийти» з меню прибрано. Редагування адреси — іконка-олівець біля адреси (екрана редагування поки немає).</p>
       <p class="wf-flow">Переходи: адреса → <a href="month.html">month.html</a> цієї адреси · Додати адресу → <a href="add-account.html">add-account.html</a>.</p>

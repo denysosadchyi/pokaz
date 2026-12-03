@@ -50,7 +50,7 @@
       <div class="wf-account">
         <a class="wf-switcher" href="account-menu.html" aria-haspopup="menu">
           <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
-          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
+          <iconify-icon icon="tabler:chevron-right" aria-hidden="true"></iconify-icon>
         </a>
         <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
       </div>
@@ -78,7 +78,7 @@
               <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
             </div>
           </div>
-          <section class="wf-zone wf-zone--primary" aria-labelledby="pay" role="alert">
+          <section class="wf-zone wf-zone--primary wf-zone--sheet" aria-labelledby="pay" role="alert">
             <h2 id="pay"><iconify-icon icon="tabler:alert-circle" aria-hidden="true"></iconify-icon>Не вдалося завантажити суму</h2>
             <figure class="cx-photo"><img src="../concept/img/us-building-night.jpg" alt="" width="1200" height="675"></figure>
             <p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
@@ -95,7 +95,6 @@
           <!-- Зона 2. Розшифровка. Даних немає через ту саму помилку. Окремої дії немає: вихід — «Повторити» в зоні 1. -->
           <section class="wf-zone" aria-labelledby="breakdown">
             <h2 id="breakdown"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>З чого складається сума</h2>
-            <span class="cx-badge" aria-hidden="true"><iconify-icon icon="tabler:receipt-off"></iconify-icon></span>
             <p class="wf-muted">Зони і тариф не завантажено. Покажемо після повтору.</p>
           </section>
 
@@ -106,7 +105,6 @@
           <!-- Зона 3. Основа нарахування. Даних немає через ту саму помилку. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="basis">
             <h2 id="basis"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Показники лічильника</h2>
-            <span class="cx-badge" aria-hidden="true"><iconify-icon icon="tabler:gauge-off"></iconify-icon></span>
             <p class="wf-muted">Показники не завантажено. Покажемо після повтору.</p>
           </section>
 

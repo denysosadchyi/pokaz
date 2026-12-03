@@ -57,7 +57,7 @@
       <div class="wf-account">
         <a class="wf-switcher" href="account-menu.html" aria-haspopup="menu">
           <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
-          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
+          <iconify-icon icon="tabler:chevron-right" aria-hidden="true"></iconify-icon>
         </a>
         <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
       </div>
@@ -165,7 +165,7 @@
 
     <div class="wf-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="wf-modal__panel">
-        <header><h2 id="modal-title"><iconify-icon icon="tabler:credit-card" aria-hidden="true"></iconify-icon>Нова картка</h2><a class="wf-icon-button" href="bill.html" aria-label="Закрити"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></a></header>
+        <header role="none"><h2 id="modal-title"><iconify-icon icon="tabler:credit-card" aria-hidden="true"></iconify-icon>Нова картка</h2><a class="wf-icon-button" href="bill.html" aria-label="Закрити"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></a></header>
         <form id="card-form" class="wf-modal__form">
           <div class="wf-field">
             <label for="pan">Номер картки</label>
@@ -183,7 +183,7 @@
           </div>
           <label class="wf-check"><input type="checkbox" name="save" checked>Зберегти картку</label>
         </form>
-        <footer>
+        <footer role="none">
           <a class="wf-button wf-primary" href="bill-paying.html"><iconify-icon icon="tabler:lock" aria-hidden="true"></iconify-icon>Сплатити 1 185,84 ₴</a>
           <a class="wf-button" href="bill-cards.html"><iconify-icon icon="tabler:arrow-left" aria-hidden="true"></iconify-icon>До карток</a>
           <span class="wf-muted">Зберігаємо лише останні 4 цифри [?]</span>

@@ -6,7 +6,11 @@
 .wf-main .cx-meter { margin: var(--space-5) 0 0; padding: 0; border: 0; min-width: 0; }
 
 /* Зона форми в головному блоці — без своїх полів: текст на одній вертикалі із заголовком екрана */
-.wf-mainbox > .wf-zone--primary:has(.cx-meter, .cx-accepted) { padding: 0; }
+.wf-mainbox > .wf-zone--primary:has(.cx-meter, .cx-accepted) {
+  padding: 0;
+  /* Зона без полів: обріз іде по краю головного блоку, а не по краю зони. Так тінь головної кнопки не обрізана */
+  clip-path: inset(calc(var(--size-step) / -2 - var(--space-1)) calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) round 0 0 var(--radius-lg) var(--radius-lg));
+}
 .cx-meter > legend {
   display: flex; align-items: center; gap: var(--space-2);
   margin-bottom: var(--space-3); padding: 0;
@@ -15,13 +19,13 @@
 }
 .cx-meter > legend iconify-icon { font-size: var(--icon-sm); color: var(--color-icon); }
 
-/* Два шляхи — білі картки. Лінії між ними немає. «Або» — біле коло на межі карток */
+/* Два шляхи — картки в картці, фон чорний 3 %. Лінії між ними немає. «Або» — біле коло на межі карток */
 .cx-ways { align-items: stretch; column-gap: var(--space-7); }
 .cx-ways > div, .cx-accepted > article {
   display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3);
   padding: var(--space-5);
   border-radius: var(--radius-inner);
-  background: var(--color-panel);
+  background: var(--color-recess);
 }
 .cx-ways > div > *, .cx-accepted > article > * { margin: 0; }
 .cx-ways > :last-child::before { display: none; }
@@ -96,6 +100,8 @@
   content: ""; position: absolute; inset: 33% 25% 39%; pointer-events: none;
   border: var(--border-control) solid var(--color-accent-ink);
   border-radius: var(--radius-xs);
+  /* Цифри на фото — приклад, не дані рахунку. Тому в рамці вони розмиті і не читаються */
+  backdrop-filter: blur(var(--space-2));
 }
 /* Знак стану фото: у лівому верхньому куті */
 .cx-shot__badge {
@@ -142,37 +148,39 @@
 .cx-badge--error { background: var(--color-error-bg); }
 .cx-badge--error iconify-icon { color: var(--color-error-text); }
 
-/* Помилка: знак у рядку повідомлення — колір троянди */
-.wf-zone[role="alert"] .wf-hero iconify-icon { color: var(--color-error-text); font-size: var(--icon-md); }
+/* Помилка: один знак — коло зліва. Заголовок повідомлення без свого знака, як на month-error */
 .wf-zone[role="alert"] .wf-media .wf-hero { margin: 0 0 var(--space-2); }
-/* Прийнято: знак у заголовку — тихий зелений */
-.wf-zone--primary[role="status"] > h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.wf-zone--primary[role="status"] > h2 > iconify-icon { color: var(--color-success-text); }
 
 /* Примітка під формою: іконка зліва від тексту */
 .wf-zone--primary > form + .wf-muted { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-4); font-size: var(--fs-sm); }
 .wf-zone--primary > form + .wf-muted iconify-icon { font-size: var(--icon-sm); color: var(--color-icon); }
 
-/* Головна кнопка форми — колір лампи, як «Подати показники» на month. Текст темний: контраст AA */
-.wf-main .wf-button.wf-primary.cx-submit, .wf-main button.wf-primary.cx-submit {
-  min-height: var(--control-h-lg);
-  background: var(--lamp-top), linear-gradient(135deg, var(--color-accent-hover), var(--color-accent));
-  color: var(--color-on-accent);
-  font-size: var(--fs-lg);
-}
-.wf-main .wf-button.wf-primary.cx-submit:hover { background: var(--lamp-top), var(--color-accent-hover); }
-.wf-main .cx-submit iconify-icon { color: currentColor; }
-
-/* Календар вікна подачі: листопад 2026, тиждень з понеділка. 1–5 — вікно, сьогодні — колір лампи */
+/* Календар вікна подачі: листопад 2026, тиждень з понеділка. Один вигляд на всіх сторінках reading*.
+   1–5 — вікно (тонований фон). Сьогодні — колір лампи, кільце навколо і жирна цифра.
+   Показники прийнято — зелений знак з галочкою на дні. День нарахування — кільце без фону */
 .cx-cal {
   display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--chart-gap);
   width: 100%; max-width: var(--cal-w); margin: 0 0 var(--space-4);
   font-size: var(--fs-xs); line-height: 1; color: var(--color-text-muted); font-variant-numeric: tabular-nums;
 }
-.cx-cal span { display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: var(--radius-pill); }
+.cx-cal > b {
+  display: grid; place-items: center; padding-bottom: var(--space-1);
+  font-size: var(--fs-2xs); font-weight: var(--weight-medium); color: var(--color-text-muted);
+}
+.cx-cal span { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: var(--radius-pill); }
 .cx-cal .is-window { background: var(--bg-tint-1); color: var(--color-text); font-weight: var(--weight-medium); }
-.cx-cal .is-today { background: var(--lamp-top), linear-gradient(135deg, var(--color-accent-hover), var(--color-accent)); color: var(--color-on-accent); }
-.cx-cal .is-done { background: var(--color-success-bg); color: var(--color-success-text); }
+.cx-cal .is-today {
+  background: var(--lamp-top), linear-gradient(135deg, var(--color-accent-hover), var(--color-accent));
+  box-shadow: 0 0 0 var(--border-control) var(--color-panel), 0 0 0 calc(var(--border-control) * 2) var(--color-accent-ink);
+  color: var(--color-on-accent); font-weight: var(--weight-semibold);
+}
+.cx-cal .is-done iconify-icon {
+  position: absolute; top: calc(-1 * var(--space-1)); right: calc(-1 * var(--space-1));
+  display: grid; place-items: center; width: var(--space-4); height: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-success-bg); box-shadow: 0 0 0 var(--border-control) var(--color-panel);
+  color: var(--color-success-text); font-size: var(--fs-2xs);
+}
 .cx-cal .is-bill { box-shadow: inset 0 0 0 var(--border-control) var(--color-accent-ink); color: var(--color-text); font-weight: var(--weight-medium); }
 
 /* Зона довідки з календарем: календар зліва, список справа */
@@ -203,12 +211,12 @@
 .cx-accepted .wf-hero { align-items: center; font-variant-numeric: tabular-nums; }
 .cx-accepted .wf-dl + h3 { padding-top: var(--space-3); border-top: var(--border-hair) solid var(--color-line); width: 100%; }
 
-/* З чого складається сума: таблиця — біла картка, цифри табличні і праворуч */
+/* З чого складається сума: таблиця — картка в картці, фон чорний 3 %, цифри табличні і праворуч */
 .cx-calc {
   border-collapse: separate; border-spacing: 0; overflow: hidden;
   margin-top: var(--space-5);
   border-radius: var(--radius-inner);
-  background: var(--color-panel);
+  background: var(--color-recess);
   font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
 }
 .cx-calc caption { padding: 0 0 var(--space-2); font-size: var(--fs-sm); font-weight: var(--weight-medium); }

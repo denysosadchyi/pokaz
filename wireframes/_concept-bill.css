@@ -64,22 +64,25 @@
 .wf-main .wf-paybar .wf-button.wf-primary:hover { background: var(--color-icon); }
 .wf-paybar .wf-paylabel { font-family: var(--font-text); font-size: var(--fs-lg); font-weight: var(--weight-semibold); }
 
-/* Плитки даних у зонах (.wf-stat): біле скло, іконка в кружку, число — Fixel Display.
-   День — колір лампи, ніч — вечірній синій, як у плитках month */
+/* Плитки даних у зонах (.wf-stat): картка в картці, тому фон — чорний 3 %, без скла і градієнта. Іконка в білому кружку.
+   Кут 16 px: плитка лежить у зоні з кутом 24 px і полем 24 px. Число — Fixel Display */
 .wf-stats { gap: var(--space-3); margin-top: var(--space-4); }
 .wf-stat {
+  position: relative;
+  isolation: isolate;
   gap: var(--space-2);
   padding: var(--space-4);
   border-radius: var(--radius-md);
-  background: var(--color-surface-hi);
+  background: var(--color-recess);
 }
 .wf-context .wf-stat { padding: var(--space-4); }
-.wf-stat h3 { gap: var(--space-2); font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+.wf-stat h3 { gap: var(--space-2); margin: 0; font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
 .wf-stat h3 iconify-icon {
   box-sizing: content-box;
   padding: var(--space-1);
   border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
+  background: var(--color-surface-hi);
+  box-shadow: var(--shadow-icon);
   font-size: var(--icon-sm);
 }
 .wf-stat h3 iconify-icon[icon="tabler:sun"] { color: var(--color-accent-ink); }
@@ -96,8 +99,19 @@
 .wf-stat__sub { font-size: var(--fs-xs); color: var(--color-text-muted); }
 .wf-stats + .wf-muted { margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--color-text-muted); }
 
+/* Білий аркуш: плиток на ньому немає — лише колонки з тонкою лінією між ними.
+   Так аркуш має один рівень вкладення: зона > дані, без картки в картці */
+.wf-zone--sheet .wf-stat { padding: 0 var(--space-4); border-radius: 0; background: none; }
+.wf-zone--sheet .wf-stat + .wf-stat { border-left: var(--border-hair) solid var(--color-line); }
+.wf-zone--sheet .wf-stat:first-child { padding-left: 0; }
+.wf-zone--sheet .wf-stats { gap: 0; margin: 0; }
+/* Текст і кнопки після колонок — у звичайному ритмі зони: 24 px */
+.wf-zone--sheet .wf-stats + p, .wf-zone--sheet .wf-stats + .wf-muted { margin: var(--space-5) 0 0; }
+.wf-zone--sheet .wf-stats + footer, .wf-zone--sheet .wf-stats + p + footer { margin-top: var(--space-5); }
+
 /* «З чого складається сума» — смуга частин: день і ніч у частках від суми.
-   Кольори — ті самі, що в іконках плиток: день — лампа, ніч — вечірній синій */
+   Кольори — тихі тони даних, не колір лампи: день — сіро-фіолетовий, ніч — вечірній синій.
+   Легенда — мітка того самого кольору біля назви «День» і «Ніч» у плитках під смугою */
 .wf-breakdown-bar {
   display: flex;
   align-items: center;
@@ -105,64 +119,26 @@
   height: var(--chart-hour-sm);
   margin-top: var(--space-4);
 }
-.wf-breakdown-bar > span:not(.wf-breakdown-bar__mark) { height: 100%; border-radius: var(--radius-xs); }
+.wf-breakdown-bar > span { height: 100%; border-radius: var(--radius-xs); }
 .wf-breakdown-bar > span:first-child { border-top-left-radius: var(--radius-pill); border-bottom-left-radius: var(--radius-pill); }
-.wf-breakdown-bar__night { border-top-right-radius: var(--radius-pill) !important; border-bottom-right-radius: var(--radius-pill) !important; }
-.wf-breakdown-bar__day { background: linear-gradient(180deg, var(--color-accent-hover), var(--color-accent)); }
+.wf-breakdown-bar > span:last-child { border-top-right-radius: var(--radius-pill); border-bottom-right-radius: var(--radius-pill); }
+.wf-breakdown-bar__day { background: var(--color-line-strong); }
 .wf-breakdown-bar__night { background: var(--color-off); }
 .wf-breakdown-bar + .wf-stats { margin-top: var(--space-4); }
+.wf-breakdown-bar + .wf-stats > .wf-stat:nth-child(-n + 2) h3::after {
+  content: ""; flex: none;
+  width: var(--space-4); height: var(--space-2);
+  margin-left: auto;
+  border-radius: var(--radius-pill);
+}
+.wf-breakdown-bar + .wf-stats > .wf-stat:nth-child(1) h3::after { background: var(--color-line-strong); }
+.wf-breakdown-bar + .wf-stats > .wf-stat:nth-child(2) h3::after { background: var(--color-off); }
 /* Скелетон смуги на сторінці завантаження */
 .wf-skeleton.wf-breakdown-bar { display: block; border-radius: var(--radius-pill); }
-/* Позначка «сплачено» в кінці смуги: зелений кружок з галочкою */
-.wf-breakdown-bar__mark {
-  display: grid; place-items: center; flex: none;
-  width: var(--size-step); height: var(--size-step);
-  margin-left: var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-success-bg);
-}
-.wf-breakdown-bar__mark iconify-icon { font-size: var(--icon-sm); color: var(--color-success-text); }
 
 /* Зона «Показники лічильника»: статус — праворуч у рядку заголовка, як у плитці «Попередні показники» */
 .wf-context .wf-zone > h2 > .wf-status { margin-left: auto; }
 .wf-context .wf-zone > h2 .wf-status--ok { background: var(--color-success-bg); color: var(--color-success-text); }
-
-/* Квитанція з позначкою: малюнок для станів «сплачено» і «нічого не винні».
-   Квадрат тихого зеленого, як фото стану. У ньому — аркуш із зубчастим нижнім краєм, три рядки і печатка з галочкою */
-.cx-receipt {
-  display: grid;
-  place-items: center;
-  width: var(--photo-state);
-  aspect-ratio: 1 / 1;
-  margin: 0 0 var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-success-bg);
-}
-.cx-receipt__paper {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  width: calc(var(--photo-state) / 2);
-  height: calc(var(--photo-state) - 2 * var(--space-4));
-  padding: var(--space-4) var(--space-3);
-  box-sizing: border-box;
-  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
-  background: var(--color-panel);
-  -webkit-mask: conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) 50% / var(--space-3) 100%;
-  mask: conic-gradient(from -45deg at bottom, transparent, var(--color-text) 1deg 89deg, transparent 90deg) 50% / var(--space-3) 100%;
-}
-.cx-receipt__paper > i { height: var(--space-1); border-radius: var(--radius-pill); background: var(--color-line); }
-.cx-receipt__paper > i:nth-child(2) { width: 70%; }
-.cx-receipt__paper > i:nth-child(3) { width: 45%; }
-.cx-receipt__paper > b {
-  display: grid; place-items: center;
-  justify-self: center;
-  width: var(--size-step); height: var(--size-step);
-  margin-top: var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-success-text);
-}
-.cx-receipt__paper > b iconify-icon { font-size: var(--icon-sm); color: var(--color-panel); }
 
 /* Аркуш календаря з датою нарахування: смуга кольору лампи з місяцем і велике число */
 .cx-date {
@@ -206,13 +182,26 @@
 /* Успіх: галочка в заголовку — тихий зелений, як статус «прийнято» */
 .wf-zone--primary > h2 iconify-icon[icon="tabler:circle-check"] { color: var(--color-success-text); }
 
-/* Білий аркуш: плитки даних на ньому — тоновані, кружок іконки — білий. Інакше біле зливається з білим */
-.wf-zone--sheet .wf-stat { background: var(--color-surface-2); }
-.wf-zone--sheet .wf-stat h3 iconify-icon { background: var(--color-panel); }
-
 /* Плитки даних — однакової ширини в одному ряду. На вузькому екрані дрібний підпис переноситься */
 .wf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--photo-state-sm), 1fr)); }
 .wf-stat__sub { white-space: normal; }
 
 /* Кнопки способів оплати — в один рядок, поля менші */
 .wf-paybar .wf-button { padding-inline: var(--space-4); white-space: nowrap; }
+
+/* Шапка екрана: висота однакова в усіх станах. Якщо підрядка немає, порожній рядок тримає його місце */
+.wf-mainbox > .wf-page-head:not(:has(> p))::after { content: ""; grid-column: 1; height: 1lh; }
+.wf-page-head > p:has(> .cx-skeleton--sub) { display: flex; align-items: center; height: 1lh; }
+
+/* Скелетони завантаження: ритм як на month-loading. Між смугами 12 px, від тексту стану 12 px, до кнопки 24 px */
+.wf-zone--primary > p[role="status"] { margin: 0 0 var(--space-3); }
+.cx-skeletons { display: grid; gap: var(--space-3); }
+.cx-skeletons > .wf-skeleton, .wf-stat > .wf-skeleton { margin: 0; }
+.wf-zone--primary > .cx-skeletons + footer { margin-top: var(--space-5); }
+.wf-zone > footer > .wf-skeleton { margin: 0; }
+.wf-skeleton.cx-skeleton--sub { width: calc(var(--photo-state) * 2); height: var(--fs-md); }
+.wf-skeleton.cx-skeleton--sum { width: calc(var(--photo-state) * 2); height: var(--fs-3xl); border-radius: var(--radius-md); }
+.wf-skeleton.cx-skeleton--label { width: var(--photo-state-sm); }
+.wf-skeleton.cx-skeleton--value { width: 70%; }
+.wf-skeleton.cx-skeleton--field { width: 100%; height: var(--control-h-lg); border-radius: var(--radius-md); }
+.wf-skeleton.cx-skeleton--button { width: 100%; height: var(--control-h-lg); border-radius: var(--radius-pill); }

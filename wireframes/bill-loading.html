@@ -46,7 +46,7 @@
       <div class="wf-account">
         <a class="wf-switcher" href="account-menu.html" aria-haspopup="menu">
           <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
-          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
+          <iconify-icon icon="tabler:chevron-right" aria-hidden="true"></iconify-icon>
         </a>
         <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
       </div>
@@ -69,24 +69,23 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Сплатити</h1>
+            <p><span class="wf-skeleton cx-skeleton--sub" aria-hidden="true"></span></p>
             <div class="wf-page-info">
               <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
             </div>
           </div>
-          <section class="wf-zone wf-zone--primary" aria-labelledby="pay">
+          <section class="wf-zone wf-zone--primary wf-zone--sheet" aria-labelledby="pay">
             <h2 id="pay"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>До сплати за листопад</h2>
             <figure class="cx-photo cx-photo--pulse"><img src="../concept/img/us-lamp.jpg" alt="" width="1200" height="1837"></figure>
             <p class="wf-muted" role="status">Завантажуємо суму…</p>
-            <span class="wf-skeleton wf-skeleton--lg" style="width: 40%"></span>
-            <div class="wf-fields">
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 100%; height: 44px"></span>
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 100%; height: 44px"></span>
+            <div class="cx-skeletons" aria-hidden="true">
+              <span class="wf-skeleton wf-skeleton--lg cx-skeleton--sum"></span>
+              <span class="wf-skeleton cx-skeleton--label"></span>
+              <span class="wf-skeleton cx-skeleton--field"></span>
             </div>
-
-            <footer>
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 100%; height: 44px"></span>
+            <footer aria-hidden="true">
+              <span class="wf-skeleton cx-skeleton--button"></span>
             </footer>
-            <span class="wf-skeleton" style="width: 70%"></span>
           </section>
           </div>
 
@@ -94,11 +93,11 @@
           <section class="wf-zone" aria-labelledby="breakdown">
             <h2 id="breakdown"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>З чого складається сума</h2>
             <span class="wf-skeleton wf-breakdown-bar" aria-hidden="true"></span>
-            <div class="wf-stats">
-              <span class="wf-stat"><span class="wf-skeleton" style="width: 96px"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 120px"></span></span>
-              <span class="wf-stat"><span class="wf-skeleton" style="width: 96px"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 120px"></span></span>
-              <span class="wf-stat"><span class="wf-skeleton" style="width: 96px"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 120px"></span></span>
-              <span class="wf-stat"><span class="wf-skeleton" style="width: 96px"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 120px"></span></span>
+            <div class="wf-stats" aria-hidden="true">
+              <span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+              <span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+              <span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+              <span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
             </div>
           </section>
 
@@ -109,11 +108,11 @@
           <!-- Зона 3. Основа нарахування. Смуги на місці цифр показників, дати і підпису. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="basis">
             <h2 id="basis"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Показники лічильника</h2>
-            <figure class="cx-photo cx-photo--pulse"><img src="../concept/img/us-meter.jpg" alt="" width="1200" height="675"></figure>
-            <span class="wf-skeleton wf-skeleton--lg" style="width: 60%"></span>
-            <span class="wf-skeleton wf-skeleton--lg" style="width: 60%"></span>
-            <span class="wf-skeleton" style="width: 80%"></span>
-            <span class="wf-skeleton" style="width: 50%"></span>
+            <div class="wf-stats" aria-hidden="true">
+              <span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+              <span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+              <span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+            </div>
           </section>
 
         </aside>

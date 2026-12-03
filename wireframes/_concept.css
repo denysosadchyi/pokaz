@@ -407,7 +407,7 @@
   border: 0;
   border-radius: 0;
   padding: 0;
-  min-height: 0;
+  min-height: var(--size-touch); /* зона натискання 44 px і для «Рахунків ще немає» */
   padding-block: 10px;
   margin-block: -10px;
   align-items: flex-start;
@@ -572,6 +572,8 @@
 /* Оптичний центр — точне правило в одиницях em. Fixel не вмикає метрики Typo, тому браузер бере Win-метрики (750/250).
    Тоді центр великих літер і цифр на 0,1 кегля вище центру рядка. Різниця відступів зверху і знизу — 0,2 кегля, текст іде вниз на 0,1 кегля */
 .wf-nav a .wf-nav__badge, .wf-main .wf-status { line-height: 1; padding-top: calc(6px + .1em); padding-bottom: calc(6px - .1em); }
+/* Пігулка статусу має малі літери. Оптичний центр — середина малої літери, а не великої. Заміри пікселів дали зсув −.06em */
+.wf-main .wf-status { padding-top: calc(6px - .06em); padding-bottom: calc(6px + .06em); }
 .wf-sidebar .wf-account__meta > span {
   flex: none;
   font-size: var(--fs-2xs);
@@ -586,7 +588,10 @@
   padding-top: calc(8px + .1em);
   padding-bottom: calc(8px - .1em);
 }
-.wf-main button, .wf-button { padding-inline: var(--space-6); line-height: 1; padding-block: .2em 0; }
+/* Оптичний центр кнопки: центр великої літери на центрі кнопки. Заміри пікселів дали зсув .12em.
+   Іконка Tabler стоїть на 0,6 px нижче центру літери, тому вона йде вгору на .035em */
+.wf-main button, .wf-button { padding-inline: var(--space-6); line-height: 1; padding-block: .12em 0; }
+.wf-main button > iconify-icon, .wf-button > iconify-icon { transform: translateY(-.035em); }
 
 /* Логотип з текстом від Codex: «Показ» з контурів Fixel Display і теплою деталлю. Висота 28 px */
 .wf-wordmark { display: block; height: 28px; width: auto; }

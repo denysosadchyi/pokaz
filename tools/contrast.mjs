@@ -66,6 +66,8 @@ const PAIRS = [
   ["--color-accent-ink", "--color-panel", 3, "графіка", "пін поточної адреси, межа вибраної картки, іконка «день»"],
   ["--color-off", "--color-panel", 3, "графіка", "іконка «ніч» у білому кружку"],
   ["--color-line-strong", "--color-panel", 3, "графіка", "межа поля на білій картці"],
+  ["--color-text", "--color-recess", 4.5, "текст", "картка в картці: плитки історії і рахунку, шляхи подачі, розрахунок"],
+  ["--color-text-muted", "--color-recess", 4.5, "текст", "підпис у картці в картці"],
   ["--color-success-text", "--color-surface", 3, "графіка", "галочка в заголовку стану «успіх»"],
 ];
 
@@ -77,7 +79,7 @@ function rows(vars, theme) {
     const base = parse(vars["--color-bg"]);
     const glass = over(parse(vars["--color-surface"]), base);
     let b = parse(vars[bg]);
-    if (b.a < 1) b = over(b, bg === "--color-surface-2" || bg === "--color-on" ? glass : base);
+    if (b.a < 1) b = over(b, bg === "--color-surface-2" || bg === "--color-on" || bg === "--color-recess" ? glass : base);
     const r = ratio(over(f, b), b);
     return { theme, fg, fgv: vars[fg], bg, bgv: vars[bg], r, min, ok: r >= min, kind, where };
   });

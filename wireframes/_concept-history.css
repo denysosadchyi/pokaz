@@ -1,27 +1,36 @@
 /* ── Історія (history*.html): записи за місяцями ──
    Розділ шкіри «Вечірнє вікно». Підключають лише history*.html, після _concept.css.
-   Місяць — біла картка на склі головної картки. Плитки місяця — тоновані, як чип на склі.
+   Місяць — скляна картка, як плитка бенто на month.html. Плитки місяця — білі, як біла зона month.html.
    Цифри — шрифт продукту для сум і показників, табличні. Значення — лише токени. */
 
-/* Зона записів у головній картці: без свого відступу, вміст на одній лінії із заголовком сторінки.
-   Кроків місяця тут немає, тому обрізка зони не потрібна. Без неї тінь головної кнопки не обрізається */
-.wf-mainbox > .wf-zone--hist { padding: 0; clip-path: none; }
+/* Зона зі списком місяців — обгортка без свого фону і відступу. Вміст стоїть на одній лінії із заголовком сторінки.
+   Картки місяців стоять у головному блоці так, як біла зона на month.html.
+   Причина: картка місяця в ще одній скляній зоні — це картка в картці */
+.wf-mainbox > .wf-zone--hist:has(> .wf-hist) {
+  padding: 0;
+  overflow: visible;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 
 /* Список місяців: між картками — 12 px. Після тексту або дії — 24 px */
 .wf-zone--hist > .wf-hist { margin: 0; gap: var(--space-3); }
 .wf-zone--hist > :not(.wf-hist) + .wf-hist { margin-top: var(--space-5); }
 
-/* Картка місяця: біла, м'який кут, внутрішній відступ 24 px */
+/* Картка місяця: скло, як плитка бенто на month.html */
 .wf-hist__month {
   gap: var(--space-4);
   padding: var(--space-5);
-  border-radius: var(--radius-md);
-  background: var(--color-panel);
+  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
 }
 
-/* Голова картки: назва місяця шрифтом продукту і статус */
+/* Голова картки: назва місяця шрифтом продукту і статус.
+   Назва — h2 на базовій сторінці і h3 у стані помилки. Вигляд однаковий */
 .wf-hist__month > header { gap: var(--space-3); }
-.wf-hist__month h3 {
+.wf-main .wf-hist__month > header > :is(h2, h3) {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-lg);
   font-weight: var(--weight-semibold);
@@ -29,36 +38,56 @@
   line-height: var(--lh-tight);
 }
 
-/* Плитки місяця: тоновані, однієї висоти, між ними 8 px */
-.wf-hist__grid { gap: var(--space-2); }
-.wf-hist__tile {
-  flex: 1 1 0;
+/* Плитки місяця: чотири колонки однієї ширини в кожному місяці. Колонки місяців стоять одна під одною */
+.wf-hist__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2);
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-2);
+}
+/* Вузька картка (екран 1280 і менше): дві колонки, щоб дата стояла в одному рядку.
+   Межа 720 px — та сама, що в _concept.css для табів кроків */
+.wf-hist__month { container-type: inline-size; }
+@container (max-width: 720px) {
+  .wf-hist__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Підпис плитки: іконка в білому кружку, як у плитках «Подати показники» */
-.wf-hist__tile h4 {
+/* Плитка: картка в картці, тому фон — чорний 3 %, не білий. М'який кут. Підпис угорі, значення внизу — без порожнього місця під значенням */
+.wf-hist__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-recess);
+}
+.wf-hist__tile > .wf-hist__sub { order: 1; }
+.wf-hist__tile > .wf-hist__value { order: 2; margin-top: auto; padding-top: var(--space-3); }
+
+/* Підпис плитки: іконка в білому кружку з легкою тінню, як у плитках month.html */
+.wf-hist__tile :is(h3, h4) {
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
+  margin: 0;
   font-size: var(--fs-sm);
   font-weight: var(--weight-medium);
   color: var(--color-text-muted);
 }
-.wf-hist__tile h4 iconify-icon {
+.wf-hist__tile :is(h3, h4) iconify-icon {
   box-sizing: content-box;
   padding: var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--color-panel);
+  box-shadow: var(--shadow-icon);
   font-size: var(--icon-sm);
 }
-.wf-hist__tile h4 iconify-icon[icon="tabler:sun"] { color: var(--color-accent-ink); }
-.wf-hist__tile h4 iconify-icon[icon="tabler:moon"] { color: var(--color-off); }
+.wf-hist__tile :is(h3, h4) iconify-icon[icon="tabler:sun"] { color: var(--color-accent-ink); }
+.wf-hist__tile :is(h3, h4) iconify-icon[icon="tabler:moon"] { color: var(--color-off); }
 
 /* Значення: показники і дата — шрифт продукту, табличні цифри */
 .wf-hist__value {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   column-gap: var(--space-1);
   font-family: var(--font-display);
@@ -68,29 +97,45 @@
   line-height: var(--lh-tight);
   font-variant-numeric: tabular-nums;
 }
+/* Дата — менший кегль, щоб стояла в одному рядку у вузькій плитці */
+.wf-hist__value:has(> time) { font-size: var(--fs-md); }
 .wf-hist__value .wf-unit { font-size: var(--fs-xs); }
 .wf-hist__sub { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.wf-hist__tile > .wf-hist__sub { white-space: normal; }
 
 /* Низ картки: дія і строк поруч */
 .wf-hist__month > footer { gap: var(--space-2) var(--space-3); }
 .wf-hist__month > footer > .wf-muted { font-size: var(--fs-sm); }
 
-/* Скелет картки: смуги на тонованих плитках темніші, щоб їх було видно */
-.wf-hist__tile .wf-skeleton { background: var(--color-line); }
+/* Скелет картки: смуги на білих плитках — тон плитки бенто */
+.wf-hist__tile .wf-skeleton { background: var(--color-surface-2); }
+.wf-hist__tile > .wf-skeleton + .wf-skeleton { margin-top: auto; }
 .wf-hist__month > header .wf-skeleton { height: var(--fs-lg); }
 
 /* Скелет кнопок у зоні довідки: смуги на одній лінії */
 .wf-zone > footer:has(> .wf-skeleton) { align-items: center; }
 .wf-zone > footer > .wf-skeleton { margin: 0; }
 
-/* Помилка: цифри для звірки — біла панель, як картка місяця, показники шрифтом продукту */
+/* Помилка: фото поруч з причиною і строком, як картинка і текст в одному рядку.
+   Так фото не лишає порожнього місця праворуч */
+.wf-zone--hist > .wf-media {
+  grid-template-columns: var(--photo-state) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+  margin: 0 0 var(--space-4);
+}
+.wf-zone--hist > .wf-media > .cx-photo { margin: 0; }
+.wf-zone--hist > .wf-media p { margin: 0; font-size: var(--fs-md); }
+.wf-zone--hist > .wf-media p + p { margin-top: var(--space-2); }
+
+/* Помилка: цифри для звірки — панель у картці, фон чорний 3 %, показники шрифтом продукту */
 .wf-zone--hist > .wf-dl {
-  margin: var(--space-3) 0;
+  margin: 0 0 var(--space-3);
   padding: var(--space-4) var(--space-5);
   gap: var(--space-2) var(--space-5);
   align-items: baseline;
   border-radius: var(--radius-md);
-  background: var(--color-panel);
+  background: var(--color-recess);
 }
 .wf-zone--hist > .wf-dl dt { color: var(--color-text-muted); }
 .wf-zone--hist > .wf-dl dt iconify-icon { font-size: var(--icon-sm); }

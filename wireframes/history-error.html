@@ -48,7 +48,7 @@
       <div class="wf-account">
         <a class="wf-switcher" href="account-menu.html" aria-haspopup="menu">
           <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
-          <iconify-icon icon="tabler:chevron-down" aria-hidden="true"></iconify-icon>
+          <iconify-icon icon="tabler:chevron-right" aria-hidden="true"></iconify-icon>
         </a>
         <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
       </div>
@@ -79,9 +79,13 @@
           </div>
           <section class="wf-zone wf-zone--primary wf-zone--hist" aria-labelledby="hist-records" role="alert">
             <h2 id="hist-records">Показників за листопад немає</h2>
-            <figure class="cx-photo"><img src="../concept/img/us-building-night.jpg" alt="" width="1200" height="675"></figure>
-            <p>Показники від 3 листопада не збереглися через збій на нашому боці.</p>
-            <p>Подайте їх ще раз до 5 листопада включно. Якщо не подасте, нарахуємо за середнім споживанням.</p>
+            <div class="wf-media">
+              <figure class="cx-photo"><img src="../concept/img/us-building-night.jpg" alt="" width="1200" height="675"></figure>
+              <div>
+                <p>Показники від 3 листопада не збереглися через збій на нашому боці.</p>
+                <p>Подайте їх ще раз до 5 листопада включно. Якщо не подасте, нарахуємо за середнім споживанням.</p>
+              </div>
+            </div>
             <dl class="wf-dl">
               <dt><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon> День</dt><dd class="wf-big">12 702<span class="wf-unit">кВт·год</span></dd>
               <dt><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon> Ніч</dt><dd class="wf-big">5 341<span class="wf-unit">кВт·год</span></dd>
@@ -126,7 +130,6 @@
           <!-- Зона 2. Нарахування. Дата та сама, але основа залежить від нової подачі. Окремої дії немає: вихід — у зоні 1. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="hist-charge">
             <h2 id="hist-charge"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>Нарахування</h2>
-            <span class="cx-badge" aria-hidden="true"><iconify-icon icon="tabler:calendar-event"></iconify-icon></span>
             <p><strong>Нарахуємо <time datetime="2026-11-08">8 листопада 2026</time></strong></p>
             <p class="wf-muted">За новими показниками, якщо подасте їх до 5 листопада. Якщо ні — за середнім споживанням.</p>
           </section>
