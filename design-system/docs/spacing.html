@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Вітрина кіта · Фундамент · «Відступи і розміри» · design-system/docs/spacing.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Відступи і розміри · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Відступи і розміри</h1>
+<p class="lead">Одна шкала відступів тримає ритм екрана. Розміри кнопок і полів дають зручне натискання пальцем.</p>
+<p>Рівень: <a href="index.html#fundament">фундамент</a>. Джерело значень: <a href="../tokens.css"><code>tokens.css</code></a>. Числа й кольори на цій сторінці приходять звідти.</p>
+<section aria-labelledby="vidstupy">
+<h2 id="vidstupy">Відступи</h2>
+<p>Малий відступ зв’язує речі в одну групу. Великий відступ розділяє групи.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--space-1</code></th><td><span class="smp smp--bar" style="--v: var(--space-1)" aria-hidden="true"></span></td><td data-token="--space-1"></td><td>Між іконкою і її текстом у малому рядку.</td></tr>
+<tr><th scope="row"><code>--space-2</code></th><td><span class="smp smp--bar" style="--v: var(--space-2)" aria-hidden="true"></span></td><td data-token="--space-2"></td><td>Між назвою і числом в одному блоці.</td></tr>
+<tr><th scope="row"><code>--space-3</code></th><td><span class="smp smp--bar" style="--v: var(--space-3)" aria-hidden="true"></span></td><td data-token="--space-3"></td><td>Між рядками однієї групи.</td></tr>
+<tr><th scope="row"><code>--space-4</code></th><td><span class="smp smp--bar" style="--v: var(--space-4)" aria-hidden="true"></span></td><td data-token="--space-4"></td><td>Поле малої плитки.</td></tr>
+<tr><th scope="row"><code>--space-5</code></th><td><span class="smp smp--bar" style="--v: var(--space-5)" aria-hidden="true"></span></td><td data-token="--space-5"></td><td>Поле головного блоку і зон.</td></tr>
+<tr><th scope="row"><code>--space-6</code></th><td><span class="smp smp--bar" style="--v: var(--space-6)" aria-hidden="true"></span></td><td data-token="--space-6"></td><td>Бічне поле кнопки і великої картки.</td></tr>
+<tr><th scope="row"><code>--space-7</code></th><td><span class="smp smp--bar" style="--v: var(--space-7)" aria-hidden="true"></span></td><td data-token="--space-7"></td><td>Між великими частинами екрана.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="kontroly">
+<h2 id="kontroly">Елементи керування</h2>
+<p>Зона натискання має щонайменше 44 px.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--size-touch</code></th><td><span class="smp smp--bar" style="--v: var(--size-touch)" aria-hidden="true"></span></td><td data-token="--size-touch"></td><td>Найменша зона натискання: кнопка-іконка, чекбокс.</td></tr>
+<tr><th scope="row"><code>--control-h</code></th><td><span class="smp smp--bar" style="--v: var(--control-h)" aria-hidden="true"></span></td><td data-token="--control-h"></td><td>Висота пункту меню і малої кнопки.</td></tr>
+<tr><th scope="row"><code>--control-h-lg</code></th><td><span class="smp smp--bar" style="--v: var(--control-h-lg)" aria-hidden="true"></span></td><td data-token="--control-h-lg"></td><td>Висота великої кнопки, поля показника і рядка картки.</td></tr>
+<tr><th scope="row"><code>--size-action-addr</code></th><td><span class="smp smp--bar" style="--v: var(--size-action-addr)" aria-hidden="true"></span></td><td data-token="--size-action-addr"></td><td>Висота головної кнопки з адресою.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="rozmiry">
+<h2 id="rozmiry">Розміри частин</h2>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--size-step</code></th><td><span class="smp smp--bar" style="--v: var(--size-step)" aria-hidden="true"></span></td><td data-token="--size-step"></td><td>Коло кроку місяця.</td></tr>
+<tr><th scope="row"><code>--size-avatar</code></th><td><span class="smp smp--bar" style="--v: var(--size-avatar)" aria-hidden="true"></span></td><td data-token="--size-avatar"></td><td>Фото людини в шапці.</td></tr>
+<tr><th scope="row"><code>--size-header</code></th><td><span class="smp smp--bar" style="--v: var(--size-header)" aria-hidden="true"></span></td><td data-token="--size-header"></td><td>Висота шапки.</td></tr>
+<tr><th scope="row"><code>--chart-mini</code></th><td><span class="smp smp--bar" style="--v: var(--chart-mini)" aria-hidden="true"></span></td><td data-token="--chart-mini"></td><td>Шкала доби в меню.</td></tr>
+<tr><th scope="row"><code>--chart-hour-sm</code></th><td><span class="smp smp--bar" style="--v: var(--chart-hour-sm)" aria-hidden="true"></span></td><td data-token="--chart-hour-sm"></td><td>Мала шкала доби.</td></tr>
+<tr><th scope="row"><code>--chart-hour</code></th><td><span class="smp smp--bar" style="--v: var(--chart-hour)" aria-hidden="true"></span></td><td data-token="--chart-hour"></td><td>Велика шкала доби.</td></tr>
+<tr><th scope="row"><code>--ill-state</code></th><td><span class="smp smp--bar" style="--v: var(--ill-state)" aria-hidden="true"></span></td><td data-token="--ill-state"></td><td>Ілюстрація стану.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="linii">
+<h2 id="linii">Лінії</h2>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--border-hair</code></th><td><span class="smp smp--line" style="--v: var(--border-hair)" aria-hidden="true"></span></td><td data-token="--border-hair"></td><td>Розділювач.</td></tr>
+<tr><th scope="row"><code>--border-control</code></th><td><span class="smp smp--line" style="--v: var(--border-control)" aria-hidden="true"></span></td><td data-token="--border-control"></td><td>Межа поля і вторинної кнопки.</td></tr>
+<tr><th scope="row"><code>--focus-ring</code></th><td><span class="smp smp--line" style="--v: var(--focus-ring)" aria-hidden="true"></span></td><td data-token="--focus-ring"></td><td>Кільце фокуса.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="pravyla-vidstupiv">
+<h2 id="pravyla-vidstupiv">Правила</h2>
+<ul>
+<li>Відступ береться зі шкали. Винятки — токени <code>--optical-*</code>: вони ставлять текст та іконку точно по центру.</li>
+<li>Відступ усередині групи менший за відступ між групами.</li>
+<li>Якщо елемент менший за 44 px, його зона натискання все одно має 44 px.</li>
+</ul>
+</section>
+<p class="pager">Попередній: <a href="type.html">Типографіка</a> · Наступний: <a href="depth.html">Форма, глибина і рух</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Шапка · design-system/components/header.css
+   .wf-header: знак продукту, аватар, імʼя і роль, кнопка «Налаштування».
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-product { gap: var(--space-3); font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--fs-lg); letter-spacing: var(--tracking-display); border-radius: var(--radius-sm); }
+/* Плашка навколо логотипа — тінь без розмиття: розмір посилання не змінюється */
+.wf-product:hover { background: var(--bg-hover); box-shadow: 0 0 0 var(--space-1) var(--bg-hover); }
+.wf-product:active { background: var(--bg-active); box-shadow: 0 0 0 var(--space-1) var(--bg-active); }
+.wf-avatar { width: var(--size-avatar); height: var(--size-avatar); color: var(--color-text); font-size: var(--fs-xs); background: var(--color-quiet); box-shadow: none; }
+.wf-user { gap: var(--space-3); }
+/* Аватар — фото Наталі в колі. Ім'я жирне, роль під ним — звичайна */
+.wf-avatar--photo { display: block; padding: 0; border: 0; border-radius: var(--radius-pill); object-fit: cover; background: none; }
+.wf-user__name { font-size: var(--fs-sm); font-weight: var(--weight-semibold); }
+.wf-user__name small { font-size: var(--fs-xs); color: var(--color-text-muted); font-weight: var(--weight-regular); }
+/* Нелінійна тінь — на всіх блоках: шапка, ліва панель, головний блок, зони, плитки. Ще вдвічі прозоріша */
+.wf-header {
+  box-shadow:
+    var(--shadow-block);
+}
+/* Шапка — нижні кути круглі, як у блоків */
+.wf-header {
+  min-height: var(--size-header);
+  padding: 0 var(--space-5);
+  border-bottom-color: var(--color-glass-edge);
+  border-bottom: 0;
+  background: var(--color-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+/* Логотип з текстом від Codex: «Показ» з контурів Fixel Display і теплою деталлю. Висота 28 px */
+.wf-wordmark { display: block; height: var(--size-wordmark); width: auto; }
+/* Логотип: знак зліва, текст справа (Codex). Знак — вікно у формі «П» з теплим світлом. Висота 32 px */
+.wf-wordmark--lockup { height: var(--size-wordmark-lg); }

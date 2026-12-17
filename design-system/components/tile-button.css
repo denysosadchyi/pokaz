@@ -1,0 +1,5 @@
+/* Кнопка в плитці · design-system/components/tile-button.css
+   .wf-tile__btn.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-tile__btn { padding: 0 var(--space-4); }

@@ -1,0 +1,180 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Кнопка-іконка» · design-system/docs/icon-button.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кнопка-іконка · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Кнопка-іконка</h1>
+<p class="lead">Квадратна кнопка з однією іконкою. Назву для зчитувача з екрана дає <code>aria-label</code>.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-icon-button</code>. Стиль: <a href="../components/icon-button.css"><code>components/icon-button.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<header class="wf-header" data-bare="one">
+<div class="wf-user" data-bare="one">
+<button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button>
+</div>
+</header>
+</div>
+<ol class="parts">
+<li data-part=".wf-icon-button"><b>Поле натискання</b> Не менше за <code>--size-touch</code>.</li>
+<li data-part=".wf-icon-button iconify-icon"><b>Іконка</b> Tabler, лінія 2 px, <code>aria-hidden="true"</code>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіантів три. Розмір спільний.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>«Налаштування» · шапка</figcaption>
+<div class="stage device">
+<div class="wf-user" data-bare="one">
+<button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button>
+</div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>«Закрити» · поп-ап <code>bill-cards-delete</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div class="wf-modal" data-bare="one" role="alertdialog">
+<div class="wf-modal__panel wf-modal__panel--sm" data-bare="one">
+<header data-bare="one" role="none"><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+</div>
+</div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>«Видалити» · рядок картки <code>bill-cards</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div class="wf-modal" data-bare="one" role="dialog">
+<div class="wf-modal__panel" data-bare="">
+<header data-bare="one" role="none"><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<ul aria-label="Збережені картки" class="wf-cardlist" data-bare="">
+<li data-bare="one"><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li data-bare="one"><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul>
+</div>
+</div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Кнопка без підкладки бере <code>--bg-hover</code> і <code>--bg-active</code>. Кнопка на тихій підкладці бере <code>--bg-hover-quiet</code> і <code>--bg-active-quiet</code>, бо перший фон там не видно.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<header class="wf-header" data-bare="one"><button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<header class="wf-header" data-bare="one"><button aria-label="Налаштування" class="wf-icon-button" data-force="hover" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<header class="wf-header" data-bare="one"><button aria-label="Налаштування" class="wf-icon-button" data-force="active" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<header class="wf-header" data-bare="one"><button aria-label="Налаштування" class="wf-icon-button" data-force="focus" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device">
+<header class="wf-header" data-bare="one"><button aria-label="Налаштування" class="wf-icon-button" disabled="" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>На підкладці. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><a aria-label="Закрити" class="wf-icon-button" data-force="hover" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>На підкладці. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><a aria-label="Закрити" class="wf-icon-button" data-force="active" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>На підкладці. Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><a aria-label="Закрити" class="wf-icon-button" data-force="focus" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Кнопка-іконка стоїть там, де знак відомий усім: закрити, видалити, налаштування. Місця для тексту в цих рядках немає.</p>
+<p><code>aria-label</code> каже дію і предмет. Біля картки це «Видалити» і номер картки.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Хрестик у куті поп-апу: знак відомий.</figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div aria-describedby="modal-desc-66" aria-labelledby="modal-title-66" class="wf-modal" data-bare="one" role="alertdialog">
+<div class="wf-modal__panel wf-modal__panel--sm" data-bare="">
+<header data-bare="" role="none"><h2 id="modal-title-66"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon>Видалити картку?</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<p id="modal-desc-66"><strong>Mastercard •• 0921</strong> зникне зі списку. Наступного разу її доведеться ввести знову.</p>
+<footer role="none">
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon>Видалити</a>
+<a class="wf-button" href="#">Скасувати</a>
+</footer>
+</div>
+</div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Дія продукту без слова: людина вгадує, що робить стрілка. Візьміть компонент <a href="button.html">«Вторинна кнопка»</a> з текстом.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one"><button aria-label="Завантажити фото" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon></button></footer></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Кнопка-іконка</th><td>Знак відомий без слів, місця мало.</td></tr>
+<tr><th scope="row"><a href="button.html">Вторинна кнопка</a></th><td>Дію треба назвати словом.</td></tr>
+<tr><th scope="row"><a href="badge.html">Значок стану</a></th><td>Знак без дії. Його не натискають.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="tile-button.html">Кнопка в плитці</a> · Наступний: <a href="hero.html">Велике число</a></p>
+</div>
+</body>
+</html>

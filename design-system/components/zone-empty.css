@@ -1,0 +1,24 @@
+/* Порожня зона · design-system/components/zone-empty.css
+   .wf-zone--empty, .cx-state, ілюстрація .cx-ill.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* ── Порожній стан і помилка: ілюстрація, заголовок, текст і дія по центру зони ──
+   .wf-zone--empty — порожній стан, .wf-zone--state — помилка, яка займає всю зону.
+   .cx-state — той самий верх (ілюстрація, заголовок, текст) над формою або даними. */
+.wf-zone--empty, .wf-zone--state, .cx-state { text-align: center; }
+.wf-zone--empty > h2, .wf-zone--state > h2 { justify-content: center; }
+.wf-work .wf-zone--empty > h2, .wf-work .wf-zone--state > h2, .cx-state > h2 { font-family: var(--font-display); font-weight: var(--weight-medium); font-size: var(--fs-2xl); line-height: var(--lh-tight); letter-spacing: var(--tracking-display); }
+/* Кнопки стану — на всю ширину зони, поруч у ряд рівними частинами (2026-12-10, дизайнер).
+   Підпис біля кнопки — окремим рядком під ними. На вузькому екрані кнопки переходять одна під одну */
+.wf-zone--empty > footer, .wf-zone--state > footer, .wf-zone:has(> .cx-state) > footer { display: flex; flex-flow: row wrap; align-items: stretch; justify-content: center; text-align: center; }
+.wf-zone--empty > footer > .wf-button, .wf-zone--state > footer > .wf-button, .wf-zone:has(> .cx-state) > footer > .wf-button { flex: 1 1 calc(var(--ill-state) * 1.2); justify-content: center; }
+.wf-zone--empty > footer > :not(.wf-button), .wf-zone--state > footer > :not(.wf-button), .wf-zone:has(> .cx-state) > footer > :not(.wf-button) { flex-basis: 100%; }
+.cx-state { margin-bottom: var(--space-5); }
+.cx-state > h2 { margin: 0 0 var(--space-3); color: var(--color-text); }
+.wf-zone[role="alert"] .cx-state > h2, .cx-state[role="alert"] > h2 { color: var(--color-error-text); }
+.cx-state > p { margin: 0 0 var(--space-2); }
+/* Сума в стані (платіж не пройшов, сплачено) — теж по центру, світіння лампи за нею — по центру */
+.wf-zone--empty .wf-hero, .wf-zone--state .wf-hero { justify-content: center; }
+.wf-zone--empty .wf-hero--sum::before, .wf-zone--state .wf-hero--sum::before { left: 50%; right: auto; transform: translateX(-50%); }
+.cx-ill { margin: 0 auto var(--space-4); width: var(--ill-state); aspect-ratio: 1 / 1; }
+.cx-ill img { display: block; width: 100%; height: 100%; object-fit: contain; }

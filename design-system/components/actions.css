@@ -1,0 +1,16 @@
+/* Рядок дій · design-system/components/actions.css
+   footer у зоні.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-zone--primary > footer > .wf-button { min-height: var(--control-h-lg); font-size: var(--fs-md); }
+.wf-zone--primary > footer > .wf-muted { font-size: var(--fs-sm); }
+.wf-zone--primary footer:has(.wf-primary--addr) {
+  margin-top: 0;
+  padding-top: 0;
+  display: flex;
+  justify-content: center;
+}
+.wf-mainbox > .wf-zone--primary > footer > .wf-button { border-radius: var(--radius-pill); }
+.wf-zone--primary > footer > .wf-button:not(.wf-primary) { width: auto; }
+/* Скелет кнопок у зоні довідки: смуги на одній лінії */
+.wf-zone > footer:has(> .wf-skeleton) { align-items: center; }

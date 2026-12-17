@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Урок 6, крок 4. Стенд стилю «Вечірнє вікно» (напрям 2).
-  Усі значення продукту — з concept/tokens.css. Стенд не має своїх кольорів продукту.
+  Усі значення продукту — з design-system/tokens.css. Стенд не має своїх кольорів продукту.
   Сторінка-виняток з чорно-білого правила сайту: демо продукту кольорові. Решта сторінки — сірий сайт.
   Таблицю контрасту пише скрипт: node tools/contrast.mjs (між мітками contrast:start і contrast:end). Руками її не правимо.
   Фото — Unsplash (перелік — concept/references.md). Іконки — Tabler (Iconify).
@@ -11,11 +11,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Концепт · Вечірнє вікно · Показники</title>
-  <link rel="stylesheet" href="_nav/nav.css?v=202611260852">
-  <script src="_nav/tree.js?v=202611260852"></script>
-  <script src="_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="_nav/nav.css?v=202612172100">
+  <script src="_nav/tree.js?v=202612172100"></script>
+  <script src="_nav/nav.js?v=202612172100" defer></script>
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
-  <link rel="stylesheet" href="concept/tokens.css">
+  <link rel="stylesheet" href="design-system/tokens.css">
   <style>
     /* ── Сайт: сірий, як інші сторінки ── */
     :root { color-scheme: light; }
@@ -39,11 +39,11 @@
 
     /* ── Демо продукту: лише токени ── */
     .cx { font-family: var(--font-text); font-size: var(--fs-md); line-height: var(--lh-text); color: var(--color-text);
-          background: var(--bg-grain), var(--bg-mesh), var(--color-bg) url("concept/img/bg-blur.jpg") 50% 40% / cover no-repeat;
+          background: var(--page-grain), var(--page-mesh), var(--color-page) url("concept/img/bg-blur.jpg") 50% 40% / cover no-repeat;
           border-radius: var(--radius-lg); padding: var(--space-6); font-variant-numeric: tabular-nums; }
     .cx *, .cx *::before, .cx *::after { box-sizing: border-box; }
     .cx p, .cx h3, .cx h4, .cx figure, .cx dl, .cx dd { margin: 0; }
-    .cx ::selection { background: var(--color-accent); color: var(--color-on-accent); }
+    .cx ::selection { background: var(--color-action); color: var(--color-on-lamp); }
     main .cx :focus-visible { outline: var(--focus-ring) solid var(--color-focus) !important; outline-offset: var(--focus-ring); }
     .cx iconify-icon { display: inline-block; flex: none; width: 1em; height: 1em; font-size: var(--icon-md); color: var(--color-icon); }
     .cx .num { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-display); line-height: var(--lh-tight); }
@@ -57,23 +57,23 @@
       min-height: var(--control-h); padding: 0 var(--space-5); border: 0 !important; border-radius: var(--radius-md);
       font: var(--weight-semibold) var(--fs-md)/1 var(--font-text) !important; cursor: pointer;
       background: transparent !important; color: var(--color-text) !important; box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong); }
-    main .cx button.cx-btn:hover { background: var(--color-surface-2) !important; }
-    main .cx button.cx-btn--primary { background: linear-gradient(180deg, var(--color-accent-hover), var(--color-accent)) !important; color: var(--color-on-accent) !important; box-shadow: var(--shadow-accent); }
-    main .cx button.cx-btn:not(.cx-btn--primary) { background: var(--color-surface-hi) !important; }
-    main .cx button.cx-btn--primary:hover { background: var(--color-accent-hover) !important; }
+    main .cx button.cx-btn:hover { background: var(--color-quiet) !important; }
+    main .cx button.cx-btn--primary { background: linear-gradient(180deg, var(--color-action-hover), var(--color-action)) !important; color: var(--color-on-action) !important; text-shadow: var(--text-shadow-action); box-shadow: var(--shadow-accent); }
+    main .cx button.cx-btn:not(.cx-btn--primary) { background: var(--color-glass-top) !important; }
+    main .cx button.cx-btn--primary:hover { background: var(--color-action-hover) !important; }
     main .cx button.cx-btn--lg { min-height: var(--control-h-lg); width: 100%; }
     .cx button.cx-btn iconify-icon { font-size: var(--icon-sm); color: currentColor; }
 
     .cx-status { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--pad-chip) var(--space-3); border-radius: var(--radius-pill);
-      background: var(--color-surface-2); color: var(--color-text); font-size: var(--fs-xs); font-weight: var(--weight-medium); }
+      background: var(--color-quiet); color: var(--color-text); font-size: var(--fs-xs); font-weight: var(--weight-medium); }
     .cx-status--ok { background: var(--color-success-bg); color: var(--color-success-text); }
     .cx-status iconify-icon { font-size: var(--fs-md); color: currentColor; }
 
     /* ── Постер «стиль у дії» ── */
     .hero { min-height: 520px; padding: var(--space-7); display: grid; align-content: end; gap: var(--space-5); color: var(--color-text);
-      background: var(--bg-grain), var(--bg-mesh), var(--color-bg) url("concept/img/bg-blur.jpg") 70% 40% / cover no-repeat; }
+      background: var(--page-grain), var(--page-mesh), var(--color-page) url("concept/img/bg-blur.jpg") 70% 40% / cover no-repeat; }
     .hero .addr { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; padding: var(--space-2) var(--space-4);
-      border-radius: var(--radius-pill); background: var(--color-surface); border: var(--border-hair) solid var(--glass-edge); color: var(--color-text); font-size: var(--fs-sm); font-weight: var(--weight-medium); }
+      border-radius: var(--radius-pill); background: var(--color-glass); border: var(--border-hair) solid var(--color-glass-edge); color: var(--color-text); font-size: var(--fs-sm); font-weight: var(--weight-medium); }
     .hero .addr iconify-icon { font-size: var(--icon-sm); }
     .hero .lbl { font-size: var(--fs-lg); color: var(--color-text-muted); }
     .hero .sum { font-size: var(--fs-hero); color: var(--color-text); white-space: nowrap; }
@@ -83,8 +83,8 @@
     .hero .zones { display: flex; flex-wrap: wrap; gap: var(--space-3); }
     .hero .zone { min-width: 168px; padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); color: var(--color-text); }
     .hero .zone h4 { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
-    .hero .zone h4 iconify-icon { font-size: var(--icon-sm); box-sizing: content-box; padding: 6px; border-radius: var(--radius-pill); background: var(--color-surface-hi); box-shadow: var(--glass-shine); }
-    .hero .zone:first-child h4 iconify-icon { color: var(--color-accent-ink); }
+    .hero .zone h4 iconify-icon { font-size: var(--icon-sm); box-sizing: content-box; padding: 6px; border-radius: var(--radius-pill); background: var(--color-glass-top); box-shadow: var(--glass-shine); }
+    .hero .zone:first-child h4 iconify-icon { color: var(--color-brand); }
     .hero .zone:last-child h4 iconify-icon { color: var(--color-off); }
     .hero .zone p { font-size: var(--fs-xl); }
     .hero .zone p small { font-family: var(--font-text); font-size: var(--fs-xs); color: var(--color-text-muted); letter-spacing: 0; }
@@ -107,12 +107,12 @@
     /* ── Форма ── */
     .shapes { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: end; }
     .shape { display: grid; gap: var(--space-2); justify-items: center; font-size: var(--fs-xs); color: var(--color-text-muted); }
-    .shape i { display: block; width: 96px; height: 72px; background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong); }
+    .shape i { display: block; width: 96px; height: 72px; background: var(--color-glass); box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong); }
     .spaces { display: grid; gap: var(--space-2); margin-top: var(--space-6); }
     .spaces div { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-xs); color: var(--color-text-muted); }
     .spaces i { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--color-off); }
     .shadows { display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: var(--space-6); }
-    .shadows div { width: 200px; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); font-size: var(--fs-sm); }
+    .shadows div { width: 200px; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-glass); font-size: var(--fs-sm); }
 
     /* ── Фото ── */
     .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
@@ -122,7 +122,7 @@
 
     /* ── Іконки ── */
     .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-3); }
-    .icons div { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--fs-sm); }
+    .icons div { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-glass); font-size: var(--fs-sm); }
     .icons div small { display: block; color: var(--color-text-muted); font-size: var(--fs-xs); }
     .icons h4 { grid-column: 1 / -1; margin: var(--space-4) 0 0; font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
     .icons h4:first-child { margin-top: 0; }
@@ -144,9 +144,9 @@
     .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
     .field label { font-size: var(--fs-sm); font-weight: var(--weight-medium); }
     .field .box { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-lg); padding: 0 var(--space-4);
-      border-radius: var(--radius-md); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong); }
+      border-radius: var(--radius-md); background: var(--color-glass); box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong); }
     .field .box:focus-within { box-shadow: inset 0 0 0 var(--border-control) var(--color-focus), 0 0 0 var(--focus-ring) color-mix(in srgb, var(--color-focus) 35%, transparent); }
-    .field input { flex: 1; width: 100%; min-width: 0; align-self: stretch; border: 0; background: transparent; color: var(--color-text); caret-color: var(--color-accent-ink);
+    .field input { flex: 1; width: 100%; min-width: 0; align-self: stretch; border: 0; background: transparent; color: var(--color-text); caret-color: var(--color-brand);
       font: var(--weight-semibold) var(--fs-xl)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
     main .cx .field input:focus-visible { outline: 0 !important; }
     .field .unit { font-size: var(--fs-sm); color: var(--color-text-muted); }
@@ -157,7 +157,7 @@
     .comps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
     .comps > .comp { min-width: 0; }
 
-    /* ── Правки після перенесення: демо нових елементів. Значення — як у wireframes/_concept.css ── */
+    /* ── Правки після перенесення: демо нових елементів. Значення — токени design-system/tokens.css ── */
     @font-face { font-family: "Fixel Display Strong"; src: url("concept/fonts/FixelDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
     .nx-logo { display: block; height: 32px; width: auto; }
     .nx-main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
@@ -172,19 +172,19 @@
       padding-inline: var(--space-4); color: var(--color-text); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--weight-medium); }
     .nx-menu a::before { content: ""; position: absolute; inset: 4px 8px; z-index: -1; border-radius: 16px; background: #F4F2F8; opacity: 0; transition: opacity .15s ease; }
     .nx-menu a:hover::before, .nx-menu a.is-hover::before { opacity: 1; }
-    .nx-menu a[aria-current="page"], .nx-menu a[aria-current="page"] iconify-icon { color: var(--color-accent-ink); }
+    .nx-menu a[aria-current="page"], .nx-menu a[aria-current="page"] iconify-icon { color: var(--color-brand); }
     @media (prefers-reduced-motion: reduce) { .nx-menu a::before { transition: none; } }
     .nx-widget { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-panel); }
     .nx-widget b { display: block; font-size: var(--fs-sm); font-weight: var(--weight-medium); }
     .nx-widget small { display: block; font-size: var(--fs-2xs); color: var(--color-text-muted); }
     .nx-day { position: relative; display: grid; grid-template-columns: repeat(24, 1fr); gap: 1px; height: 20px; margin-top: 30px; border-radius: 6px; }
-    .nx-day i { background: var(--color-surface-2); }
+    .nx-day i { background: var(--color-quiet); }
     .nx-day i:first-of-type { border-radius: 6px 0 0 6px; }
     .nx-day i:last-of-type { border-radius: 0 6px 6px 0; }
     .nx-day i.is-off { background: var(--color-off); }
-    .nx-now { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--color-accent-ink); }
+    .nx-now { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--color-brand); }
     .nx-now::after { content: attr(data-t); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 2px 6px;
-      border-radius: var(--radius-pill); background: var(--color-accent-ink); color: #fff; font-size: var(--fs-2xs); font-weight: var(--weight-medium); line-height: 1.2; white-space: nowrap; }
+      border-radius: var(--radius-pill); background: var(--color-brand); color: #fff; font-size: var(--fs-2xs); font-weight: var(--weight-medium); line-height: 1.2; white-space: nowrap; }
     .nx-scale { display: flex; justify-content: space-between; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--fs-2xs); }
     .nx-radii { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--glass-fill); }
     .nx-radii > div { padding: var(--space-5); border-radius: 12px; background: var(--color-panel); }
@@ -196,7 +196,7 @@
 <body>
 <main>
   <h1>Концепт: «Вечірнє вікно»</h1>
-  <p class="why">Вибраний напрям — 2 з <a href="concept/directions.html">шести напрямів</a>. Ця сторінка — стенд стилю: колір, шрифти, форма, фото, іконки і три готові компоненти. Усі значення — у <a href="concept/tokens.css">concept/tokens.css</a>. Атрибути й вибір — у <a href="concept.md">concept.md</a>. Тема одна — світла.</p>
+  <p class="why">Вибраний напрям — 2 з <a href="concept/directions.html">шести напрямів</a>. Ця сторінка — стенд стилю: колір, шрифти, форма, фото, іконки і три готові компоненти. Усі значення — у <a href="design-system/tokens.css">design-system/tokens.css</a>. Атрибути й вибір — у <a href="concept.md">concept.md</a>. Тема одна — світла.</p>
 
   <section aria-labelledby="live">
     <h2 id="live">Стиль у дії</h2>
@@ -222,36 +222,36 @@
     <h2 id="color">Колір</h2>
     <p class="why">Під кожною карткою — токен і атрибут, який пояснює колір. Атрибути — у <a href="concept.md">concept.md</a>, «Атрибути».</p>
     <div class="sws">
-      <figure class="sw"><div class="pair"><span data-bg="--color-accent" data-fg="--color-on-accent" data-show="--color-accent"></span></div>
-        <figcaption><b>Головний: лампа</b><code>--color-accent</code><br>Атрибут 4 «домашній». Лише головна дія, знак продукту і фокус.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-accent-hover" data-fg="--color-on-accent" data-show="--color-accent-hover"></span></div>
-        <figcaption><b>Акцент: лампа ближче</b><code>--color-accent-hover</code><br>Наведення на головну дію. Атрибут 4.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-surface" data-fg="--color-accent-ink" data-show="--color-accent-ink"></span></div>
-        <figcaption><b>Лампа як графіка</b><code>--color-accent-ink</code>, <code>--color-focus</code><br>Знак продукту і кільце фокуса. Темніше за лампу, щоб мати 3:1 на склі і на фоні.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-bg" data-fg="--color-text" data-show="--color-bg"></span></div>
-        <figcaption><b>Нейтральний: фон</b><code>--color-bg</code><br>Атрибут 1 і 4. Найгірша точка фону: світлий градієнт над розмитим фото. Від неї рахуємо контраст.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-surface" data-fg="--color-text" data-show="--color-surface"></span></div>
-        <figcaption><b>Скло: картка</b><code>--color-surface</code><br>Зона, картка, шапка, меню. Біле скло 58 %, фон розмитий під ним.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-surface-2" data-fg="--color-text" data-show="--color-surface-2"></span></div>
-        <figcaption><b>Нейтральний: плитка</b><code>--color-surface-2</code><br>Плитка в зоні, чип, поточний пункт меню.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-text" data-fg="--color-bg" data-show="--color-text"></span></div>
+      <figure class="sw"><div class="pair"><span data-bg="--color-action" data-fg="--color-on-action" data-show="--color-action"></span></div>
+        <figcaption><b>Головний: лампа</b><code>--color-action</code><br>Атрибут 4 «домашній». Лише головна дія, знак продукту і фокус.</figcaption></figure>
+      <figure class="sw"><div class="pair"><span data-bg="--color-action-hover" data-fg="--color-on-action" data-show="--color-action-hover"></span></div>
+        <figcaption><b>Акцент: лампа ближче</b><code>--color-action-hover</code><br>Наведення на головну дію. Атрибут 4.</figcaption></figure>
+      <figure class="sw"><div class="pair"><span data-bg="--color-glass" data-fg="--color-brand" data-show="--color-brand"></span></div>
+        <figcaption><b>Лампа як графіка</b><code>--color-brand</code>, <code>--color-focus</code><br>Знак продукту і кільце фокуса. Темніше за лампу, щоб мати 3:1 на склі і на фоні.</figcaption></figure>
+      <figure class="sw"><div class="pair"><span data-bg="--color-page" data-fg="--color-text" data-show="--color-page"></span></div>
+        <figcaption><b>Нейтральний: фон</b><code>--color-page</code><br>Атрибут 1 і 4. Найгірша точка фону: світлий градієнт над розмитим фото. Від неї рахуємо контраст.</figcaption></figure>
+      <figure class="sw"><div class="pair"><span data-bg="--color-glass" data-fg="--color-text" data-show="--color-glass"></span></div>
+        <figcaption><b>Скло: картка</b><code>--color-glass</code><br>Зона, картка, шапка, меню. Біле скло 58 %, фон розмитий під ним.</figcaption></figure>
+      <figure class="sw"><div class="pair"><span data-bg="--color-quiet" data-fg="--color-text" data-show="--color-quiet"></span></div>
+        <figcaption><b>Нейтральний: плитка</b><code>--color-quiet</code><br>Плитка в зоні, чип, поточний пункт меню.</figcaption></figure>
+      <figure class="sw"><div class="pair"><span data-bg="--color-text" data-fg="--color-page" data-show="--color-text"></span></div>
         <figcaption><b>Текст</b><code>--color-text</code><br>Атрибут 3 «цифри головні»: суми найконтрастніші.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-text-muted" data-fg="--color-bg" data-show="--color-text-muted"></span></div>
+      <figure class="sw"><div class="pair"><span data-bg="--color-text-muted" data-fg="--color-page" data-show="--color-text-muted"></span></div>
         <figcaption><b>Текст другорядний</b><code>--color-text-muted</code><br>Підписи і мітки. Не менше 4,5:1 на всіх фонах.</figcaption></figure>
       <figure class="sw"><div class="pair"><span data-bg="--color-success-bg" data-fg="--color-success-text" data-show="--color-success-text"></span></div>
         <figcaption><b>Успіх: «прийнято»</b><code>--color-success-*</code><br>Атрибут 2 «доказ видно». Тихий зелений, не «еко».</figcaption></figure>
       <figure class="sw"><div class="pair"><span data-bg="--color-error-bg" data-fg="--color-error-text" data-show="--color-error-text"></span></div>
-        <figcaption><b>Помилка</b><code>--color-error-*</code><br>Атрибут 1: приглушена троянда. Без червоної тривоги (бриф, р. 9; voice.md).</figcaption></figure>
+        <figcaption><b>Помилка</b><code>--color-error-*</code><br>Атрибут 1: приглушена троянда. Без червоної тривоги (бриф, «Принципи UX»; voice.md).</figcaption></figure>
       <figure class="sw"><div class="pair"><span data-bg="--color-off" data-fg="--color-panel" data-show="--color-off"></span></div>
         <figcaption><b>Година без світла</b><code>--color-off</code><br>Графік відключень. Холодний сірий-синій: не жовтий і не червоний.</figcaption></figure>
-      <figure class="sw"><div class="pair"><span data-bg="--color-surface" data-fg="--color-text" data-show="--color-line-strong" style="box-shadow: inset 0 0 0 3px var(--color-line-strong)"></span></div>
+      <figure class="sw"><div class="pair"><span data-bg="--color-glass" data-fg="--color-text" data-show="--color-line-strong" style="box-shadow: inset 0 0 0 3px var(--color-line-strong)"></span></div>
         <figcaption><b>Межа контролу</b><code>--color-line-strong</code><br>Поле і вторинна кнопка. Не менше 3:1.</figcaption></figure>
     </div>
   </section>
 
   <section aria-labelledby="type">
     <h2 id="type">Шрифти і розміри</h2>
-    <p class="why">Fixel Display — для сум, показників і заголовків екрана (атрибут 3 «цифри головні»). Fixel Text — для тексту. Це одна родина від MacPaw, ліцензія OFL; файли — <code>concept/fonts/</code>. Обидва накреслення мають кирилицю. Цифри — табличні. База — 16 px (бриф, р. 10).</p>
+    <p class="why">Fixel Display — для сум, показників і заголовків екрана (атрибут 3 «цифри головні»). Fixel Text — для тексту. Це одна родина від MacPaw, ліцензія OFL; файли — <code>concept/fonts/</code>. Обидва накреслення мають кирилицю. Цифри — табличні. База — 16 px (бриф, «Доступність і мова»).</p>
     <div class="cx scale" data-ste="off">
       <div><code>--fs-3xl 48 · Fixel Display</code><span class="num" style="font-size:var(--fs-3xl)">1 185,84 ₴</span></div>
       <div><code>--fs-2xl 32 · Fixel Display</code><span class="num" style="font-size:var(--fs-2xl)">Залишилося 3 дні</span></div>
@@ -353,12 +353,12 @@
           <div class="field field--warn" style="margin-top:var(--space-4)"><label for="f-night-d">Ніч, кВт·год</label><div class="box"><input id="f-night-d" inputmode="numeric" value="52 360"><span class="unit">кВт·год</span></div><p class="hint"><iconify-icon icon="tabler:alert-triangle" aria-hidden="true"></iconify-icon>Схоже на зайву цифру. Перевірте.</p></div></div>
       </div>
     </div>
-    <p class="cap">Попередження про зайву цифру не блокує кнопку (бриф, р. 4). Колір — троянда помилки, текст — дія, а не звинувачення.</p>
+    <p class="cap">Попередження про зайву цифру не блокує кнопку (бриф, «Предметна область»). Колір — троянда помилки, текст — дія, а не звинувачення.</p>
   </section>
 
   <section aria-labelledby="after">
     <h2 id="after">Правки після перенесення</h2>
-    <p class="why">Ці елементи дизайнер додав на екранах month і outages після перенесення стилю. Тут вони стоять окремо, з тими самими значеннями, що й у <code>wireframes/_concept.css</code>. Повний список і відкриті питання — у <a href="concept.md">concept.md</a>, «Правки після перенесення».</p>
+    <p class="why">Ці елементи дизайнер додав на екранах month і outages після перенесення стилю. Тут вони стоять окремо, з тими самими значеннями, що й на екранах: токени <code>design-system/tokens.css</code>. Повний список і відкриті питання — у <a href="concept.md">concept.md</a>, «Правки після перенесення».</p>
     <div class="grid1">
       <div class="cx stack comps" data-ste="off">
         <div class="comp"><h4>Логотип: знак і назва, висота 32 px</h4>
@@ -383,7 +383,7 @@
 
   <section aria-labelledby="screens">
     <h2 id="screens">Екрани в стилі</h2>
-    <p class="why">Стиль перенесено на два екрани і їхні стани. Розмітка і тексти екранів не змінилися: змінилася лише шкіра <code>wireframes/_concept.css</code>.</p>
+    <p class="why">Стиль перенесено на два екрани і їхні стани. Розмітка і тексти екранів не змінилися: змінилася лише шкіра <code>wireframes/_concept.css</code> (до уроку 8; тепер стиль дає <code>design-system/index.css</code>).</p>
     <div class="tbl" tabindex="0" role="region" aria-label="Екрани в стилі"><table class="site">
       <thead><tr><th>Екран</th><th>Сторінка</th><th>Фото або графіка стану</th></tr></thead>
       <tbody>
@@ -401,44 +401,69 @@
 
   <section aria-labelledby="contrast">
     <h2 id="contrast">Контраст</h2>
-    <p class="why">Таблицю пише скрипт <code>node tools/contrast.mjs</code> з токенів. Пороги WCAG 2.2 AA: текст 4,5:1; великий текст, графіка і межі контролів 3:1. Скло ми рахуємо для найгіршого випадку: поверх найтемнішої точки фону <code>--color-bg</code>. Копія — <a href="concept/contrast.md">concept/contrast.md</a>.</p>
+    <p class="why">Таблицю пише скрипт <code>node tools/contrast.mjs</code> з токенів. Пороги WCAG 2.2 AA: текст 4,5:1; великий текст, графіка і межі контролів 3:1. Скло ми рахуємо для найгіршого випадку: поверх найтемнішої точки фону <code>--color-page</code>. Копія — <a href="concept/contrast.md">concept/contrast.md</a>.</p>
     <div class="tbl" tabindex="0" role="region" aria-label="Контраст">
 <!-- contrast:start -->
 <table class="contrast">
 <thead><tr><th>Текст або графіка</th><th>Фон</th><th>Контраст</th><th>Поріг</th><th>Результат</th><th>Де</th></tr></thead>
 <tbody>
-<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:#F0C2AB"></i><code>--color-bg</code> #F0C2AB</td><td>10,66:1</td><td>4,50</td><td>проходить</td><td>заголовок екрана, текст на фоні</td></tr>
-<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>13,65:1</td><td>4,50</td><td>проходить</td><td>текст у зоні</td></tr>
-<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--color-surface-2</code> rgba(40, 32, 70, .07)</td><td>12,01:1</td><td>4,50</td><td>проходить</td><td>поточний пункт меню, чип, плитка в зоні</td></tr>
-<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:#F0C2AB"></i><code>--color-bg</code> #F0C2AB</td><td>5,01:1</td><td>4,50</td><td>проходить</td><td>рядок під заголовком екрана, період</td></tr>
-<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>6,41:1</td><td>4,50</td><td>проходить</td><td>підпис у зоні, мітка плитки, шкала графіка</td></tr>
-<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--color-surface-2</code> rgba(40, 32, 70, .07)</td><td>5,64:1</td><td>4,50</td><td>проходить</td><td>підпис у плитці на підкладці</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:#F0C2AB"></i><code>--color-page</code> #F0C2AB</td><td>10,66:1</td><td>4,50</td><td>проходить</td><td>заголовок екрана, текст на фоні</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>13,65:1</td><td>4,50</td><td>проходить</td><td>текст у зоні</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--color-quiet</code> rgba(40, 32, 70, .07)</td><td>12,01:1</td><td>4,50</td><td>проходить</td><td>поточний пункт меню, чип, плитка в зоні</td></tr>
+<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:#F0C2AB"></i><code>--color-page</code> #F0C2AB</td><td>5,01:1</td><td>4,50</td><td>проходить</td><td>рядок під заголовком екрана, період</td></tr>
+<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>6,41:1</td><td>4,50</td><td>проходить</td><td>підпис у зоні, мітка плитки, шкала графіка</td></tr>
+<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--color-quiet</code> rgba(40, 32, 70, .07)</td><td>5,64:1</td><td>4,50</td><td>проходить</td><td>підпис у плитці на підкладці</td></tr>
 <tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>8,09:1</td><td>4,50</td><td>проходить</td><td>підпис у білій лівій панелі</td></tr>
-<tr><td><i class="chip" style="background:#3E3858"></i><code>--color-icon</code> #3E3858</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>8,71:1</td><td>3,00</td><td>проходить</td><td>лінійна іконка в зоні</td></tr>
-<tr><td><i class="chip" style="background:#3E3858"></i><code>--color-icon</code> #3E3858</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--color-surface-2</code> rgba(40, 32, 70, .07)</td><td>7,66:1</td><td>3,00</td><td>проходить</td><td>іконка в поточному пункті меню</td></tr>
-<tr><td><i class="chip" style="background:#2A1406"></i><code>--color-on-accent</code> #2A1406</td><td><i class="chip" style="background:#F28A55"></i><code>--color-accent</code> #F28A55</td><td>7,11:1</td><td>4,50</td><td>проходить</td><td>головна кнопка</td></tr>
-<tr><td><i class="chip" style="background:#2A1406"></i><code>--color-on-accent</code> #2A1406</td><td><i class="chip" style="background:#F59B6D"></i><code>--color-accent-hover</code> #F59B6D</td><td>8,15:1</td><td>4,50</td><td>проходить</td><td>головна кнопка, наведення</td></tr>
-<tr><td><i class="chip" style="background:#C2521C"></i><code>--color-accent-ink</code> #C2521C</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>3,69:1</td><td>3,00</td><td>проходить</td><td>знак продукту на шапці</td></tr>
-<tr><td><i class="chip" style="background:#9A3C12"></i><code>--color-focus</code> #9A3C12</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>5,50:1</td><td>3,00</td><td>проходить</td><td>кільце фокуса на зоні</td></tr>
-<tr><td><i class="chip" style="background:#9A3C12"></i><code>--color-focus</code> #9A3C12</td><td><i class="chip" style="background:#F0C2AB"></i><code>--color-bg</code> #F0C2AB</td><td>4,29:1</td><td>3,00</td><td>проходить</td><td>кільце фокуса на фоні</td></tr>
-<tr><td><i class="chip" style="background:#7A7494"></i><code>--color-line-strong</code> #7A7494</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>3,50:1</td><td>3,00</td><td>проходить</td><td>межа поля і вторинної кнопки</td></tr>
+<tr><td><i class="chip" style="background:#3E3858"></i><code>--color-icon</code> #3E3858</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>8,71:1</td><td>3,00</td><td>проходить</td><td>лінійна іконка в зоні</td></tr>
+<tr><td><i class="chip" style="background:#3E3858"></i><code>--color-icon</code> #3E3858</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--color-quiet</code> rgba(40, 32, 70, .07)</td><td>7,66:1</td><td>3,00</td><td>проходить</td><td>іконка в поточному пункті меню</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-action</code> #FFFFFF</td><td><i class="chip" style="background:#F28A55"></i><code>--color-action</code> #F28A55</td><td>2,46:1</td><td>4,50</td><td>виняток: дефект 12</td><td>головна кнопка</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-action</code> #FFFFFF</td><td><i class="chip" style="background:#F59B6D"></i><code>--color-action-hover</code> #F59B6D</td><td>2,14:1</td><td>4,50</td><td>виняток: дефект 12</td><td>головна кнопка, наведення</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-action</code> #FFFFFF</td><td><i class="chip" style="background:#F7A274"></i><code>--color-action-from</code> #F7A274</td><td>2,02:1</td><td>4,50</td><td>виняток: дефект 12</td><td>кнопка з адресою, світлий край</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-action</code> #FFFFFF</td><td><i class="chip" style="background:#EC7640"></i><code>--color-action-to</code> #EC7640</td><td>2,90:1</td><td>4,50</td><td>виняток: дефект 12</td><td>кнопка з адресою, темний край</td></tr>
+<tr><td><i class="chip" style="background:#2A1406"></i><code>--color-on-lamp</code> #2A1406</td><td><i class="chip" style="background:#F28A55"></i><code>--color-lamp</code> #F28A55</td><td>7,11:1</td><td>4,50</td><td>проходить</td><td>поточний крок, «сьогодні»</td></tr>
+<tr><td><i class="chip" style="background:#2A1406"></i><code>--color-on-lamp</code> #2A1406</td><td><i class="chip" style="background:#F59B6D"></i><code>--color-lamp-light</code> #F59B6D</td><td>8,15:1</td><td>4,50</td><td>проходить</td><td>поточний крок, «сьогодні», світлий край</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-link</code> #1B1830</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>13,65:1</td><td>4,50</td><td>проходить</td><td>посилання в зоні</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-wait-text</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--color-wait-bg</code> rgba(40, 32, 70, .07)</td><td>12,01:1</td><td>4,50</td><td>проходить</td><td>статус «чекає показників»</td></tr>
+<tr><td><i class="chip" style="background:#C2521C"></i><code>--color-brand</code> #C2521C</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>3,69:1</td><td>3,00</td><td>проходить</td><td>знак продукту на шапці</td></tr>
+<tr><td><i class="chip" style="background:#9A3C12"></i><code>--color-focus</code> #9A3C12</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>5,50:1</td><td>3,00</td><td>проходить</td><td>кільце фокуса на зоні</td></tr>
+<tr><td><i class="chip" style="background:#9A3C12"></i><code>--color-focus</code> #9A3C12</td><td><i class="chip" style="background:#F0C2AB"></i><code>--color-page</code> #F0C2AB</td><td>4,29:1</td><td>3,00</td><td>проходить</td><td>кільце фокуса на фоні</td></tr>
+<tr><td><i class="chip" style="background:#7A7494"></i><code>--color-line-strong</code> #7A7494</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>3,50:1</td><td>3,00</td><td>проходить</td><td>межа поля і вторинної кнопки</td></tr>
 <tr><td><i class="chip" style="background:#22472B"></i><code>--color-success-text</code> #22472B</td><td><i class="chip" style="background:#D6EEDD"></i><code>--color-success-bg</code> #D6EEDD</td><td>8,55:1</td><td>4,50</td><td>проходить</td><td>статус «прийнято»</td></tr>
 <tr><td><i class="chip" style="background:#8A2440"></i><code>--color-error-text</code> #8A2440</td><td><i class="chip" style="background:#F8DCE2"></i><code>--color-error-bg</code> #F8DCE2</td><td>6,78:1</td><td>4,50</td><td>проходить</td><td>підказка під полем з помилкою</td></tr>
-<tr><td><i class="chip" style="background:#8A2440"></i><code>--color-error-text</code> #8A2440</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>6,92:1</td><td>4,50</td><td>проходить</td><td>заголовок зони з помилкою</td></tr>
-<tr><td><i class="chip" style="background:#4B4F78"></i><code>--color-off</code> #4B4F78</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>6,19:1</td><td>3,00</td><td>проходить</td><td>година без світла в графіку</td></tr>
+<tr><td><i class="chip" style="background:#8A2440"></i><code>--color-error-text</code> #8A2440</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>6,92:1</td><td>4,50</td><td>проходить</td><td>заголовок зони з помилкою</td></tr>
+<tr><td><i class="chip" style="background:#4B4F78"></i><code>--color-off</code> #4B4F78</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>6,19:1</td><td>3,00</td><td>проходить</td><td>година без світла в графіку</td></tr>
 <tr><td><i class="chip" style="background:#4B4F78"></i><code>--color-off</code> #4B4F78</td><td><i class="chip" style="background:rgba(255, 255, 255, .80)"></i><code>--color-on</code> rgba(255, 255, 255, .80)</td><td>7,46:1</td><td>3,00</td><td>проходить</td><td>година без світла поруч з годиною зі світлом</td></tr>
 <tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>17,21:1</td><td>4,50</td><td>проходить</td><td>текст у меню рахунків, на білому аркуші рахунку</td></tr>
 <tr><td><i class="chip" style="background:#8A2440"></i><code>--color-error-text</code> #8A2440</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>8,72:1</td><td>4,50</td><td>проходить</td><td>підказка і межа поля з помилкою на білому</td></tr>
-<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td><i class="chip" style="background:#8A2440"></i><code>--color-error-text</code> #8A2440</td><td>8,72:1</td><td>4,50</td><td>проходить</td><td>кнопка «Видалити» в поп-апі картки</td></tr>
-<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td>17,21:1</td><td>4,50</td><td>проходить</td><td>кнопки Apple Pay і Google Pay</td></tr>
-<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td><i class="chip" style="background:#3E3858"></i><code>--color-icon</code> #3E3858</td><td>10,99:1</td><td>4,50</td><td>проходить</td><td>кнопки гаманців, наведення</td></tr>
+<tr><td><i class="chip" style="background:#8A2440"></i><code>--color-error-text</code> #8A2440</td><td><i class="chip" style="background:rgba(0, 0, 0, .03)"></i><code>--color-recess</code> rgba(0, 0, 0, .03)</td><td>6,48:1</td><td>4,50</td><td>проходить</td><td>різниця «менше за попередні» під полем показника в картці шляху</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-danger</code> #FFFFFF</td><td><i class="chip" style="background:#8A2440"></i><code>--color-danger</code> #8A2440</td><td>8,72:1</td><td>4,50</td><td>проходить</td><td>кнопка «Видалити» в поп-апі картки</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-danger</code> #FFFFFF</td><td><i class="chip" style="background:#1B1830"></i><code>--color-danger-hover</code> #1B1830</td><td>17,21:1</td><td>4,50</td><td>проходить</td><td>кнопка «Видалити», наведення</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-wallet</code> #FFFFFF</td><td><i class="chip" style="background:#1B1830"></i><code>--color-wallet</code> #1B1830</td><td>17,21:1</td><td>4,50</td><td>проходить</td><td>кнопки Apple Pay і Google Pay</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-wallet</code> #FFFFFF</td><td><i class="chip" style="background:#3E3858"></i><code>--color-wallet-hover</code> #3E3858</td><td>10,99:1</td><td>4,50</td><td>проходить</td><td>кнопки гаманців, наведення</td></tr>
 <tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td><i class="chip" style="background:#22472B"></i><code>--color-success-text</code> #22472B</td><td>10,48:1</td><td>3,00</td><td>проходить</td><td>галочка в печатці квитанції</td></tr>
-<tr><td><i class="chip" style="background:#C2521C"></i><code>--color-accent-ink</code> #C2521C</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>4,65:1</td><td>3,00</td><td>проходить</td><td>пін поточної адреси, межа вибраної картки, іконка «день»</td></tr>
+<tr><td><i class="chip" style="background:#C2521C"></i><code>--color-brand</code> #C2521C</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>4,65:1</td><td>3,00</td><td>проходить</td><td>пін поточної адреси, іконка «день»</td></tr>
+<tr><td><i class="chip" style="background:#C2521C"></i><code>--color-selected</code> #C2521C</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>4,65:1</td><td>3,00</td><td>проходить</td><td>межа вибраної картки, радіо і чекбокс</td></tr>
 <tr><td><i class="chip" style="background:#4B4F78"></i><code>--color-off</code> #4B4F78</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>7,81:1</td><td>3,00</td><td>проходить</td><td>іконка «ніч» у білому кружку</td></tr>
 <tr><td><i class="chip" style="background:#7A7494"></i><code>--color-line-strong</code> #7A7494</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>4,42:1</td><td>3,00</td><td>проходить</td><td>межа поля на білій картці</td></tr>
 <tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(0, 0, 0, .03)"></i><code>--color-recess</code> rgba(0, 0, 0, .03)</td><td>12,79:1</td><td>4,50</td><td>проходить</td><td>картка в картці: плитки історії і рахунку, шляхи подачі, розрахунок</td></tr>
 <tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:rgba(0, 0, 0, .03)"></i><code>--color-recess</code> rgba(0, 0, 0, .03)</td><td>6,01:1</td><td>4,50</td><td>проходить</td><td>підпис у картці в картці</td></tr>
-<tr><td><i class="chip" style="background:#22472B"></i><code>--color-success-text</code> #22472B</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-surface</code> rgba(255, 255, 255, .50)</td><td>8,31:1</td><td>3,00</td><td>проходить</td><td>галочка в заголовку стану «успіх»</td></tr>
+<tr><td><i class="chip" style="background:#22472B"></i><code>--color-success-text</code> #22472B</td><td><i class="chip" style="background:rgba(255, 255, 255, .50)"></i><code>--color-glass</code> rgba(255, 255, 255, .50)</td><td>8,31:1</td><td>3,00</td><td>проходить</td><td>галочка в заголовку стану «успіх»</td></tr>
+<tr><td><i class="chip" style="background:#9A3C12"></i><code>--color-focus</code> #9A3C12</td><td><i class="chip" style="background:#FFFFFF"></i><code>--color-panel</code> #FFFFFF</td><td>6,93:1</td><td>3,00</td><td>проходить</td><td>кільце фокуса в лівому меню, поп-апі й на білому аркуші</td></tr>
+<tr><td><i class="chip" style="background:#9A3C12"></i><code>--color-focus</code> #9A3C12</td><td><i class="chip" style="background:rgba(0, 0, 0, .03)"></i><code>--color-recess</code> rgba(0, 0, 0, .03)</td><td>5,15:1</td><td>3,00</td><td>проходить</td><td>кільце фокуса на картці в картці</td></tr>
+<tr><td><i class="chip" style="background:#9A3C12"></i><code>--color-focus</code> #9A3C12</td><td><i class="chip" style="background:#F4F2F8"></i><code>--bg-hover-panel</code> #F4F2F8</td><td>6,24:1</td><td>3,00</td><td>проходить</td><td>кільце фокуса на пункті меню під курсором</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--bg-hover</code> rgba(40, 32, 70, .07)</td><td>9,44:1</td><td>4,50</td><td>проходить</td><td>вторинна кнопка, рядок меню, наведення</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .12)"></i><code>--bg-active</code> rgba(40, 32, 70, .12)</td><td>8,62:1</td><td>4,50</td><td>проходить</td><td>вторинна кнопка, рядок меню, натиск</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .12)"></i><code>--bg-hover-quiet</code> rgba(40, 32, 70, .12)</td><td>8,62:1</td><td>4,50</td><td>проходить</td><td>рядок картки, поточний рядок меню, наведення</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .18)"></i><code>--bg-active-quiet</code> rgba(40, 32, 70, .18)</td><td>7,70:1</td><td>4,50</td><td>проходить</td><td>рядок картки, поточний рядок меню, натиск</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:#F4F2F8"></i><code>--bg-hover-panel</code> #F4F2F8</td><td>15,50:1</td><td>4,50</td><td>проходить</td><td>пункт лівого меню, наведення</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-text</code> #1B1830</td><td><i class="chip" style="background:color-mix(in srgb, #282046 12%, #FFFFFF)"></i><code>--bg-active-panel</code> color-mix(in srgb, #282046 12%, #FFFFFF)</td><td>13,64:1</td><td>4,50</td><td>проходить</td><td>пункт лівого меню, натиск</td></tr>
+<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:#F4F2F8"></i><code>--bg-hover-panel</code> #F4F2F8</td><td>7,28:1</td><td>4,50</td><td>проходить</td><td>підпис у картці графіка, наведення</td></tr>
+<tr><td><i class="chip" style="background:#514C6B"></i><code>--color-text-muted</code> #514C6B</td><td><i class="chip" style="background:color-mix(in srgb, #282046 12%, #FFFFFF)"></i><code>--bg-active-panel</code> color-mix(in srgb, #282046 12%, #FFFFFF)</td><td>6,41:1</td><td>4,50</td><td>проходить</td><td>підпис у картці графіка, натиск</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-link</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .07)"></i><code>--bg-hover</code> rgba(40, 32, 70, .07)</td><td>9,44:1</td><td>4,50</td><td>проходить</td><td>посилання в тексті, наведення</td></tr>
+<tr><td><i class="chip" style="background:#1B1830"></i><code>--color-link</code> #1B1830</td><td><i class="chip" style="background:rgba(40, 32, 70, .12)"></i><code>--bg-active</code> rgba(40, 32, 70, .12)</td><td>8,62:1</td><td>4,50</td><td>проходить</td><td>посилання в тексті, натиск</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-action</code> #FFFFFF</td><td><i class="chip" style="background:#EC7640"></i><code>--color-action-active</code> #EC7640</td><td>2,90:1</td><td>4,50</td><td>виняток: дефект 12</td><td>головна кнопка, натиск</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-wallet</code> #FFFFFF</td><td><i class="chip" style="background:#514C6B"></i><code>--color-wallet-active</code> #514C6B</td><td>8,09:1</td><td>4,50</td><td>проходить</td><td>кнопки гаманців, натиск</td></tr>
+<tr><td><i class="chip" style="background:#FFFFFF"></i><code>--color-on-danger</code> #FFFFFF</td><td><i class="chip" style="background:color-mix(in srgb, #8A2440 70%, #1B1830)"></i><code>--color-danger-active</code> color-mix(in srgb, #8A2440 70%, #1B1830)</td><td>11,22:1</td><td>4,50</td><td>проходить</td><td>кнопка «Видалити», натиск</td></tr>
 </tbody></table>
 <!-- contrast:end -->
     </div>
@@ -451,7 +476,7 @@
 <div class="tbl" tabindex="0" role="region" aria-label="Дефекти"><table class="site">
 <thead><tr><th>#</th><th>Файл</th><th>Елемент</th><th>Що не так</th><th>Як виправити</th><th>Доказ</th></tr></thead><tbody>
 <tr><td>1 · 1</td><td>wireframes/_concept.css</td><td>фото-фон головної зони month</td><td>Фото вікна майже не видно під тінню 0,86. Фірмовий елемент не пояснює атрибут 4.</td><td>Смуга фото <code>--photo-band</code> 144 px з тінню <code>--photo-shade-soft</code>. Повна тінь лише під текстом.</td><td>Знімок month.html: до — темна пляма, після — вікно видно. Текст на тіні 11,07:1 (contrast.md).</td></tr>
-<tr><td>2 · 2</td><td>concept/tokens.css</td><td>колір лампи як графіка, світла тема</td><td><code>--color-accent</code> на <code>--color-surface</code> = 2,46:1 &lt; 3.</td><td>Новий токен <code>--color-accent-ink</code> #C2521C для знака продукту і фокуса.</td><td>contrast.md: 4,65:1, проходить.</td></tr>
+<tr><td>2 · 2</td><td>design-system/tokens.css</td><td>колір лампи як графіка, світла тема</td><td><code>--color-accent</code> на <code>--color-surface</code> = 2,46:1 &lt; 3.</td><td>Новий токен <code>--color-accent-ink</code> #C2521C для знака продукту і фокуса.</td><td>contrast.md: 4,65:1, проходить.</td></tr>
 <tr><td>3 · 3</td><td>—</td><td>колір помилки</td><td>Перевірка за voice.md: «без залякування». Помилка — приглушена троянда, без червоного.</td><td>Дефектів немає.</td><td><code>--color-error-text</code> #F4B3C2 / #8A2440; заголовок «Не вдалося…» без знака оклику.</td></tr>
 <tr><td>4 · 4</td><td>wireframes/outages-empty.html, outages-loading.html</td><td>фото стану <code>.cx-photo</code></td><td>Одне фото лампи має два різні значення: «відключень немає» і «завантажуємо».</td><td>У порожньому стані — фото вікна ввечері (світло є). Лампа лишається лише в станах завантаження.</td><td>grep <code>us-lamp</code> до: 3 сторінки, після: 2 (обидві -loading).</td></tr>
 <tr><td>5 · 4</td><td>—</td><td>спільні компоненти month і outages</td><td>Перевірка: зона, пілюля, кнопка, стани мають однакові значення на обох екранах.</td><td>Дефектів немає. Різна композиція фото — рішення, запис у «month і outages: порівняння».</td><td>Таблиця порівняння в concept.md.</td></tr>

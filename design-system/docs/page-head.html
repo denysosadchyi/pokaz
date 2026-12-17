@@ -1,0 +1,204 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Заголовок сторінки» · design-system/docs/page-head.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заголовок сторінки · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Заголовок сторінки</h1>
+<p class="lead">Перший рядок робочої області: назва екрана, підзаголовок і період.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>.wf-page-head</code>. Стиль: <a href="../components/page-head.css"><code>components/page-head.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Графік відключень</h1>
+<p>Черга 3.2</p>
+<div class="wf-page-info">
+<span class="wf-period">10 листопада 2026<small>оновлено о 09:30</small></span>
+</div>
+</div></div></div></div>
+</div>
+<ol class="parts">
+<li data-part="h1"><b>Назва екрана</b> Збігається з пунктом навігації. Шрифт Fixel Display.</li>
+<li data-part=".wf-page-head &gt; p"><b>Підзаголовок</b> Лічильник, черга або дата нарахування.</li>
+<li data-part=".wf-period"><b>Період</b> Місяць або дата.</li>
+<li data-part=".wf-period small"><b>Уточнення періоду</b> Вікно подачі або час оновлення.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Назва є завжди. Підзаголовок і період залежать від екрана і стану.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Підзаголовок · <code>month</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Подати показники</h1>
+<p>Лічильник № 0172 5543 · двозонний</p>
+<div class="wf-page-info">
+<span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Лише назва · <code>month-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Подати показники</h1>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Скелет замість підзаголовка · <code>month-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Подати показники</h1>
+<p><span class="wf-skeleton wf-skeleton--sub"></span></p>
+<div class="wf-page-info">
+<span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Календар вікна подачі · <code>reading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Подати показники</h1>
+<div class="cx-head-side">
+<div class="cx-window">
+<div aria-hidden="true" class="cx-window__days"><span class="cx-window__day is-window is-start"><small>нд</small><b>1</b></span><span class="cx-window__day is-window"><small>пн</small><b>2</b></span><span class="cx-window__day is-window is-today"><small>вт</small><b>3</b></span><span class="cx-window__day is-window"><small>ср</small><b>4</b></span><span class="cx-window__day is-window is-end"><small>чт</small><b>5</b></span><span class="cx-window__day is-after is-start"><small>пт</small><b>6</b></span><span class="cx-window__day is-after"><small>сб</small><b>7</b></span><span class="cx-window__day is-after is-end"><small>нд</small><b>8</b></span></div>
+<p class="cx-window__labels"><span class="cx-window__label">подати й виправити</span><span class="cx-window__label cx-window__label--after">далі — за середнім</span></p>
+</div>
+<p class="cx-meter-id" id="meter-id-267"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Лічильник № 0172 5543 · двозонний</p>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Черга, дата і час оновлення · <code>outages</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Графік відключень</h1>
+<p>Черга 3.2</p>
+<div class="wf-page-info">
+<span class="wf-period">10 листопада 2026<small>оновлено о 09:30</small></span>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Лише черга · <code>outages-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Графік відключень</h1>
+<p>Черга 3.2</p>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Дата нарахування · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Сплатити</h1>
+<p>Нараховано 8 листопада</p>
+<div class="wf-page-info">
+<span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>history</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Історія показників і платежів</h1>
+<p>Нові показники і платежі — вгорі</p>
+<div class="wf-page-info">
+<span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>add-account</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Додати рахунок</h1>
+<p>Особовий рахунок на світло</p>
+<div class="wf-page-info">
+<span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Заголовок лише називає екран і місяць.</p>
+<p>Дію екрана має <a href="button-primary.html">«Головна кнопка»</a>. Завантаження заголовка показує <a href="skeleton.html">«Скелет»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Заголовок стоїть один раз на екрані й має єдиний <code>h1</code>. Він каже, де людина і за який період дані. Період важливий для атрибута «Доказ видно, а не сховано»: людина звіряє місяць.</p>
+<p>Назва — дія або предмет: «Подати показники», «Сплатити», «Історія». Стан місяця каже зона, а не заголовок сторінки. Тексти — ключі <code>*.pageHead.*</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Назва екрана і дані, які не змінюються від дії людини.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head">
+<h1>Подати показники</h1>
+<p>Лічильник № 0172 5543 · двозонний</p>
+<div class="wf-page-info">
+<span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+</div>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Стан і помилка стоять у заголовку сторінки. Для них візьміть заголовок <a href="zone.html">«Зона»</a> або <a href="zone-alert.html">«Зона помилки»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><div class="wf-page-head"><h1>Не вдалося завантажити показники і суму</h1><p>Перевірте інтернет і повторіть.</p></div></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Заголовок сторінки</th><td>Назва екрана, <code>h1</code>. Один на сторінку.</td></tr>
+<tr><th scope="row"><a href="zone.html">Зона</a></th><td>Назва блоку, <code>h2</code>. Каже стан або зміст блоку.</td></tr>
+<tr><th scope="row"><a href="header.html">Шапка</a></th><td>Людина і налаштування. Від екрана не залежить.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="switcher.html">Перемикач рахунку</a> · Наступний: <a href="header.html">Шапка</a></p>
+</div>
+</body>
+</html>

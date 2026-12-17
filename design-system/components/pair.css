@@ -1,0 +1,5 @@
+/* Пара полів · design-system/components/pair.css
+   .wf-pair.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-mainbox .wf-pair { gap: var(--space-4); }

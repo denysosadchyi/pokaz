@@ -6,7 +6,7 @@
   check.py --stdin          перевірити текст зі stdin (як markdown)
   check.py --hook-file      PostToolUse-хук: JSON зі stdin, файл з tool_input.file_path
   check.py --chat           Stop-хук: JSON зі stdin, остання відповідь асистента
-  check.py --all            перевірити всі .md і .html у репо (git ls-files)
+  check.py --all            перевірити всі .md і .html у репо, також ще не додані до git
 
 Блоки поза перевіркою:
   - код (``` і `...`), URL, заголовки, цитати (> і <blockquote>);
@@ -392,8 +392,8 @@ def main(argv):
         return 1 if errors(issues) else 0
     files = [a for a in argv if not a.startswith("-")]
     if "--all" in argv:
-        files = subprocess.run(["git", "-C", ROOT, "ls-files", "*.md", "*.html"], capture_output=True, text=True).stdout.split()
-        files = [os.path.join(ROOT, f) for f in files]
+        files = subprocess.run(["git", "-C", ROOT, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.md", "*.html"], capture_output=True, text=True).stdout.split("\0")
+        files = [os.path.join(ROOT, f) for f in sorted(set(files)) if f and os.path.exists(os.path.join(ROOT, f))]
     total = 0
     for f in files:
         issues = check_file(f)

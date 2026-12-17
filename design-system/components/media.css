@@ -1,0 +1,19 @@
+/* Медіа-блок · design-system/components/media.css
+   .wf-media: фото або значок і текст.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* ── Фото стану поруч із текстом (помилка, завантаження, успіх) ── */
+.wf-mainbox .wf-media > div > * { margin: 0; }
+.wf-mainbox .wf-media > div > * + * { margin-top: var(--space-3); }
+/* ── Довідка «Де знайти номер рахунку»: схема платіжки і список ── */
+.wf-context .wf-zone > .wf-media { grid-template-columns: var(--photo-state-sm) minmax(0, 1fr); gap: var(--space-5); align-items: center; margin: 0; }
+/* Помилка: фото поруч з причиною і строком, як картинка і текст в одному рядку.
+   Так фото не лишає порожнього місця праворуч */
+.wf-zone--hist > .wf-media {
+  grid-template-columns: var(--photo-state) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+  margin: 0 0 var(--space-4);
+}
+.wf-zone--hist > .wf-media p { margin: 0; font-size: var(--fs-md); }
+.wf-zone--hist > .wf-media p + p { margin-top: var(--space-2); }

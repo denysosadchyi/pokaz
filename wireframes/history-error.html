@@ -8,26 +8,24 @@
     → «error: показників немає, пояснюємо причину» (errGone) → [Подати показники].
   Перший варіант стану: показників немає наступного дня. Вихід: «Ще раз подати показники за листопад 2026» (reading.html), до 5 листопада, з цифрами для звірки.
   Другий варіант (затримка нарахування, нова дата; errLate → wait) — у .wf-note.
-  Компонування (_conventions.md, р. 9): голова сторінки — h1 і рядок контексту;
-    робоча колонка — зона 1 «Записи за місяцями»;
-    колонка контексту — зона 2 «Нарахування», зона 3 «Лічильник». Адресу показує перемикач.
+  Компонування (_conventions.md, р. 9): голова сторінки — лише h1; робоча колонка — зона 1, верх .cx-state, під ним цифри для звірки і дія.
+  Список інших місяців прибрано: про них каже рядок «Інші показники і платежі збережено».
+  Стан на 2026-12-10 (дизайнер): верх стану — ілюстрація, заголовок 32 px і текст по центру. Колонки контексту і періоду немає.
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Історія · помилка · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-history.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -72,77 +70,39 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Історія показників і платежів</h1>
-            <p>Нові показники і платежі — вгорі</p>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-            </div>
           </div>
           <section class="wf-zone wf-zone--primary wf-zone--hist" aria-labelledby="hist-records" role="alert">
-            <h2 id="hist-records">Показників за листопад немає</h2>
-            <div class="wf-media">
-              <figure class="cx-photo"><img src="../concept/img/us-building-night.jpg" alt="" width="1200" height="675"></figure>
-              <div>
+            <div class="cx-state">
+              <figure class="cx-ill"><img src="../concept/img/ill-error-history.png" alt="" width="600" height="600"></figure>
+              <h2 id="hist-records">Показників за листопад немає</h2>
                 <p>Показники від 3 листопада не збереглися через збій на нашому боці.</p>
                 <p>Подайте їх ще раз до 5 листопада включно. Якщо не подасте, нарахуємо за середнім споживанням.</p>
+              <p class="wf-muted">Інші показники і платежі збережено.</p>
+            </div>
+            <p class="wf-muted">Ваші показники: звірте їх з лічильником, а потім подайте знову.</p>
+            <div class="wf-hist__grid">
+              <div class="wf-hist__tile">
+                <h3><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h3>
+                <p class="wf-hist__value">12 702<span class="wf-unit">кВт·год</span></p>
+              </div>
+              <div class="wf-hist__tile">
+                <h3><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h3>
+                <p class="wf-hist__value">5 341<span class="wf-unit">кВт·год</span></p>
+              </div>
+              <div class="wf-hist__tile">
+                <h3><iconify-icon icon="tabler:clock" aria-hidden="true"></iconify-icon>Подано</h3>
+                <p class="wf-hist__value"><time datetime="2026-11-03T19:42">3 листопада, 19:42</time></p>
+                <p class="wf-hist__sub">Наталя, за фото</p>
               </div>
             </div>
-            <dl class="wf-dl">
-              <dt><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon> День</dt><dd class="wf-big">12 702<span class="wf-unit">кВт·год</span></dd>
-              <dt><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon> Ніч</dt><dd class="wf-big">5 341<span class="wf-unit">кВт·год</span></dd>
-              <dt>Подано</dt><dd><time datetime="2026-11-03T19:42">3 листопада 2026, 19:42</time></dd>
-              <dt>Хто подав</dt><dd>Наталя, за фото</dd>
-            </dl>
-            <p class="wf-muted">Ваші показники: звірте їх з лічильником, а потім подайте знову.</p>
             <footer>
               <a class="wf-button wf-primary" href="reading.html"><iconify-icon icon="tabler:refresh" aria-hidden="true"></iconify-icon>Подати показники</a>
             </footer>
 
-            <ol class="wf-hist" aria-label="Інші показники і платежі збережено">
-              <li class="wf-hist__month" aria-labelledby="m-2026-10">
-                <header>
-                  <h3 id="m-2026-10">Жовтень 2026</h3>
-                  <span class="wf-status wf-status--ok">прийнято</span>
-                </header>
-                <div class="wf-hist__grid">
-                  <div class="wf-hist__tile">
-                    <h4><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h4>
-                    <p class="wf-hist__value">12 480<span class="wf-unit">кВт·год</span></p>
-                  </div>
-                  <div class="wf-hist__tile">
-                    <h4><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h4>
-                    <p class="wf-hist__value">5 236<span class="wf-unit">кВт·год</span></p>
-                  </div>
-                  <div class="wf-hist__tile">
-                    <h4><iconify-icon icon="tabler:clock" aria-hidden="true"></iconify-icon>Подано</h4>
-                    <p class="wf-hist__value"><time datetime="2026-10-03">3 жовтня</time></p>
-                    <p class="wf-hist__sub">Наталя, вручну</p>
-                  </div>
-                </div>
-              </li>
-            </ol>
           </section>
           </div>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Зона 2. Нарахування. Дата та сама, але основа залежить від нової подачі. Окремої дії немає: вихід — у зоні 1. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="hist-charge">
-            <h2 id="hist-charge"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>Нарахування</h2>
-            <p><strong>Нарахуємо <time datetime="2026-11-08">8 листопада 2026</time></strong></p>
-            <p class="wf-muted">За новими показниками, якщо подасте їх до 5 листопада. Якщо ні — за середнім споживанням.</p>
-          </section>
-
-          <!-- Зона 3. Лічильник. Jobs: R4 (до якого лічильника належать записи). Адресу показує перемикач, тут її немає. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="hist-meter">
-            <h2 id="hist-meter"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Лічильник</h2>
-            <dl class="wf-dl">
-              <dt>Номер</dt><dd>0172 5543</dd>
-              <dt>Тип</dt><dd>двозонний: день і ніч</dd>
-            </dl>
-          </section>
-        </aside>
       </div>
     </main>
   </div>

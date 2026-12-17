@@ -2,31 +2,29 @@
 <!--
   Екран: Подати показники · головний · month-empty.html. Стан «порожній» (sitemap.md, колонка «Стани»).
   Базова сторінка — month.html. Шапка, сайдбар, голова сторінки і порядок зон ті самі, змінено лише вміст.
-  Компонування — _conventions.md, р. 9: робоча колонка .wf-work + колонка контексту aside.wf-context.
+  Компонування — _conventions.md, р. 9: лише робоча колонка .wf-work. Колонки контексту немає.
 
   Крок main flow (flows.md, «M»): розвилка «Особовий рахунок уже є?» — ні → [empty: рахунків ще немає] → [Додати рахунок].
   Вихід: головна дія «Додати рахунок» (add-account.html), 1 клік (sitemap.md, «Глибина»).
   Далі flow M іде до «Показники цього місяця вже прийнято?», а якщо рахунок не підключено — у flow R7.
 
-  Рішення про колонку контексту: лишаємо обидві зони («Баланс», «Попередні показники»).
-  Причина: кожна зона має задачу — вона каже, які дані тут з'являться після «Додати рахунок».
-  Так людина вже знає, де шукати суму і показники. Тексти зон різні, повторів немає. Дій у зонах немає.
+  Рішення про колонку контексту (2026-12-10, дизайнер): бенто з порожніми плитками прибрано.
+  Причина: порожні плитки не мають даних і відволікають від головної дії «Додати рахунок».
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Подати показники · порожній · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки Solar. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -71,11 +69,10 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Подати показники</h1>
-            <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
           </div>
-            <section class="wf-zone wf-zone--primary" aria-labelledby="month-status">
+            <section class="wf-zone wf-zone--primary wf-zone--empty" aria-labelledby="month-status">
+              <figure class="cx-ill"><img src="../concept/img/ill-empty-account.png" alt="" width="600" height="600"></figure>
               <h2 id="month-status">Рахунків ще немає</h2>
-              <figure class="cx-photo"><img src="../concept/img/us-meter.jpg" alt="" width="1200" height="675"></figure>
               <p>Додайте особовий рахунок, щоб подавати показники й бачити статус місяця.</p>
               <p class="wf-muted">Номер рахунку є в договорі та платіжці за світло.</p>
               <footer>
@@ -85,30 +82,6 @@
           </div>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Бенто «Дані місяця» (див. month.html) — той самий каркас, дані порожні: рахунку ще немає. -->
-          <section class="wf-bento" aria-label="Сума і попередні показники">
-            <article class="wf-tile wf-tile--balance" aria-labelledby="balance">
-              <h2 id="balance"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>До сплати за листопад</h2>
-              <p class="wf-muted">Суму покажемо, коли додасте рахунок.</p>
-            </article>
-            <article class="wf-tile wf-tile--prev" aria-labelledby="last-reading">
-              <h2 id="last-reading"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Попередні показники</h2>
-              <p class="wf-muted">Попередніх показників ще немає.</p>
-            </article>
-            <article class="wf-tile wf-tile--day">
-              <h3><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h3>
-              <p class="wf-tile__value wf-muted">—</p>
-            </article>
-            <article class="wf-tile wf-tile--night">
-              <h3><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h3>
-              <p class="wf-tile__value wf-muted">—</p>
-            </article>
-          </section>
-
-        </aside>
       </div>
     </main>
   </div>

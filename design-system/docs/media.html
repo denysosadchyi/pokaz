@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Медіа-блок» · design-system/docs/media.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Медіа-блок · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Медіа-блок</h1>
+<p class="lead">Рядок з двох частин: зображення і текст, який до нього належить.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>.wf-media</code>. Стиль: <a href="../components/media.css"><code>components/media.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-media">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+<div>
+<p>Подано <time datetime="2026-11-03T19:42">3 листопада 2026, 19:42</time> · Наталя, за фото</p>
+</div>
+</div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".cx-badge"><b>Зображення</b> Тут <a href="badge.html">«Значок стану»</a>. На <code>add-account</code> — малюнок платіжки.</li>
+<li data-part=".wf-media &gt; div"><b>Текст</b> Дата, автор і спосіб подачі.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Ширину зображення задає його вміст.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Значок і підпис подачі · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-media">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+<div>
+<p>Подано <time datetime="2026-11-03T19:42">3 листопада 2026, 19:42</time> · Наталя, за фото</p>
+</div>
+</div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Малюнок платіжки і список · <code>add-account</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><div class="wf-media">
+<div aria-hidden="true" class="cx-bill"><span class="cx-bill__logo"></span><span class="cx-bill__num"></span><i></i><i></i><i></i><i></i><span class="cx-bill__sum"></span></div>
+<ul class="wf-list">
+<li>У платіжці, угорі праворуч.</li>
+<li>У договорі, на першій сторінці.</li>
+<li>Суму платежу — у виписці банку.</li>
+</ul>
+</div></section></aside></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Блок ставить малюнок поруч з текстом.</p>
+<p>Дію поруч має <a href="button.html">«Вторинна кнопка»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Блок дає доказ або підказку: «Подано 3 листопада 2026, 19:42 · Наталя, за фото». Людина бачить, хто і коли подав показники (<a class="job-ref" href="../../personas.html#job-e1">E1</a>).</p>
+<p>Малюнок платіжки показує місце номера. Текст поруч називає це місце словами, тому малюнок не є єдиним джерелом.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Значок і текст говорять про одне.</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-media">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+<div>
+<p>Подано <time datetime="2026-11-03T19:42">3 листопада 2026, 19:42</time> · Наталя, за фото</p>
+</div>
+</div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Ілюстрація стану стиснута в рядок. Для порожнього стану візьміть компонент <a href="illustration.html">«Ілюстрація стану»</a> по центру <a href="zone-empty.html">«Порожня зона»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div class="wf-media"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-bill.png" width="600"/></figure><div><p>Ви нічого не винні</p></div></div></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Медіа-блок</th><td>Зображення допомагає прочитати текст поруч.</td></tr>
+<tr><th scope="row"><a href="illustration.html">Ілюстрація стану</a></th><td>Зображення стоїть над текстом по центру і задає настрій стану.</td></tr>
+<tr><th scope="row"><a href="badge.html">Значок стану</a></th><td>Лише знак. Медіа-блок — його місце поруч з текстом.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="dl.html">Список визначень</a> · Наступний: <a href="tile.html">Плитка з числом</a></p>
+</div>
+</body>
+</html>

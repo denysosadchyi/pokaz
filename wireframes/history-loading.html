@@ -15,17 +15,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Історія · завантаження · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-history.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -53,7 +51,7 @@
       <nav class="wf-nav" aria-label="Головна навігація">
         <ul>
           <li><a href="month.html"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a></li>
-          <li><a href="bill.html"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge wf-nav__badge--wait" aria-label="до сплати: завантажуємо">…</span></a></li>
+          <li><a href="bill.html"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge" aria-label="до сплати: завантажуємо">…</span></a></li>
           <li><a href="history.html" aria-current="page"><iconify-icon icon="tabler:history" aria-hidden="true"></iconify-icon>Історія</a></li>
           <li><a href="outages.html"><iconify-icon icon="tabler:bolt-off" aria-hidden="true"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span class="wf-nav__day" role="img" aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30."><b class="wf-nav__now" style="left: 39.6%" data-t="09:30"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span class="wf-nav__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
         </ul>
@@ -76,27 +74,26 @@
           </div>
           <section class="wf-zone wf-zone--primary wf-zone--hist" aria-labelledby="hist-records">
             <h2 id="hist-records">Показники і платежі</h2>
-            <figure class="cx-photo cx-photo--pulse"><img src="../concept/img/us-lamp.jpg" alt="" width="1200" height="1837"></figure>
             <p class="wf-muted" role="status">Завантажуємо показники і платежі…</p>
-            <span class="wf-skeleton" style="width: 60%"></span>
+            <span class="wf-skeleton wf-skeleton--w60"></span>
 
             <ol class="wf-hist" aria-hidden="true">
               <li class="wf-hist__month">
-                <header><span class="wf-skeleton" style="width: 120px"></span></header>
+                <header><span class="wf-skeleton wf-skeleton--title"></span></header>
                 <div class="wf-hist__grid">
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
                 </div>
               </li>
               <li class="wf-hist__month">
-                <header><span class="wf-skeleton" style="width: 120px"></span></header>
+                <header><span class="wf-skeleton wf-skeleton--title"></span></header>
                 <div class="wf-hist__grid">
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
-                  <div class="wf-hist__tile"><span class="wf-skeleton" style="width: 70%"></span><span class="wf-skeleton wf-skeleton--lg" style="width: 50%"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+                  <div class="wf-hist__tile"><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
                 </div>
               </li>
             </ol>
@@ -110,19 +107,19 @@
           <!-- Зона 2. Нарахування. Смуги на місці дати, основи і кнопок. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="hist-charge">
             <h2 id="hist-charge"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>Нарахування</h2>
-            <span class="wf-skeleton wf-skeleton--lg" style="width: 70%"></span>
-            <span class="wf-skeleton" style="width: 85%"></span>
+            <span class="wf-skeleton wf-skeleton--lg wf-skeleton--w70"></span>
+            <span class="wf-skeleton wf-skeleton--w85"></span>
             <footer>
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 140px; height: 44px"></span>
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 120px; height: 44px"></span>
+              <span class="wf-skeleton wf-skeleton--lg wf-skeleton--action wf-skeleton--touch"></span>
+              <span class="wf-skeleton wf-skeleton--lg wf-skeleton--title wf-skeleton--touch"></span>
             </footer>
           </section>
 
           <!-- Зона 3. Лічильник. Смуги на місці номера і типу. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="hist-meter">
             <h2 id="hist-meter"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Лічильник</h2>
-            <span class="wf-skeleton" style="width: 60%"></span>
-            <span class="wf-skeleton" style="width: 80%"></span>
+            <span class="wf-skeleton wf-skeleton--w60"></span>
+            <span class="wf-skeleton wf-skeleton--w80"></span>
           </section>
 
         </aside>

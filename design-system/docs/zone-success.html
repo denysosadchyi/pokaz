@@ -1,0 +1,247 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Зона успіху» · design-system/docs/zone-success.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зона успіху · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Зона успіху</h1>
+<p class="lead">Головна зона з <code>role="status"</code>. Факт у заголовку, під ним — дані, які ми прийняли.</p>
+<p>Рівень: <a href="index.html#orhanizmy">організм</a>. Код: <code>role=&quot;status&quot;</code>. Стиль: <a href="../components/zone-success.css"><code>components/zone-success.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-329" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-success-pay.png" width="600"/></figure>
+<h2 id="pay-329">Сплачено</h2>
+<p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status wf-status--ok">листопад закрито</span></p>
+<p class="wf-muted"><time datetime="2026-11-10T08:15">10 листопада, 08:15</time> · Google Pay · квитанція № 7731-0925</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+<button class="wf-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:file-download"></iconify-icon>Квитанція, PDF</button>
+</footer>
+</section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".cx-ill"><b>Ілюстрація</b> Компонент <a href="illustration.html">«Ілюстрація стану»</a>.</li>
+<li data-part="h2"><b>Факт</b> Що зроблено, з зеленою галочкою.</li>
+<li data-part=".wf-hero"><b>Сума</b> Компонент <a href="hero.html">«Велике число»</a>.</li>
+<li data-part=".wf-status"><b>Стан місяця</b> Компонент <a href="status.html">«Мітка статусу»</a> з <code>--ok</code>.</li>
+<li data-part="footer"><b>Наступна дія</b> Квитанція або наступний крок.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіантів три, по одному на кожну дію продукту.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Сплачено · <code>bill-success</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-330" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-success-pay.png" width="600"/></figure>
+<h2 id="pay-330">Сплачено</h2>
+<p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status wf-status--ok">листопад закрито</span></p>
+<p class="wf-muted"><time datetime="2026-11-10T08:15">10 листопада, 08:15</time> · Google Pay · квитанція № 7731-0925</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+<button class="wf-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:file-download"></iconify-icon>Квитанція, PDF</button>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Показники прийнято · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="reading-meter-331" class="wf-zone wf-zone--primary" role="status">
+<h2 id="reading-meter-331">Листопад 2026: <span class="wf-status wf-status--ok">показники прийнято</span></h2>
+<div class="wf-media">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+<div>
+<p>Подано <time datetime="2026-11-03T19:42">3 листопада 2026, 19:42</time> · Наталя, за фото</p>
+</div>
+</div>
+<div class="wf-cols wf-cols--even cx-accepted">
+<article aria-label="Прийняті показники">
+<h3>Лічильник № 0172 5543 · двозонний</h3>
+<dl class="wf-dl">
+<dt><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon> День</dt><dd class="wf-big">12 702<span class="wf-unit">кВт·год</span></dd>
+<dt><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon> Ніч</dt><dd class="wf-big">5 341<span class="wf-unit">кВт·год</span></dd>
+</dl>
+<h3>Сума</h3>
+<p class="wf-hero"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">орієнтовна</span></p>
+<p>Спожито 327 кВт·год: день 222, ніч 105.</p>
+</article>
+<figure class="cx-shot cx-shot--ok"><img alt="Ваше фото лічильника, 3 листопада" height="675" src="../../concept/img/us-meter.jpg" width="1200"/><span aria-hidden="true" class="cx-shot__badge"><iconify-icon icon="tabler:circle-check"></iconify-icon></span></figure>
+</div>
+<footer>
+<a class="wf-button wf-primary cx-submit" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon>Виправити показники</a>
+<span class="wf-muted">для вул. Липова, 14, кв. 27</span>
+</footer>
+<table class="cx-calc">
+<caption class="wf-muted">З чого складається сума</caption>
+<thead>
+<tr>
+<th scope="col">Зона</th>
+<th class="wf-num" scope="col">3 жовтня, кВт·год</th>
+<th class="wf-num" scope="col">3 листопада, кВт·год</th>
+<th class="wf-num" scope="col">Спожито, кВт·год</th>
+<th class="wf-num" scope="col">Сума, ₴</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">День · 4,32 ₴ за кВт·год</th><td class="wf-num">12 480</td><td class="wf-num">12 702</td><td class="wf-num">222</td><td class="wf-num">959,04</td></tr>
+<tr><th scope="row">Ніч · 4,32 ₴ за кВт·год × 0,5</th><td class="wf-num">5 236</td><td class="wf-num">5 341</td><td class="wf-num">105</td><td class="wf-num">226,80</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Разом</th><td></td><td></td><td class="wf-num">327</td><td class="wf-num">1 185,84</td></tr>
+</tfoot>
+</table>
+<p class="wf-muted">Попередні показники: подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Рахунок підключено · <code>add-account-success</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="add-form-332" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-success-account.png" width="600"/></figure>
+<h2 id="add-form-332">Рахунок підключено</h2>
+<p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
+<p class="wf-muted">Київ · рахунок № 2600 418 375 · договір на Наталю Коваль</p>
+<p class="wf-muted">Лічильник № 0172 5543 · двозонний</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Зона сама на курсор не реагує. Стани мають дії в ній. Після успіху вимкнених дій немає.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="add-form-333" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<h2 id="add-form-333">Рахунок підключено</h2>
+<p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
+<p class="wf-muted">Київ · рахунок № 2600 418 375 · договір на Наталю Коваль</p>
+<p class="wf-muted">Лічильник № 0172 5543 · двозонний</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="add-form-334" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<h2 id="add-form-334">Рахунок підключено</h2>
+<p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
+<p class="wf-muted">Київ · рахунок № 2600 418 375 · договір на Наталю Коваль</p>
+<p class="wf-muted">Лічильник № 0172 5543 · двозонний</p>
+<footer>
+<a class="wf-button wf-primary" data-force="hover" href="#"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="add-form-335" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<h2 id="add-form-335">Рахунок підключено</h2>
+<p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
+<p class="wf-muted">Київ · рахунок № 2600 418 375 · договір на Наталю Коваль</p>
+<p class="wf-muted">Лічильник № 0172 5543 · двозонний</p>
+<footer>
+<a class="wf-button wf-primary" data-force="active" href="#"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус на першій дії · <code>:focus-visible</code></figcaption>
+<div inert class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="add-form-336" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<h2 id="add-form-336">Рахунок підключено</h2>
+<p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
+<p class="wf-muted">Київ · рахунок № 2600 418 375 · договір на Наталю Коваль</p>
+<p class="wf-muted">Лічильник № 0172 5543 · двозонний</p>
+<footer>
+<a class="wf-button wf-primary" data-force="focus" href="#"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Зона відповідає на питання «чи прийняли мої показники?» одразу і без листа. Вона повторює показники, суму, дату й автора. Людина звіряє їх і не шукає підтвердження вдруге (<a class="job-ref" href="../../personas.html#job-m">M</a>, <a class="job-ref" href="../../personas.html#job-e1">E1</a>).</p>
+<p>Тон рівний: «Сплачено», «показники прийнято». Вітань і знаків оклику немає.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Факт у заголовку, під ним доказ.</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="add-form-337" class="wf-zone wf-zone--primary wf-zone--state" role="status">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-success-account.png" width="600"/></figure>
+<h2 id="add-form-337">Рахунок підключено</h2>
+<p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
+<p class="wf-muted">Київ · рахунок № 2600 418 375 · договір на Наталю Коваль</p>
+<p class="wf-muted">Лічильник № 0172 5543 · двозонний</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Банк ще не відповів, а зона каже «Сплачено». До відповіді банку візьміть компонент <a href="loading.html">«Рядок завантаження»</a> або <a href="status.html">«Мітка статусу»</a>.</figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" role="status"><h2>Сплачено</h2><p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">банк ще не відповів</span></p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Зона успіху</th><td>Результат відомий і добрий.</td></tr>
+<tr><th scope="row"><a href="loading.html">Рядок завантаження</a></th><td>Результат ще невідомий. Теж <code>role="status"</code>, але без галочки.</td></tr>
+<tr><th scope="row"><a href="zone-alert.html">Зона помилки</a></th><td>Результат відомий, дію не прийнято.</td></tr>
+<tr><th scope="row"><a href="zone-empty.html">Порожня зона</a></th><td>Дії ще не було.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="zone-alert.html">Зона помилки</a> · Наступний: <a href="zone-empty.html">Порожня зона</a></p>
+</div>
+</body>
+</html>

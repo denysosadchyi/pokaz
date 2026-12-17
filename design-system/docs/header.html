@@ -1,0 +1,155 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Шапка» · design-system/docs/header.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шапка · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Шапка</h1>
+<p class="lead">Смуга над екраном: знак продукту, людина, її роль і кнопка налаштувань.</p>
+<p>Рівень: <a href="index.html#orhanizmy">організм</a>. Код: <code>.wf-header</code>. Стиль: <a href="../components/header.css"><code>components/header.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<header class="wf-header">
+<a class="wf-product" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a>
+<div class="wf-user">
+<img alt="" class="wf-avatar wf-avatar--photo" height="36" src="../../concept/img/avatar-natalia.jpg" width="36"/>
+<span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
+<button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button>
+</div>
+</header>
+</div>
+<ol class="parts">
+<li data-part=".wf-wordmark--lockup"><b>Знак продукту</b> Знак-вікно і назва. Веде на головний екран.</li>
+<li data-part=".wf-avatar--photo"><b>Фото профілю</b> Розмір задає <code>--size-avatar</code>.</li>
+<li data-part=".wf-user__name"><b>Імʼя і роль</b> Роль каже, які права має людина на цьому рахунку.</li>
+<li data-part=".wf-icon-button"><b>Кнопка налаштувань</b> Це компонент <a href="icon-button.html">«Кнопка-іконка»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіант один. Він однаковий на всіх екранах і в усіх станах. Висоту задає <code>--size-header</code>.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Усі екрани</figcaption>
+<div class="stage device">
+<header class="wf-header">
+<a class="wf-product" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a>
+<div class="wf-user">
+<img alt="" class="wf-avatar wf-avatar--photo" height="36" src="../../concept/img/avatar-natalia.jpg" width="36"/>
+<span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
+<button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button>
+</div>
+</header>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Дію мають логотип і кнопка налаштувань. Логотип показує наведення плашкою <code>--bg-hover</code>. Вимкнути можна лише кнопку: перехід на головний екран доступний завжди.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<header class="wf-header"><a class="wf-product" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a><button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<header class="wf-header"><a class="wf-product" data-force="hover" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a><button aria-label="Налаштування" class="wf-icon-button" data-force="hover" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<header class="wf-header"><a class="wf-product" data-force="active" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a><button aria-label="Налаштування" class="wf-icon-button" data-force="active" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури, логотип · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<header class="wf-header"><a class="wf-product" data-force="focus" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a><button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури, кнопка · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<header class="wf-header"><a class="wf-product" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a><button aria-label="Налаштування" class="wf-icon-button" data-force="focus" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено, кнопка · <code>disabled</code></figcaption>
+<div class="stage device">
+<header class="wf-header"><a class="wf-product" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a><button aria-label="Налаштування" class="wf-icon-button" disabled="" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button></header>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Шапка стоїть першою на кожному екрані. Вона показує імʼя і роль людини: «власниця договору». Орендар і власник бачать той самий рахунок, тому роль потрібна завжди.</p>
+<p>Шапка не показує стан місяця і не має дій з рахунком. Тексти — ключі <code>common.header.*</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Шапка каже, хто в кабінеті. Адресу каже перемикач рахунку під нею.</figcaption>
+<div class="stage device">
+<header class="wf-header">
+<a class="wf-product" href="#"><img alt="Показ" class="wf-wordmark wf-wordmark--lockup" height="32" src="../../concept/img/logo-pokaz-lockup.svg" width="125"/></a>
+<div class="wf-user">
+<img alt="" class="wf-avatar wf-avatar--photo" height="36" src="../../concept/img/avatar-natalia.jpg" width="36"/>
+<span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
+<button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button>
+</div>
+</header>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Назва екрана й адреса стоять у шапці. Для назви екрана візьміть компонент <a href="page-head.html">«Заголовок сторінки»</a>, для адреси — <a href="switcher.html">«Перемикач рахунку»</a>.</figcaption>
+<div class="stage device">
+<header class="wf-header"><h2>Сплатити · вул. Липова, 14, кв. 27</h2><div class="wf-user">
+<img alt="" class="wf-avatar wf-avatar--photo" height="36" src="../../concept/img/avatar-natalia.jpg" width="36"/>
+<span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
+<button aria-label="Налаштування" class="wf-icon-button" type="button"><iconify-icon aria-hidden="true" icon="tabler:settings"></iconify-icon></button>
+</div></header>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Шапка</th><td>Дані про людину: імʼя, роль, налаштування. Вміст не залежить від екрана.</td></tr>
+<tr><th scope="row"><a href="page-head.html">Заголовок сторінки</a></th><td>Дані про екран: назва, лічильник, період. Вміст свій на кожному екрані.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="page-head.html">Заголовок сторінки</a> · Наступний: <a href="nav.html">Глобальна навігація</a></p>
+</div>
+</body>
+</html>

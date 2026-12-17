@@ -3,7 +3,8 @@
   Екран: Подати показники · reading-empty.html (sitemap.md, «Екрани»). Група «Показники». Екран дії й екран введення.
   Jobs: M, R1, R2, R4, R5, R6, R7, E1, E2, E4, H4 [?].
   Стан «порожній» (sitemap.md, колонка «Стани»). Базова сторінка — reading.html. Шапка, сайдбар і порядок зон ті самі.
-  Компонування (_conventions.md, розділ 9): .wf-page-head; робоча колонка — зона показників з полями і головною дією; колонка контексту — «Строки».
+  Компонування (_conventions.md, розділ 9): .wf-page-head; робоча колонка — зона показників: верх .cx-state, поля і головна дія. Колонки «Строки» немає: строк стоїть у тексті.
+  Стан на 2026-12-10 (дизайнер): верх стану — ілюстрація, заголовок 32 px і текст по центру. Колонки контексту і періоду немає.
   Окремої зони «Попередні показники» немає: їхні цифри стоять під полями.
 
   Крок main flow (flows.md, «M. Закрити місяць без сумніву»): вузол [Подати показники].
@@ -19,18 +20,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Подати показники · порожній · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-reading.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="_digits.js" defer></script>
 </head>
 <body>
   <div class="device" data-url="pokaz.ua/reading">
@@ -76,81 +76,87 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Подати показники</h1>
-            <p>За фото або вручну</p>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+            <!-- Праворуч від назви: вікно подачі і лічильник. Вузька обгортка — під назвою -->
+            <div class="cx-head-side">
+              <div class="cx-window">
+                <div class="cx-window__days" aria-hidden="true"><span class="cx-window__day is-window is-start"><small>нд</small><b>1</b></span><span class="cx-window__day is-window"><small>пн</small><b>2</b></span><span class="cx-window__day is-window is-today"><small>вт</small><b>3</b></span><span class="cx-window__day is-window"><small>ср</small><b>4</b></span><span class="cx-window__day is-window is-end"><small>чт</small><b>5</b></span><span class="cx-window__day is-after is-start"><small>пт</small><b>6</b></span><span class="cx-window__day is-after"><small>сб</small><b>7</b></span><span class="cx-window__day is-after is-end"><small>нд</small><b>8</b></span></div>
+                <p class="cx-window__labels"><span class="cx-window__label">подати й виправити</span><span class="cx-window__label cx-window__label--after">далі — за середнім</span></p>
+              </div>
+              <p class="cx-meter-id" id="meter-id"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Лічильник № 0172 5543 · двозонний</p>
             </div>
           </div>
           <section class="wf-zone wf-zone--primary" aria-labelledby="reading-meter">
             <h2 id="reading-meter">Листопад 2026: <span class="wf-status">чекає перших показників</span></h2>
-            <div class="wf-media">
-              <span class="cx-badge cx-badge--accent" aria-hidden="true"><iconify-icon icon="tabler:gauge"></iconify-icon></span>
-              <div>
-                <p>Подайте показники до 5 листопада включно.</p>
-              </div>
-            </div>
+            <p>Подайте показники до 5 листопада включно.</p>
             <form id="reading-form">
-              <fieldset class="cx-meter">
-                <legend><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Лічильник № 0172 5543 · двозонний</legend>
+              <fieldset class="cx-meter" aria-labelledby="meter-id">
                 <!-- Два рівноправні шляхи (бриф, рішення 2): фото і ручний ввід. Колонки однакової ширини. -->
                 <div class="wf-cols wf-cols--even wf-cols--or cx-ways">
                   <div>
-                    <h3><iconify-icon icon="tabler:camera" aria-hidden="true"></iconify-icon>За фото</h3>
-                    <figure class="cx-shot"><img src="../concept/img/us-meter.jpg" alt="" width="1200" height="675"></figure>
-                    <p class="wf-muted">Розпізнаємо цифри з фото.</p>
-                    <a class="wf-button" href="reading-loading.html"><iconify-icon icon="tabler:upload" aria-hidden="true"></iconify-icon>Завантажити фото</a>
+                    <h3>За фото</h3>
+                    <!-- Фото ще не вибрано: поле для фото з кнопкою всередині. Усе поле — ціль натискання і перетягування; файл вибирає поле вводу всередині.
+                         Після вибору — фото лічильника і розпізнавання (reading-loading) -->
+                    <label class="cx-drop">
+                      <input class="cx-drop__input" type="file" accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats drop-tips" onchange="location.href='reading-loading.html'">
+                      <span class="cx-drop__body">
+                        <iconify-icon icon="tabler:photo-up" aria-hidden="true"></iconify-icon>
+                        <span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+                        <span class="cx-drop__or cx-drop__desk" aria-hidden="true">або</span>
+                        <!-- Кнопка — частина поля: натиск у будь-якому місці поля робить те саме. Фокус поля вводу видно на кнопці -->
+                        <span class="wf-button cx-drop__button"><iconify-icon icon="tabler:upload" aria-hidden="true"></iconify-icon>Завантажити фото</span>
+                        <span class="cx-drop__formats" id="drop-formats">JPG, PNG або HEIC, до 10 МБ</span>
+                      </span>
+                      <ul class="cx-drop__tips" id="drop-tips">
+                        <li><iconify-icon icon="tabler:check" aria-hidden="true"></iconify-icon>Усі цифри в кадрі</li>
+                        <li><iconify-icon icon="tabler:check" aria-hidden="true"></iconify-icon>Без відблиску</li>
+                        <li><iconify-icon icon="tabler:check" aria-hidden="true"></iconify-icon>Рівно, не під кутом</li>
+                      </ul>
+                    </label>
                   </div>
                   <div>
-                    <h3><iconify-icon icon="tabler:keyboard" aria-hidden="true"></iconify-icon>Вручну</h3>
-                    <p class="wf-muted">Цифри до коми, як на лічильнику.</p>
+                    <h3>Вручну</h3>
                     <div class="wf-pair">
-                      <div class="wf-field">
-                        <label for="reading-day"><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День, кВт·год</label>
-                        <input id="reading-day" name="day" inputmode="numeric" autocomplete="off" aria-describedby="reading-day-prev">
-                        <small id="reading-day-prev" class="wf-muted">Попередніх показників ще немає</small>
+                      <div class="wf-field cx-mfield">
+                        <label for="reading-day">День</label>
+                        <div class="cx-mfield__box"><iconify-icon class="cx-mfield__icon" icon="tabler:sun" aria-hidden="true"></iconify-icon><input id="reading-day" name="day" inputmode="numeric" autocomplete="off" data-digits="6" spellcheck="false" enterkeyhint="next"><span class="cx-mfield__unit" aria-hidden="true">кВт·год</span></div>
                       </div>
-                      <div class="wf-field">
-                        <label for="reading-night"><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч, кВт·год</label>
-                        <input id="reading-night" name="night" inputmode="numeric" autocomplete="off" aria-describedby="reading-night-prev">
-                        <small id="reading-night-prev" class="wf-muted">Попередніх показників ще немає</small>
+                      <div class="wf-field cx-mfield">
+                        <label for="reading-night">Ніч</label>
+                        <div class="cx-mfield__box"><iconify-icon class="cx-mfield__icon" icon="tabler:moon" aria-hidden="true"></iconify-icon><input id="reading-night" name="night" inputmode="numeric" autocomplete="off" data-digits="6" spellcheck="false" enterkeyhint="next"><span class="cx-mfield__unit" aria-hidden="true">кВт·год</span></div>
                       </div>
                     </div>
+                    <!-- Порожній стан: попередніх показників немає. Мала ілюстрація стоїть там, де на базовій сторінці підпис «Подано…» -->
+                    <p class="wf-muted wf-after-fields cx-first"><img src="../concept/img/ill-empty-reading.png" alt="" width="600" height="600">Попередніх показників ще немає. З цими ми порівняємо наступні.</p>
                   </div>
                 </div>
               </fieldset>
             </form>
-            <p class="wf-muted"><iconify-icon icon="tabler:info-circle" aria-hidden="true"></iconify-icon> Це ваші перші показники, тому порівняти їх ще ні з чим. Перевірте цифри на лічильнику: з цими показниками ми порівняємо наступні.</p>
             <footer>
-              <a class="wf-button wf-primary cx-submit" href="reading-success.html"><iconify-icon icon="tabler:send" aria-hidden="true"></iconify-icon>Подати показники</a>
-              <span class="wf-muted">для вул. Липова, 14, кв. 27</span>
+              <a class="wf-button wf-primary wf-primary--addr cx-submit" href="reading-success.html"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
             </footer>
           </section>
           </div>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Зона 2. Строки: вікно подачі, виправлення, нарахування за середнім. Jobs: R2, R5, E2. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="reading-dates">
-            <h2 id="reading-dates"><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Строки</h2>
-            <div class="cx-cal" aria-hidden="true"><b>пн</b><b>вт</b><b>ср</b><b>чт</b><b>пт</b><b>сб</b><b>нд</b><i></i><i></i><i></i><i></i><i></i><i></i><span class="is-window">1</span><span class="is-window">2</span><span class="is-window is-today">3</span><span class="is-window">4</span><span class="is-window">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div>
-            <ul class="wf-list">
-              <li>Помилилися — виправте самі до 5 листопада включно.</li>
-              <li>Не подали до 5 листопада — нарахуємо за середнім споживанням.</li>
-            </ul>
-          </section>
-
-        </aside>
       </div>
     </main>
   </div>
 
   <aside class="wf-note">
     Вайрфрейм · «Подати показники» · стан «порожній»: попередніх показників ще немає, звірити ні з чим. Flow M, розвилка «Попередні показники є?» — ні.
-    Поля ті самі. Вихід — «Надіслати показники», як у базовій. Правило «не менший за попередній» тут не діє: попередніх показників немає.
+    Поля ті самі, без підказки під полем, а період дає лише заголовок зони. Вихід — «Надіслати показники», як у базовій. Правило «не менший за попередній» тут не діє: попередніх показників немає.
     Чи діє попередження про стрибок для перших показників, коли середнього ще немає — [?].
   </aside>
 
+    <script>
+      /* Поле для фото: стан «фото над полем» під час перетягування; фото відпущено — розпізнавання (reading-loading) */
+      document.querySelectorAll('.cx-drop').forEach((zone) => {
+        let depth = 0;
+        zone.addEventListener('dragenter', (e) => { e.preventDefault(); depth++; zone.classList.add('is-over'); });
+        zone.addEventListener('dragover', (e) => e.preventDefault());
+        zone.addEventListener('dragleave', () => { if (--depth === 0) zone.classList.remove('is-over'); });
+        zone.addEventListener('drop', (e) => { e.preventDefault(); location.href = 'reading-loading.html'; });
+      });
+    </script>
 </body>
 </html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Значок стану» · design-system/docs/badge.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Значок стану · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Значок стану</h1>
+<p class="lead">Коло з іконкою. Слово стоїть поруч, у тексті.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.cx-badge</code>. Стиль: <a href="../components/badge.css"><code>components/badge.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-media" data-bare="one">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+</div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".cx-badge"><b>Коло</b> Розмір і фон задає компонент.</li>
+<li data-part=".cx-badge iconify-icon"><b>Іконка</b> Декоративна, <code>aria-hidden="true"</code>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіантів два.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption><code>.cx-badge--ok</code> · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-media" data-bare="one">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+</div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Без модифікатора, дзвоник · <code>outages-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one">
+<span aria-hidden="true" class="cx-badge"><iconify-icon icon="tabler:bell"></iconify-icon></span>
+</section></aside></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Значок лише супроводжує заголовок.</p>
+<p>Дію поруч має <a href="button.html">«Вторинна кнопка»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Зелений значок стоїть біля дати й автора подачі: доказ, що показники в нас (<a class="job-ref" href="../../personas.html#job-e1">E1</a>). Дзвоник позначає зону «Сповіщення», поки графік завантажується.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Значок підсилює текст, який уже каже факт.</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-media" data-bare="">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+<div>
+<p>Подано <time datetime="2026-11-03T19:42">3 листопада 2026, 19:42</time> · Наталя, за фото</p>
+</div>
+</div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Значок сам каже стан суми. Кольору й галочки мало. Візьміть компонент <a href="status.html">«Мітка статусу»</a> зі словом.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p class="wf-hero" data-bare=""><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="cx-badge cx-badge--ok"><iconify-icon aria-hidden="true" icon="tabler:circle-check"></iconify-icon></span></p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Значок стану</th><td>Знак біля тексту.</td></tr>
+<tr><th scope="row"><a href="status.html">Мітка статусу</a></th><td>Слово біля числа.</td></tr>
+<tr><th scope="row"><a href="icon-button.html">Кнопка-іконка</a></th><td>Знак, який натискають.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="status.html">Мітка статусу</a> · Наступний: <a href="illustration.html">Ілюстрація стану</a></p>
+</div>
+</body>
+</html>

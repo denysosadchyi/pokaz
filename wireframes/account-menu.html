@@ -2,7 +2,7 @@
 <!--
   Компонент: меню перемикача особового рахунку (sitemap.md, «Перемикач» → «Меню перемикача»).
   Показано відкритим поверх «Подати показники» (month.html) — решта сторінки без змін.
-  Склад меню — sitemap.md: перелік адрес зі статусом місяця, кнопка «Додати адресу», біля кожної адреси — іконка редагування.
+  Склад меню — sitemap.md: перелік адрес зі статусом місяця, кнопка «Додати рахунок», біля кожної адреси — іконка редагування.
   Jobs: R4 (не переплутати адресу), R7 (вести чужий рахунок).
 -->
 <html lang="uk" data-root="../">
@@ -10,17 +10,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Меню перемикача · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-account.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -120,12 +118,13 @@
       </div>
     </main>
 
-    <!-- Меню перемикача: відкрите. Поп-ап по центру екрана, як поп-апи карток.
+    <!-- Меню перемикача: відкрите. Панель у верхньому лівому куті робочої області, праворуч від перемикача.
          Діалог зі списком посилань, не role="menu": у рядку є друге посилання «Редагувати». Поточний рахунок — aria-current.
          Клік за межами поп-апу закриває його: прозорий шар-посилання на month.html -->
-    <div class="wf-modal wf-modal--menu" role="dialog" aria-modal="true" aria-labelledby="account-menu-title">
+    <div class="wf-modal wf-modal--menu">
       <a class="wf-menu-backdrop" href="month.html" aria-label="Закрити меню" tabindex="-1"></a>
-      <div class="wf-menu" id="account-menu">
+    </div>
+    <div class="wf-menu wf-menu--flyout" id="account-menu" role="dialog" aria-modal="true" aria-labelledby="account-menu-title">
         <header class="wf-menu__head" role="none"><h2 class="wf-menu__label" id="account-menu-title">Ваші рахунки</h2><a class="wf-icon-button" href="month.html" aria-label="Закрити"><iconify-icon icon="tabler:x" aria-hidden="true"></iconify-icon></a></header>
         <div class="wf-menu__row">
           <a class="wf-menu__item" aria-current="true" href="month.html">
@@ -140,15 +139,14 @@
           <a class="wf-menu__edit" href="#" aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8"><iconify-icon icon="tabler:pencil" aria-hidden="true"></iconify-icon></a>
         </div>
         <a class="wf-button wf-menu__add" href="add-account.html"><iconify-icon icon="tabler:plus" aria-hidden="true"></iconify-icon>Додати рахунок</a>
-      </div>
     </div>
   </div>
 
   <aside class="wf-note">
-    <p>Вайрфрейм · меню перемикача особового рахунку, відкрите поверх «Подати показники»: поп-ап по центру екрана, під ним затемнення. Сторінка під меню — month.html без змін.</p>
-    <p>Список адрес: кожна — окремий рядок (адреса, номер рахунку, статус місяця); поточна виділена сірим фоном, без галочки. Друга адреса — приклад рахунку рідних (R7). Під списком — кнопка «Додати адресу». Номер рахунку в сайдбарі стоїть під кнопкою, а в меню — у рядку адреси, щоб розрізнити схожі адреси.</p>
+    <p>Вайрфрейм · меню перемикача особового рахунку, відкрите поверх «Подати показники»: панель у верхньому лівому куті робочої області, праворуч від перемикача, під ним затемнення. Сторінка під меню — month.html без змін.</p>
+    <p>Список адрес: кожна — окремий рядок (адреса, номер рахунку, статус місяця); поточна виділена сірим фоном, без галочки. Друга адреса — приклад рахунку рідних (R7). Під списком — кнопка «Додати рахунок». Номер рахунку в сайдбарі стоїть під кнопкою, а в меню — у рядку адреси, щоб розрізнити схожі адреси.</p>
     <p>«Учасники» і «Вийти» з меню прибрано. Редагування адреси — іконка-олівець біля адреси (екрана редагування поки немає).</p>
-      <p class="wf-flow">Переходи: адреса → <a href="month.html">month.html</a> цієї адреси · Додати адресу → <a href="add-account.html">add-account.html</a>.</p>
+      <p class="wf-flow">Переходи: адреса → <a href="month.html">month.html</a> цієї адреси · Додати рахунок → <a href="add-account.html">add-account.html</a>.</p>
   </aside>
 
 </body>

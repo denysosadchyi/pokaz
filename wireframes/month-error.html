@@ -2,29 +2,29 @@
 <!--
   Екран: Подати показники · головний · month-error.html. Стан «помилка» (sitemap.md, колонка «Стани»).
   Базова сторінка — month.html. Шапка, сайдбар, голова сторінки і порядок зон ті самі, змінено лише вміст.
-  Компонування — _conventions.md, р. 9: робоча колонка .wf-work + колонка контексту aside.wf-context.
+  Компонування — _conventions.md, р. 9: лише робоча колонка .wf-work, зона помилки .wf-zone--state.
+  Стан на 2026-12-10 (дизайнер): верх стану — ілюстрація, заголовок 32 px і текст по центру. Колонки контексту і періоду немає.
 
   Крок main flow (flows.md, «M»): розвилка «Дані місяця прийшли?» — ні → [error: не вдалося завантажити, є кнопка «Повторити»].
   Виходи:
     «Повторити» — розвилка «Повтор вдався?»: так → month.html; ні → «сервіс недоступний, лишається прийти пізніше».
-    Для другого випадку даємо, куди звернутися: телефон контакт-центру. Чату у V1 немає (бриф, р. 8).
-  Зони контексту лишаються на своїх місцях і кажуть коротко: даних немає через ту саму помилку. Окремих дій у них немає.
+    Для другого випадку даємо, куди звернутися: телефон контакт-центру. Чату у V1 немає (бриф, «Обсяг MVP»).
+  Бенто з даними місяця прибрано: без даних воно нічого не каже.
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Подати показники · помилка · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки Solar. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -69,13 +69,10 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Подати показники</h1>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-            </div>
           </div>
-            <section class="wf-zone wf-zone--primary" aria-labelledby="month-status" role="alert">
+            <section class="wf-zone wf-zone--primary wf-zone--state" aria-labelledby="month-status" role="alert">
+              <figure class="cx-ill"><img src="../concept/img/ill-error-load.png" alt="" width="600" height="600"></figure>
               <h2 id="month-status">Не вдалося завантажити показники і суму</h2>
-              <figure class="cx-photo"><img src="../concept/img/us-building-night.jpg" alt="" width="1200" height="675"></figure>
               <p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
               <footer>
                 <a class="wf-button wf-primary" href="month-loading.html"><iconify-icon icon="tabler:refresh" aria-hidden="true"></iconify-icon>Повторити</a>
@@ -85,30 +82,6 @@
           </div>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Бенто «Дані місяця» (див. month.html) — той самий каркас, дані не завантажились. -->
-          <section class="wf-bento" aria-label="Сума і попередні показники">
-            <article class="wf-tile wf-tile--balance" aria-labelledby="balance">
-              <h2 id="balance"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>До сплати за листопад</h2>
-              <p class="wf-muted">Суму не завантажено. Покажемо після повтору.</p>
-            </article>
-            <article class="wf-tile wf-tile--prev" aria-labelledby="last-reading">
-              <h2 id="last-reading"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Попередні показники</h2>
-              <p class="wf-muted">Показники не завантажено. Покажемо після повтору.</p>
-            </article>
-            <article class="wf-tile wf-tile--day">
-              <h3><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h3>
-              <p class="wf-tile__value wf-muted">—</p>
-            </article>
-            <article class="wf-tile wf-tile--night">
-              <h3><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h3>
-              <p class="wf-tile__value wf-muted">—</p>
-            </article>
-          </section>
-
-        </aside>
       </div>
     </main>
   </div>

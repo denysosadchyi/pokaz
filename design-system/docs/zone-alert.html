@@ -1,0 +1,314 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Зона помилки» · design-system/docs/zone-alert.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зона помилки · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Зона помилки</h1>
+<p class="lead">Головна зона або блок у ній з <code>role="alert"</code>. Зчитувач з екрана читає її одразу.</p>
+<p>Рівень: <a href="index.html#orhanizmy">організм</a>. Код: <code>role=&quot;alert&quot;</code>. Стиль: <a href="../components/zone-alert.css"><code>components/zone-alert.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-315" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-load.png" width="600"/></figure>
+<h2 id="month-status-315">Не вдалося завантажити показники і суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".cx-ill"><b>Ілюстрація</b> Компонент <a href="illustration.html">«Ілюстрація стану»</a>. <code>alt=""</code>.</li>
+<li data-part="h2"><b>Що сталося</b> Факт без вини людини.</li>
+<li data-part=".wf-zone &gt; p:not(.wf-muted)"><b>Що збережено і що робити</b> Знімає страх утратити дані.</li>
+<li data-part="footer"><b>Дія</b> «Повторити» або інший шлях.</li>
+<li data-part=".wf-muted"><b>Контакт-центр</b> Компонент <a href="contact.html">«Рядок контакт-центру»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Форм дві. Вся зона <code>--state</code> — коли даних немає. Блок <code>.cx-state</code> — коли форма або старі дані лишаються на екрані.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Вся зона: немає інтернету · <code>month-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-316" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-load.png" width="600"/></figure>
+<h2 id="month-status-316">Не вдалося завантажити показники і суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Вся зона: сума · <code>bill-error</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-317" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-load.png" width="600"/></figure>
+<h2 id="pay-317">Не вдалося завантажити суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Вся зона: платіж не пройшов · <code>bill-declined</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-318" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-pay.png" width="600"/></figure>
+<h2 id="pay-318">Платіж не пройшов</h2>
+<p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">до сплати</span></p>
+<p><strong>Гроші не списано.</strong> Банк відхилив платіж через Google Pay.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:credit-card"></iconify-icon>Інша картка</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Блок над формою: нечітке фото · <code>reading-error</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="reading-meter-319" class="wf-zone wf-zone--primary" role="alert">
+<div class="cx-state">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-photo.png" width="600"/></figure>
+<h2 id="reading-meter-319">Не вдалося розпізнати цифри</h2>
+<p>Фото нечітке. Зробіть нове або введіть цифри вручну. Попередні показники збережено.</p>
+</div>
+<form id="reading-form-319">
+<fieldset class="cx-meter">
+<div class="wf-cols wf-cols--even wf-cols--or cx-ways">
+<div>
+<h3>За фото</h3>
+<figure class="cx-shot"><img alt="Ваше фото: цифри нечіткі" height="675" src="../../concept/img/us-meter.jpg" width="1200"/><span aria-hidden="true" class="cx-shot__badge"><iconify-icon icon="tabler:blur"></iconify-icon></span></figure>
+<p class="wf-muted">Підійдіть ближче: цифри в кадрі, без відблиску.</p>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Зробити нове фото</a>
+</div>
+<div>
+<h3>Вручну</h3>
+<div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-319">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-319" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-319" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-319"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-319">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-319" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-319" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-319"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div>
+<p class="wf-muted wf-after-fields">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну.</p>
+</div>
+</div>
+</fieldset>
+</form>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr cx-submit" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Блок над даними: показники не збереглися · <code>history-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="hist-records-320" class="wf-zone wf-zone--primary wf-zone--hist" role="alert">
+<div class="cx-state">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-history.png" width="600"/></figure>
+<h2 id="hist-records-320">Показників за листопад немає</h2>
+<p>Показники від 3 листопада не збереглися через збій на нашому боці.</p>
+<p>Подайте їх ще раз до 5 листопада включно. Якщо не подасте, нарахуємо за середнім споживанням.</p>
+<p class="wf-muted">Інші показники і платежі збережено.</p>
+</div>
+<p class="wf-muted">Ваші показники: звірте їх з лічильником, а потім подайте знову.</p>
+<div class="wf-hist__grid">
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-hist__value">12 702<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-hist__value">5 341<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:clock"></iconify-icon>Подано</h3>
+<p class="wf-hist__value"><time datetime="2026-11-03T19:42">3 листопада, 19:42</time></p>
+<p class="wf-hist__sub">Наталя, за фото</p>
+</div>
+</div>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Блок над графіком · <code>outages-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="out-next-321" class="wf-zone wf-zone--primary" role="alert">
+<div class="cx-state">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-load.png" width="600"/></figure>
+<h2 id="out-next-321">Не вдалося оновити графік</h2>
+<p>ДТЕК Київські електромережі зараз не відповідає. Нижче — графік станом на 06:00, він міг змінитися.</p>
+<p class="wf-muted">Напишемо, щойно графік оновиться.</p>
+</div>
+<div aria-label="Станом на 06:00: сьогодні без світла з 18:00 до 22:00." class="wf-day" role="img">
+<ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+<p class="wf-muted">Сьогодні: 18:00–22:00 · завтра: 08:00–12:00, 20:00–24:00</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Роль має блок <code>.cx-state</code> · <code>add-account-error</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div class="cx-state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-account.png" width="600"/></figure>
+<h2 id="add-form-322">Не знайшли рахунок</h2>
+<p>№ 2600 418 357 немає серед договорів. Часто плутають дві останні цифри.</p>
+</div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Зона сама на курсор не реагує. Стани мають дії в ній. Кнопка повтору завжди доступна: вимкнути її — лишити людину без виходу.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-323" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<h2 id="month-status-323">Не вдалося завантажити показники і суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-324" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<h2 id="month-status-324">Не вдалося завантажити показники і суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" data-force="hover" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-325" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<h2 id="month-status-325">Не вдалося завантажити показники і суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" data-force="active" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус на першій дії · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-326" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<h2 id="month-status-326">Не вдалося завантажити показники і суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" data-force="focus" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Зона стоїть на місці даних, які не прийшли. Вона відповідає на три питання: що сталося, чи все збережено, що робити. «Гроші не списано» — перша думка людини після відмови банку.</p>
+<p>Помилка — не загроза (<a class="job-ref" href="../../personas.html#job-e2">E2</a>). Заголовок має колір <code>--color-error-text</code>, фон лишається спокійним. Червоного фону і знака оклику немає. Якщо помилка наша, ми так і кажемо: «через збій на нашому боці».</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Факт, стан грошей, два шляхи далі.</figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-327" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-pay.png" width="600"/></figure>
+<h2 id="pay-327">Платіж не пройшов</h2>
+<p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">до сплати</span></p>
+<p><strong>Гроші не списано.</strong> Банк відхилив платіж через Google Pay.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:credit-card"></iconify-icon>Інша картка</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Відключень немає, а зона каже про це як про помилку. Це добра новина. Візьміть компонент <a href="zone-empty.html">«Порожня зона»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" role="alert"><h2>Не вдалося знайти відключення</h2><p>Відключень на сьогодні й завтра немає.</p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Зона помилки</th><td>Дані мали бути, але не прийшли, або дію не прийнято. <code>role="alert"</code>.</td></tr>
+<tr><th scope="row"><a href="zone-empty.html">Порожня зона</a></th><td>Даних ще немає, і це нормально. Ролі немає.</td></tr>
+<tr><th scope="row"><a href="zone-success.html">Зона успіху</a></th><td>Дію прийнято. <code>role="status"</code>.</td></tr>
+<tr><th scope="row"><a href="field.html">Поле</a></th><td>Помилка одного поля стоїть під цим полем.</td></tr>
+<tr><th scope="row"><a href="contact.html">Рядок контакт-центру</a></th><td>Один рядок наприкінці зони помилки, а не заміна їй.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="zone.html">Зона</a> · Наступний: <a href="zone-success.html">Зона успіху</a></p>
+</div>
+</body>
+</html>

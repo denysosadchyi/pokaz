@@ -1,8 +1,23 @@
 #!/bin/sh
-# STE-UA: staged .md і .html мусять пройти лінтер (tools/ste/RULES.md).
-files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.md' '*.html')
-[ -z "$files" ] && exit 0
-python3 tools/ste/check.py $files || {
-  echo "Коміт зупинено: виправте текст за STE-UA (tools/ste/RULES.md)." >&2
-  exit 1
-}
+# Помилка git зупиняє коміт: без списку файлів перевірка нічого не варта.
+stop() { echo "Коміт зупинено: $1" >&2; exit 1; }
+
+# STE-UA: .md і .html коміту мусять пройти лінтер (tools/ste/RULES.md).
+# Лінтер читає вміст з індексу, а не з диска: файли коміту й сам лінтер лежать у тимчасовій теці. Імена розділяє NUL.
+tmp=$(mktemp -d) || stop "немає тимчасової теки."
+trap 'rm -rf "$tmp"' EXIT
+git diff --cached --name-only -z --diff-filter=ACMR -- '*.md' '*.html' > "$tmp/list" || stop "git diff не спрацював."
+if [ -s "$tmp/list" ]; then
+  git checkout-index -z --stdin --prefix="$tmp/tree/" < "$tmp/list" || stop "git checkout-index не спрацював."
+  git ls-files -z -- tools/ste > "$tmp/ste" || stop "git ls-files не спрацював."
+  git checkout-index -f -z --stdin --prefix="$tmp/tree/" < "$tmp/ste" || stop "git checkout-index не спрацював."
+  (cd "$tmp/tree" && xargs -0 python3 tools/ste/check.py < "$tmp/list") || stop "виправте текст за STE-UA (tools/ste/RULES.md)."
+fi
+
+# Дизайн-система: гейт tools/ds/check.mjs (tools/ds/RULES.md), якщо коміт торкається її файлів.
+# --staged: усі файли дизайн-системи мусять бути в цьому коміті, тож диск і коміт збігаються.
+git diff --cached --name-only -z -- design-system wireframes tools/ds concept/fonts concept/img > "$tmp/ds" || stop "git diff не спрацював."
+if [ -s "$tmp/ds" ]; then
+  node tools/ds/check.mjs --staged --quiet || stop "виправте дизайн-систему (tools/ds/RULES.md)."
+fi
+exit 0

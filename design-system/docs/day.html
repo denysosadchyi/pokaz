@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Шкала доби» · design-system/docs/day.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шкала доби · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Шкала доби</h1>
+<p class="lead">Смуга з 24 комірок. Одна комірка — одна година.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-day</code>. Стиль: <a href="../components/day.css"><code>components/day.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div aria-label="Сьогодні без світла з 18:00 до 22:00. Зараз 09:30." class="wf-day" role="img">
+<span aria-hidden="true" class="wf-day__now" style="left: 39.6%"></span><ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-day__hours"><b>Години</b> 24 пункти списку.</li>
+<li data-part=".is-off"><b>Година без світла</b> Темна комірка <code>--color-off</code>.</li>
+<li data-part=".wf-day__now"><b>Позначка «зараз»</b> Місце задає частка доби у <code>style</code>.</li>
+<li data-part=".wf-day__scale"><b>Підписи</b> 00, 06, 12, 18, 24.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмірів три: велика шкала, <code>--sm</code> і мала шкала в навігації <code>.wf-nav__day</code>.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Велика, з позначкою «зараз» · <code>outages</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div aria-label="Сьогодні без світла з 18:00 до 22:00. Зараз 09:30." class="wf-day" role="img">
+<span aria-hidden="true" class="wf-day__now" style="left: 39.6%"></span><ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Велика, без позначки · <code>outages-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="alert"><div aria-label="Станом на 06:00: сьогодні без світла з 18:00 до 22:00." class="wf-day" role="img">
+<ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption><code>.wf-day--sm</code> · <code>outages</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><section class="wf-zone" data-bare="one"><ol class="wf-days">
+<li>
+<div><h3>Завтра, 11 листопада</h3><p>08:00–12:00 · 20:00–24:00</p></div>
+<div aria-label="11 листопада без світла з 08:00 до 12:00 і з 20:00 до 24:00." class="wf-day wf-day--sm" role="img">
+<ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+</li>
+<li>
+<div><h3>12 листопада</h3><p>без відключень</p></div>
+<div aria-label="12 листопада без відключень." class="wf-day wf-day--sm" role="img">
+<ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+</li>
+</ol></section></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Завантаження · <code>outages-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one">
+<div aria-hidden="true" class="wf-day">
+<ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>.wf-nav__day</code> у навігації</figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav" data-bare="one">
+<ul data-bare="one">
+<li data-bare="one"><a data-bare="one" href="#"><span class="wf-nav__text" data-bare="one"><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>.wf-nav__day</code> без відключень · <code>outages-empty</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav" data-bare="one">
+<ul data-bare="one">
+<li data-bare="one"><a aria-current="page" data-bare="one" href="#"><span class="wf-nav__text" data-bare="one"><span aria-label="Сьогодні без відключень. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Години не натискають: причину й час кажуть слова поруч.</p>
+<p>Мала шкала в меню реагує разом з карткою. Стани показує <a href="nav.html">«Глобальна навігація»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Шкала відповідає на питання «коли не буде світла» і «чи це скоро» (<a class="job-ref" href="../../personas.html#job-r8">R8</a>). Позначка «зараз» стоїть лише на свіжому графіку. Старий графік її не має.</p>
+<p>Години поруч написано словами: «18:00–22:00». Шкала має <code>role="img"</code> і повний опис у <code>aria-label</code>, тому колір не є єдиним знаком.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Великий графік дня і слова поруч.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="out-next-83" class="wf-zone wf-zone--primary" data-bare="">
+<h2 id="out-next-83"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon>Наступне відключення</h2>
+<p class="wf-hero"><span class="wf-big">18:00–22:00<span class="wf-unit">сьогодні</span></span> <span class="wf-status">заплановано</span></p>
+<div aria-label="Сьогодні без світла з 18:00 до 22:00. Зараз 09:30." class="wf-day" role="img">
+<span aria-hidden="true" class="wf-day__now" style="left: 39.6%"></span><ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+<p class="wf-muted">За графіком черги. Світло повернеться о 22:00.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Мала шкала з навігації стоїть головним графіком: підписів замало. Візьміть <code>.wf-day</code>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><h2>Наступне відключення</h2><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Шкала доби</th><td>Графік на екрані <code>outages</code>.</td></tr>
+<tr><th scope="row"><a href="nav.html">Глобальна навігація</a></th><td>Мала шкала в меню: лише натяк, подробиці на екрані.</td></tr>
+<tr><th scope="row"><a href="hero.html">Велике число</a></th><td>Найближче відключення словами, над шкалою.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="hero.html">Велике число</a> · Наступний: <a href="status.html">Мітка статусу</a></p>
+</div>
+</body>
+</html>

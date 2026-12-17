@@ -1,0 +1,141 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Мітка статусу» · design-system/docs/status.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мітка статусу · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Мітка статусу</h1>
+<p class="lead">Пілюля з коротким словом біля числа або заголовка.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-status</code>. Стиль: <a href="../components/status.css"><code>components/status.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<span class="wf-status">до сплати</span>
+</article></section></aside></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-status"><b>Пілюля</b> Фон <code>--color-wait-bg</code>, текст <code>--color-wait-text</code>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Видів два: базовий — «ще чекає», <code>--ok</code> — «зроблено». Нижче — усі слова, які є на екранах.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Базова: «до сплати» · <code>month</code>, <code>bill</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status">до сплати</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Базова: «чекає показників» · <code>reading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status">чекає показників</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Базова: «чекає перших показників» · <code>reading-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status">чекає перших показників</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Базова: «орієнтовна» · <code>reading-success</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status">орієнтовна</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Базова: «банк ще не відповів» · <code>bill-processing</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status">банк ще не відповів</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Базова: «заплановано» · <code>outages</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status">заплановано</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>--ok</code>: «прийнято» · <code>month</code>, <code>history</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status wf-status--ok">прийнято</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>--ok</code>: «показники прийнято» · <code>reading-success</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status wf-status--ok">показники прийнято</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>--ok</code>: «листопад закрито» · <code>bill-success</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p data-bare="one"><span class="wf-status wf-status--ok">листопад закрито</span></p></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Мітка каже стан місяця словом, її не натискають.</p>
+<p>Вигляд не схожий на кнопку навмисно: межі й фону під курсором немає. Дію має <a href="button.html">«Вторинна кнопка»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Мітка тримає правило «Статус завжди явний»: кожен місяць має один стан. Слово є завжди, колір лише допомагає (<a class="job-ref" href="../../personas.html#job-m">M</a>, <a class="job-ref" href="../../personas.html#job-e1">E1</a>).</p>
+<p>Зелена мітка каже, що людина вже нічого не винна цьому кроку. Базова не лякає: «до сплати» — не борг. Помилку мітка не показує. Тексти — ключі <code>*.status</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Мітка стоїть біля суми і каже її стан.</figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one" role="status"><p class="wf-hero wf-hero--sum" data-bare=""><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">банк ще не відповів</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Помилка стоїть у мітці: немає причини і дії. Візьміть компонент <a href="zone-alert.html">«Зона помилки»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><h2>До сплати за листопад</h2><p data-bare="one"><span class="wf-status">не вдалося завантажити суму</span></p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Мітка статусу</th><td>Слово. Стан числа або місяця.</td></tr>
+<tr><th scope="row"><a href="badge.html">Значок стану</a></th><td>Іконка в колі без слова. Стоїть поруч з текстом, який каже стан.</td></tr>
+<tr><th scope="row"><a href="illustration.html">Ілюстрація стану</a></th><td>Малюнок на цілий стан зони.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="day.html">Шкала доби</a> · Наступний: <a href="badge.html">Значок стану</a></p>
+</div>
+</body>
+</html>

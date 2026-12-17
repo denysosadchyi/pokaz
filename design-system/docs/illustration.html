@@ -1,0 +1,186 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Ілюстрація стану» · design-system/docs/illustration.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ілюстрація стану · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Ілюстрація стану</h1>
+<p class="lead">Малюнок порожнього стану, помилки або успіху. Фото лічильника має окремий клас <code>.cx-shot</code>.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.cx-ill</code>. Стиль: <a href="../components/zone-empty.css"><code>components/zone-empty.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--empty" data-bare="one">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-outages.png" width="600"/></figure>
+</section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".cx-ill"><b>Рамка ілюстрації</b> Тег <code>figure</code>, розмір <code>--ill-state</code>.</li>
+<li data-part=".cx-ill img"><b>Малюнок</b> Декоративний, <code>alt=""</code>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмір один для всіх станів. Файли лежать у <code>concept/img/</code>.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Порожньо: рахунки · <code>month-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--empty" data-bare="one"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-account.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Порожньо: сума · <code>bill-empty</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--empty" data-bare="one"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-bill.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Порожньо: історія · <code>history-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--empty wf-zone--hist" data-bare="one"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-history.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Порожньо: відключення · <code>outages-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--empty" data-bare="one"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-outages.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка завантаження · <code>month-error</code>, <code>bill-error</code>, <code>outages-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-load.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка: платіж · <code>bill-declined</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-pay.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка: історія · <code>history-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--hist" data-bare="one" role="alert"><div class="cx-state" data-bare="one"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-history.png" width="600"/></figure></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка: фото · <code>reading-error</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="alert"><div class="cx-state" data-bare="one"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-photo.png" width="600"/></figure></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка: рахунок · <code>add-account-error</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div class="cx-state" data-bare="one" role="alert"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-account.png" width="600"/></figure></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Успіх: платіж · <code>bill-success</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="status"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-success-pay.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Успіх: рахунок · <code>add-account-success</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="status"><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-success-account.png" width="600"/></figure></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Підпис <code>.cx-first</code> · <code>reading-empty</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><p class="wf-muted wf-after-fields cx-first"><img alt="" height="600" src="../../concept/img/ill-empty-reading.png" width="600"/>Попередніх показників ще немає. З цими ми порівняємо наступні.</p></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фото: розпізнаємо, <code>.cx-shot--scan</code> · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><figure class="cx-shot cx-shot--scan"><img alt="Ваше фото лічильника" height="675" src="../../concept/img/us-meter.jpg" width="1200"/></figure></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фото: нечітке · <code>reading-error</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="alert"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><figure class="cx-shot"><img alt="Ваше фото: цифри нечіткі" height="675" src="../../concept/img/us-meter.jpg" width="1200"/><span aria-hidden="true" class="cx-shot__badge"><iconify-icon icon="tabler:blur"></iconify-icon></span></figure></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фото: прийнято, <code>.cx-shot--ok</code> · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-cols wf-cols--even cx-accepted" data-bare="one"><figure class="cx-shot cx-shot--ok"><img alt="Ваше фото лічильника, 3 листопада" height="675" src="../../concept/img/us-meter.jpg" width="1200"/><span aria-hidden="true" class="cx-shot__badge"><iconify-icon icon="tabler:circle-check"></iconify-icon></span></figure></div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Малюнок прихований від читачів екрана і не має дії.</p>
+<p>Дію стану має <a href="button-primary.html">«Головна кнопка»</a> під малюнком.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Ілюстрація допомагає впізнати стан до читання. Вона тримає атрибут «Домашній, а не енергосистемний»: предмети дому замість схем мережі.</p>
+<p>Малюнок не несе даних, тому <code>alt</code> порожній. Фото лічильника — дані людини, тому має опис: «Ваше фото лічильника, 3 листопада».</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Малюнок над заголовком, стан названо словами.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="out-next-118" class="wf-zone wf-zone--primary wf-zone--empty" data-bare="">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-outages.png" width="600"/></figure>
+<h2 id="out-next-118">Відключень не заплановано</h2>
+<p>Напишемо, щойно з’явиться відключення.</p>
+<p class="wf-muted">Графік дає ДТЕК Київські електромережі.</p>
+<footer>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Малюнок стоїть замість фото лічильника. Людина не бачить, що ми прочитали. Візьміть <code>.cx-shot</code> з фото людини.</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><h3>За фото</h3><figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-reading.png" width="600"/></figure><p class="wf-muted">Розпізнаємо цифри…</p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ілюстрація стану</th><td>Великий малюнок стану по центру зони.</td></tr>
+<tr><th scope="row"><a href="badge.html">Значок стану</a></th><td>Мала іконка біля рядка тексту.</td></tr>
+<tr><th scope="row"><a href="media.html">Медіа-блок</a></th><td>Малюнок збоку пояснює список поруч.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="badge.html">Значок стану</a> · Наступний: <a href="list.html">Список</a></p>
+</div>
+</body>
+</html>

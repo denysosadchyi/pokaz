@@ -1,0 +1,311 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Зона» · design-system/docs/zone.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зона · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Зона</h1>
+<p class="lead">Секція екрана з одним заголовком і однією темою. Модифікатор каже вагу зони.</p>
+<p>Рівень: <a href="index.html#orhanizmy">організм</a>. Код: <code>.wf-zone</code>. Стиль: <a href="../components/zone.css"><code>components/zone.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-303" class="wf-zone wf-zone--primary">
+<ol aria-label="Кроки місяця" class="wf-steps">
+<li aria-current="step"><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon></span><span>Чекає показників<small>зараз · до 5 листопада</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:circle-check"></iconify-icon></span><span>Показники прийнято<small>одразу, як подасте</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:receipt"></iconify-icon></span><span>Нараховано<small>8 листопада</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon></span><span>Сплачено<small>коли сплатите</small></span></li>
+</ol>
+<h2 id="month-status-303"><small><span class="wf-period"><iconify-icon aria-hidden="true" icon="tabler:calendar"></iconify-icon>Листопад 2026</span></small>Залишилося 3 дні</h2>
+<p>Орієнтовну суму побачите одразу. Виправити показники можна до 5 листопада включно.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer>
+</section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-zone"><b>Аркуш зони</b> Без межі. Глибину дає скло.</li>
+<li data-part=".wf-steps"><b>Кроки місяця</b> Блок лише екрана <code>month</code>, розділ «Разове».</li>
+<li data-part=".wf-zone &gt; h2"><b>Заголовок</b> Каже стан або тему словами.</li>
+<li data-part=".wf-zone &gt; p"><b>Пояснення</b> Одна думка: що далі і до якого дня.</li>
+<li data-part=".wf-zone &gt; footer"><b>Рядок дій</b> Компонент <a href="actions.html">«Рядок дій»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Ваг три: головна, звичайна, довідкова. Решта модифікаторів описує вміст або стан.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Головна з кроками, <code>--primary</code> · <code>month</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-304" class="wf-zone wf-zone--primary">
+<ol aria-label="Кроки місяця" class="wf-steps">
+<li aria-current="step"><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon></span><span>Чекає показників<small>зараз · до 5 листопада</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:circle-check"></iconify-icon></span><span>Показники прийнято<small>одразу, як подасте</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:receipt"></iconify-icon></span><span>Нараховано<small>8 листопада</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon></span><span>Сплачено<small>коли сплатите</small></span></li>
+</ol>
+<h2 id="month-status-304"><small><span class="wf-period"><iconify-icon aria-hidden="true" icon="tabler:calendar"></iconify-icon>Листопад 2026</span></small>Залишилося 3 дні</h2>
+<p>Орієнтовну суму побачите одразу. Виправити показники можна до 5 листопада включно.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Головна без кроків · <code>add-account</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="add-form-305" class="wf-zone wf-zone--primary">
+<h2 id="add-form-305">Знайдемо рахунок за номером</h2>
+<form id="add-account-form-305">
+<fieldset>
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-305">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-305" autocomplete="off" id="acc-number-305" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-305">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-305">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-305" autocomplete="off" id="acc-proof-305" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-305">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset>
+</form>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:search"></iconify-icon>Знайти рахунок</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon>Скасувати</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Головна з оплатою, <code>--sheet</code> · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-306" class="wf-zone wf-zone--primary wf-zone--sheet">
+<h2 id="pay-306"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад<span class="wf-h2-meta">вул. Липова, 14, кв. 27</span></h2>
+<p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">до сплати</span></p>
+<form id="pay-form-306">
+<div class="wf-field">
+<label for="amount-306">Сума платежу, ₴</label>
+<input aria-describedby="amount-hint-306" id="amount-306" inputmode="decimal" name="amount" value="1 185,84"/>
+<small class="wf-muted" id="amount-hint-306">Можна сплатити частину суми або більше — наперед.</small>
+</div>
+</form>
+<footer>
+<div class="wf-paybar">
+<a aria-label="Сплатити 1 185,84 ₴ через Apple Pay" class="wf-button wf-primary" href="#"><img alt="Apple" class="wf-paylogo wf-paylogo--apple" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg"/><span class="wf-paylabel">Pay</span></a>
+<a aria-label="Сплатити 1 185,84 ₴ через Google Pay" class="wf-button wf-primary" href="#"><img alt="Google Pay" class="wf-paylogo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/googlepay.svg"/></a>
+<a aria-label="Сплатити 1 185,84 ₴ карткою Visa •• 4417" class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:credit-card"></iconify-icon>Visa •• 4417</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:cards"></iconify-icon>Інша картка</a>
+</div>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Головна зі стрічкою місяців, <code>--hist</code> · <code>history</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-label="Показники і платежі" class="wf-zone wf-zone--primary wf-zone--hist">
+<ol aria-label="Показники і платежі, нові вгорі" class="wf-hist">
+<li aria-labelledby="m-2026-11-307" class="wf-hist__month">
+<header>
+<h2 id="m-2026-11-307">Листопад 2026</h2>
+<span class="wf-status wf-status--ok">прийнято</span>
+</header>
+<div class="wf-hist__grid">
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-hist__value">12 702<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-hist__value">5 341<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:clock"></iconify-icon>Подано</h3>
+<p class="wf-hist__value"><time datetime="2026-11-03T19:42">3 листопада, 19:42</time></p>
+<p class="wf-hist__sub">Наталя, за фото</p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Платіж</h3>
+<p class="wf-hist__value">ще немає</p>
+<p class="wf-hist__sub">коли нарахуємо суму</p>
+</div>
+</div>
+<footer>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon>Виправити показники</a>
+<span class="wf-muted">до 5 листопада включно</span>
+</footer>
+</li>
+<li aria-labelledby="m-2026-10-307" class="wf-hist__month">
+<header>
+<h2 id="m-2026-10-307">Жовтень 2026</h2>
+<span class="wf-status wf-status--ok">прийнято</span>
+</header>
+<div class="wf-hist__grid">
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-hist__value">12 480<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-hist__value">5 236<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:clock"></iconify-icon>Подано</h3>
+<p class="wf-hist__value"><time datetime="2026-10-03">3 жовтня</time></p>
+<p class="wf-hist__sub">Наталя, вручну</p>
+</div>
+</div>
+</li>
+</ol>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Звичайна, без модифікатора · <code>outages</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><section aria-labelledby="out-days-308" class="wf-zone">
+<h2 id="out-days-308"><iconify-icon aria-hidden="true" icon="tabler:calendar"></iconify-icon>Наступні дні</h2>
+<ol class="wf-days">
+<li>
+<div><h3>Завтра, 11 листопада</h3><p>08:00–12:00 · 20:00–24:00</p></div>
+<div aria-label="11 листопада без світла з 08:00 до 12:00 і з 20:00 до 24:00." class="wf-day wf-day--sm" role="img">
+<ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li><li class="is-off"></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+</li>
+<li>
+<div><h3>12 листопада</h3><p>без відключень</p></div>
+<div aria-label="12 листопада без відключень." class="wf-day wf-day--sm" role="img">
+<ol aria-hidden="true" class="wf-day__hours"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+<div aria-hidden="true" class="wf-day__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+</li>
+</ol>
+</section></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Довідкова, <code>--ref</code> · <code>outages</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section aria-labelledby="out-notify-309" class="wf-zone wf-zone--ref">
+<h2 id="out-notify-309"><iconify-icon aria-hidden="true" icon="tabler:bell"></iconify-icon>Сповіщення</h2>
+<p>Напишемо за годину до відключення.</p>
+</section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Довідкова з діями · <code>history</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section aria-labelledby="hist-charge-310" class="wf-zone wf-zone--ref">
+<h2 id="hist-charge-310"><iconify-icon aria-hidden="true" icon="tabler:receipt"></iconify-icon>Нарахування</h2>
+<p><strong>Нарахуємо <time datetime="2026-11-08">8 листопада 2026</time></strong></p>
+<p>За показниками від 3 листопада.</p>
+<footer>
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+<a class="wf-button wf-tile__btn" href="#">Подати показники</a>
+</footer>
+</section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Порожня, <code>--empty</code> · <code>month-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-311" class="wf-zone wf-zone--primary wf-zone--empty">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-account.png" width="600"/></figure>
+<h2 id="month-status-311">Рахунків ще немає</h2>
+<p>Додайте особовий рахунок, щоб подавати показники й бачити статус місяця.</p>
+<p class="wf-muted">Номер рахунку є в договорі та платіжці за світло.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:circle-plus"></iconify-icon>Додати рахунок</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка на всю зону, <code>--state</code> · <code>month-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-312" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-load.png" width="600"/></figure>
+<h2 id="month-status-312">Не вдалося завантажити показники і суму</h2>
+<p>Перевірте інтернет і повторіть. Показники й платежі збережено.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Зона групує вміст, її не натискають.</p>
+<p>Стани мають кнопки й поля в ній: <a href="button-primary.html">«Головна кнопка»</a>, <a href="button.html">«Вторинна кнопка»</a>, <a href="field.html">«Поле»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Головна зона на екрані одна. У ній стоїть наступний крок людини. Звичайна зона пояснює головну: «З чого складається сума», «Наступні дні».</p>
+<p>Довідкова зона стоїть у колонці контексту. Вона легша, бо без неї місяць усе одно можна закрити. Заголовок зони каже факт: «Залишилося 3 дні».</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Одна головна зона, довідка стоїть у <code>--ref</code>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section aria-labelledby="out-notify-313" class="wf-zone wf-zone--ref">
+<h2 id="out-notify-313"><iconify-icon aria-hidden="true" icon="tabler:bell"></iconify-icon>Сповіщення</h2>
+<p>Напишемо за годину до відключення.</p>
+</section></aside></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Довідка має вигляд головної зони і бере увагу на себе. Візьміть <code>--ref</code>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary"><h2>Звідки графік</h2><p>ДТЕК Київські електромережі. Оновлюємо щогодини.</p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Зона</th><td>Блок екрана з власним заголовком і думкою.</td></tr>
+<tr><th scope="row"><a href="tile.html">Плитка з числом</a></th><td>Одне число всередині зони або бенто.</td></tr>
+<tr><th scope="row"><a href="modal.html">Поп-ап</a></th><td>Коротка дія поверх екрана. Після неї людина повертається на те саме місце.</td></tr>
+<tr><th scope="row"><a href="zone-alert.html">Зона помилки</a></th><td>Та сама головна зона, але дію не вдалося виконати.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="nav.html">Глобальна навігація</a> · Наступний: <a href="zone-alert.html">Зона помилки</a></p>
+</div>
+</body>
+</html>

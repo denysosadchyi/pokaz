@@ -1,0 +1,40 @@
+/* Шкала доби · design-system/components/day.css
+   .wf-day і міні-шкала .wf-nav__day у навігації, разом з її скелетом.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-day { gap: var(--space-2); }
+.wf-day__hours { gap: var(--chart-gap); }
+.wf-day__hours li {
+  height: var(--chart-hour);
+  border-radius: var(--radius-xs);
+  background: var(--color-on);
+  box-shadow: inset 0 var(--border-hair) 0 var(--color-on);
+}
+.wf-day--sm .wf-day__hours li { height: var(--chart-hour-sm); }
+.wf-day__scale { font-size: var(--fs-xs); color: var(--color-text-muted); }
+.wf-day__now { width: var(--chart-now); height: calc(var(--chart-hour) + var(--space-2)); background: var(--color-text); border-radius: var(--radius-pill); }
+.wf-day__now::after { font-size: var(--fs-xs); color: var(--color-text); }
+.wf-day__hours li.is-off { background: var(--color-off); box-shadow: inset 0 var(--border-hair) 0 var(--color-sheen-dark); }
+.wf-nav__day { display: grid; grid-template-columns: repeat(24, 1fr); gap: var(--optical-2); margin-top: var(--space-3); height: var(--chart-mini); }
+.wf-nav__day i { border-radius: var(--chart-mini-hour-radius); background: var(--color-on-mini); }
+.wf-nav__day i.is-off { background: var(--color-off); }
+.wf-nav__day--loading i { background: var(--color-line); }
+.wf-nav__scale { display: flex; justify-content: space-between; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--fs-2xs); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
+.wf-sidebar .wf-nav li:last-child .wf-nav__day {
+  position: relative; height: var(--chart-mini-lg); margin-top: var(--chart-mini-top); gap: var(--optical-1);
+  border-radius: var(--chart-mini-radius); background: var(--color-panel);
+}
+.wf-sidebar .wf-nav li:last-child .wf-nav__day i { border-radius: 0; background: var(--color-on-mini); }
+.wf-sidebar .wf-nav li:last-child .wf-nav__day i:first-of-type { border-radius: var(--chart-mini-radius) 0 0 var(--chart-mini-radius); }
+.wf-sidebar .wf-nav li:last-child .wf-nav__day i:last-of-type { border-radius: 0 var(--chart-mini-radius) var(--chart-mini-radius) 0; }
+.wf-sidebar .wf-nav li:last-child .wf-nav__day i.is-off { background: var(--color-off); }
+.wf-sidebar .wf-nav li:last-child .wf-nav__day--loading i { background: var(--color-line); }
+.wf-nav__now {
+  position: absolute; top: calc(var(--space-1) * -1); bottom: calc(var(--space-1) * -1); width: var(--chart-now); margin-left: calc(var(--chart-now) / -2); border-radius: var(--chart-now-radius);
+  background: var(--color-now); font-size: 0;
+}
+.wf-nav__now::after {
+  content: attr(data-t); position: absolute; bottom: calc(100% + var(--space-1)); left: 50%; transform: translateX(-50%);
+  padding: var(--optical-2) var(--optical-6); border-radius: var(--radius-pill); background: var(--color-now); color: var(--color-on-now);
+  font-size: var(--fs-2xs); font-weight: var(--weight-medium); line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap;
+}

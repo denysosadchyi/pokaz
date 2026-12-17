@@ -1,0 +1,395 @@
+/* Токени стилю «Вечірнє вікно» (напрям 2, урок 6).
+   Єдине джерело значень для concept.html, усіх екранів wireframes/*.html і дизайн-системи design-system/index.css (файли components/).
+   Тема одна — світла (рішення дизайнера, урок 6). Фон — розмите фото вікна під світлим градієнтом. Картки — напівпрозоре скло.
+   Контраст кожної пари — concept/contrast.md (скрипт tools/contrast.mjs).
+   Атрибути — concept.md, «Атрибути».
+
+   Два рівні (2026-12-10, з аудиту tokens-audit.md):
+   1. PRIMITIVE — сирі значення без ролей: кольори, шрифти, відступи, радіуси, розміри, тіні.
+      Сюди перейшли всі пласкі змінні і значення, які аудит знайшов прямо в класах kit.css.
+      Позначка «ДРЕЙФ» — два значення однієї ролі зведено до одного.
+   2. SEMANTIC — ролі кольору: фон, картка, текст, дія, посилання, статуси продукту.
+      Кожна роль бере primitive через var(). Коментар каже, з яких вживань аудиту виросла роль
+      (коди Д-… і Р-… — з tokens-audit.md, розділ 2).
+      Геометрія (радіус, відступ, розмір) семантичних токенів не має: компонент бере primitive напряму.
+   Старих пласких імен (--color-bg, --color-surface, --color-accent…) більше немає. Їх замінили ролі SEMANTIC. */
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   1. PRIMITIVE — сирі значення
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+
+  /* ── Колір: білий і чорний ── */
+  --white: #FFFFFF;
+  --white-a95: rgba(255, 255, 255, .95);   /* kit: .wf-tile--balance::after */
+  --white-a85: rgba(255, 255, 255, .85);   /* kit: .wf-tile::after, .wf-sidebar .wf-account */
+  --white-a80: rgba(255, 255, 255, .80);
+  --white-a75: rgba(255, 255, 255, .75);
+  --white-a55: rgba(255, 255, 255, .55);
+  --white-a50: rgba(255, 255, 255, .50);
+  --white-a45: rgba(255, 255, 255, .45);
+  --white-a40: rgba(255, 255, 255, .40);   /* kit: .wf-steps::after на 440px; bill: color-mix(--color-panel 40%) — те саме значення */
+  --white-a35: rgba(255, 255, 255, .35);
+  --white-a25: rgba(255, 255, 255, .25);   /* kit: .wf-day__hours li.is-off */
+  --black-a03: rgba(0, 0, 0, .03);
+  /* ДРЕЙФ: таб кроку в kit (.wf-zone--primary > .wf-steps li) мав rgba(0, 0, 0, .05). Зведено до --black-a03 (Д-4) */
+
+  /* ── Колір: вечірній фіолет (текст, лінії, тіні) ── */
+  --violet-50: #F4F2F8;                    /* kit: ховер пункту лівого меню (рішення дизайнера, дефект 13) */
+  --violet-500: #7A7494;                   /* також шеврон кроків у SVG kit.css */
+  --violet-700: #514C6B;
+  --violet-800: #3E3858;
+  --violet-950: #1B1830;
+  --violet-900: #282046;                   /* = rgba(40, 32, 70) у тінях kit.css. Тіні беруть його через color-mix */
+  --violet-950-a32: rgba(27, 24, 48, .32);
+  --violet-900-a18: rgba(40, 32, 70, .18);
+  --violet-900-a12: rgba(40, 32, 70, .12);
+  --violet-900-a07: rgba(40, 32, 70, .07);
+  --purple-900-a18: rgba(60, 40, 110, .18);
+  --purple-900-a14: rgba(60, 40, 110, .14);
+
+  /* ── Колір: лампа (помаранчевий) ── від світлого до темного */
+  --orange-100: #F8AE85;                   /* kit: ховер кнопки з адресою, світла точка */
+  --orange-150-a55: rgba(255, 170, 110, .55);
+  --orange-200: #F7A274;                   /* kit: кнопка з адресою, світла точка */
+  --orange-300: #F59B6D;
+  --orange-400: #F28A55;
+  --orange-500: #EF8550;                   /* kit: ховер кнопки з адресою, темна точка */
+  --orange-600: #EC7640;                   /* kit: кнопка з адресою, темна точка */
+  --orange-650-a55: rgba(242, 110, 50, .55);
+  --orange-700: #C2521C;                   /* також шеврон поточного кроку в SVG kit.css */
+  --orange-800: #9A3C12;
+  --orange-900-a25: rgba(120, 45, 10, .25); /* kit: тінь тексту головної кнопки */
+  --orange-950: #2A1406;
+  --yellow-300-a50: rgba(255, 214, 102, .50); /* #FFD666 на 50 % */
+  --yellow-300-a00: rgba(255, 214, 102, 0);
+
+  /* ── Колір: фон вечірнього вікна ── */
+  --peach-200: #F0C2AB;                    /* найгірша точка фону: персикова пляма над бузком над найтемнішим пікселем фото, плюс зерно */
+  --peach-100-a80: rgba(255, 196, 160, .80);
+  --lilac-50-a94: rgba(246, 243, 255, .94);
+  --blue-200-a80: rgba(186, 212, 255, .80);
+  --pink-200-a80: rgba(255, 198, 222, .80);
+  --mint-200-a80: rgba(186, 240, 218, .80);
+
+  /* ── Колір: стани ── */
+  --green-100: #D6EEDD;
+  --green-900: #22472B;
+  --rose-100: #F8DCE2;
+  --rose-800: #8A2440;
+  --indigo-700: #4B4F78;                   /* холодний сірий-синій: не жовтий і не червоний */
+
+  /* ── Шум фону ── SVG-зерно, середня щільність — 5 % бузку */
+  --noise-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .28 .28 0 0 0 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ── Шеврон кроків ── SVG з кольором у data URL: var() усередині URL не працює. Кольори = --violet-500 і --orange-700 */
+  --chevron-violet-500: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A7494' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m10 7 5 5-5 5'/%3E%3C/svg%3E");
+  --chevron-orange-700: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2521C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m10 7 5 5-5 5'/%3E%3C/svg%3E");
+
+  /* ── Шрифти ── атрибут 3 «цифри головні». Файли — concept/fonts/ */
+  --font-display: "Fixel Display", "Fixel Text", system-ui, sans-serif;
+  --font-display-strong: "Fixel Display Strong", "Fixel Display", "Fixel Text", system-ui, sans-serif; /* назва головної кнопки: файл SemiBold (components/base.css) */
+  --font-text: "Fixel Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;  /* усі кнопки, h1, h2, суми. base.css малює цю вагу файлом Medium; справжній SemiBold має лише назва кнопки з адресою (DESIGN.md, «Типографіка») */
+
+  /* ── Шкала шрифту ── база 16 (бриф, «Доступність і мова») */
+  --fs-2xs: 10px;   /* номер рахунку в пігулці, підрядок пункту меню */
+  --fs-xs: 13px;    /* підпис, статус, шкала графіка.
+                       ДРЕЙФ: 12px у kit (.wf-period iconify-icon, .wf-switcher__text small) зведено сюди (Д-16) */
+  --fs-sm: 14px;    /* меню, мітки плиток. 14px в kit (.wf-switcher__pin, шеврон перемикача) — те саме значення */
+  --fs-md: 16px;    /* основний текст.
+                       ДРЕЙФ: 15px у kit (.wf-work .wf-zone--primary > p) зведено сюди (Д-16). 16px на іконці періоду — те саме значення */
+  --fs-lg: 18px;    /* підзаголовок зони */
+  --fs-xl: 24px;    /* h1 екрана, число в плитці.
+                       ДРЕЙФ: «Плитка з числом» мала 24 (month) і 18 (bill, history). Зведено до --fs-xl (Д-10) */
+  --fs-2xl: 32px;   /* велике число зони і заголовок порожнього стану.
+                       ДРЕЙФ ОПИСУ: «термін у головній зоні» був і тут, і в --fs-display. Код бере --fs-display (Д-11) */
+  --fs-3xl: 48px;   /* сума до сплати */
+  --fs-display: 44px; /* термін у головній зоні */
+  --fs-hero: clamp(56px, 9vw, 96px); /* сума на постері, лише concept.html */
+  --lh-tight: 1.1;
+  --lh-text: 1.5;
+  --tracking-display: -0.02em;
+  --tracking-action: -0.01em; /* назва головної кнопки */
+  --fs-unit: .5em;    /* одиниця біля числа: половина його кегля */
+
+  /* ── Відступи ── одна шкала */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  /* Оптичні зсуви з kit.css (рішення дизайнера, дефект 13): тексти й іконки по центру, поля в лівій панелі.
+     4px і 8px у kit — це --space-1 і --space-2 */
+  --optical-1: 1px;
+  --optical-2: 2px;
+  --optical-3: 3px;
+  --optical-5: 5px;
+  --optical-6: 6px;
+  --optical-7: 7px;
+  --optical-10: 10px;
+  --optical-label: .12em; /* текст кнопки нижче: центр великої літери Fixel по центру кнопки */
+  --optical-icon: -.035em; /* іконка Tabler у кнопці вище: центр іконки по центру літери */
+  --optical-em-5: .05em;  /* частки кегля: піктограма періоду вище */
+  --optical-em-6: .06em;  /* пілюля статусу: центр малої літери */
+  --optical-em-7: .07em;  /* іконка кроку вище */
+  --optical-em-10: .1em;  /* лічильник у меню і номер рахунку нижче */
+  --edge-aa: .5px;        /* м'який край радіального градієнта увігнутого кута (kit: calc(радіус - .5px)) */
+
+  /* ── Рух ── тривалість переходів і повторів */
+  --time-fast: .15s;     /* ховер: поле для фото, пункт лівого меню */
+  --time-spin: 1s;       /* коло очікування на кнопці оплати */
+  --time-spin-slow: 1.2s; /* коло очікування на екрані розпізнавання */
+  --time-scan: 1.6s;     /* лінія сканера на фото, світло на скелеті */
+
+  /* ── Радіуси ── атрибут 1 і 4: м'які кути */
+  --radius-lg: 24px;    /* зона, картка */
+  --radius-md: 16px;    /* кнопка, плитка в зоні, поле. 16px у kit (.wf-nav li > a::before) — те саме значення */
+  --radius-inner: 12px; /* картка в головному блоці.
+                           ДРЕЙФ: kit і шкіра мали 12px без змінної на .wf-mainbox > .wf-zone--primary (Д-12). Тепер одне джерело */
+  --radius-sm: 10px;    /* знак продукту, чип, скелет */
+  --radius-xs: 4px;     /* година в графіку */
+  --radius-pill: 999px; /* статус, кнопка, кружок */
+  /* «Плитка з числом» мала --radius-lg (month) і --radius-md (bill, history). Зводимо до --radius-lg (Д-4): компонент бере primitive напряму */
+
+  /* ── Розміри ── зона натискання ≥ 44 px (бриф, «Доступність і мова») */
+  --control-h: 48px;
+  --control-h-lg: 56px;   /* також поле збоку в кнопці з адресою (kit: padding-inline 56px) */
+  --icon-sm: 18px;
+  --icon-md: 22px;        /* також біле коло шеврона перемикача (kit: 22px) */
+  --icon-lg: 40px;        /* також рисочки біля терміну (kit: 40 × 1 px) */
+  --border-hair: 1px;
+  --border-control: 1.5px;
+  --opacity-disabled: .45; /* вимкнений елемент: компонент бере токен напряму, колір рукою не міняє */
+  --focus-ring: 3px;      /* кільце фокуса і його зсув (kit: outline-offset 3px) */
+  --pad-chip: 2px;        /* екрани не беруть: статус має оптичні поля --optical-5 / --optical-6 */
+  --size-header: 64px;
+  --size-avatar: 36px;
+  --size-touch: 44px;
+  --size-step: 32px;
+  --size-skeleton-step: 72px;
+  --size-action-addr: 88px;   /* kit: висота головної кнопки з адресою */
+  --size-wordmark: 28px;      /* kit: .wf-wordmark */
+  --size-wordmark-lg: 32px;   /* kit: .wf-wordmark--lockup */
+  --size-menu-flyout: 480px;  /* kit: ширина меню рахунків */
+  --size-tile-status: 120px;  /* kit: поле під статус у плитці балансу */
+  --photo-state: 144px;
+  --photo-state-sm: 96px;
+  --photo-side: 220px;
+  --ill-state: 200px;
+  --chart-hour: 36px;
+  --chart-hour-sm: 18px;
+  --chart-gap: 3px;
+  --chart-now: 2px;
+  --chart-label: 220px;
+  --chart-mini: 14px;         /* kit: міні-графік у навігації */
+  --chart-mini-lg: 20px;      /* kit: міні-графік у віджеті відключень */
+  --chart-mini-top: 30px;     /* kit: відступ міні-графіка від підпису */
+  --chart-mini-radius: 6px;   /* kit: кут смуги міні-графіка */
+  --chart-mini-hour-radius: 3px; /* kit: кут години міні-графіка */
+  --chart-now-radius: 2px;    /* kit: кут маркера «зараз» */
+  --cal-w: 252px;             /* календар вікна подачі: 7 днів по 36 px */
+  --fade-steps: 440px;        /* kit: довжина затухання білої картки під кроками */
+  --glass-blur: 22px;
+
+  /* ── Світіння лампи ── розміри і зсуви з kit.css (дефект 13) */
+  --glow-zone: 520px;         /* .wf-zone--primary::before */
+  --glow-zone-x: -160px;
+  --glow-zone-y: -220px;
+  --glow-tile-w: 420px;       /* .wf-tile--balance::before */
+  --glow-tile-h: 300px;
+  --glow-tile-x: -80px;
+  --glow-tile-y: -40px;
+
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   2. SEMANTIC — ролі кольору
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Фон сторінки ── аудит, розділ 3 «Фон сторінки»: .device у _frame.css */
+  --color-page: var(--peach-200);          /* .device. Від цієї точки рахуємо контраст.
+                                              Одне вживання поза фоном — бейдж суми в поточному пункті навігації (Р-1).
+                                              Рішення: прив'язано до цієї ролі — бейдж показує фон сторінки крізь пункт */
+  --page-mesh:                             /* .device: плями кольору під фото concept/img/bg-blur.jpg */
+    radial-gradient(42% 48% at 88% 8%, var(--peach-100-a80), transparent 72%),
+    radial-gradient(48% 55% at 4% 22%, var(--blue-200-a80), transparent 72%),
+    radial-gradient(46% 42% at 40% 104%, var(--pink-200-a80), transparent 72%),
+    radial-gradient(36% 40% at 102% 78%, var(--mint-200-a80), transparent 72%),
+    radial-gradient(30% 30% at 55% 40%, var(--white-a55), transparent 72%),
+    linear-gradient(160deg, var(--lilac-50-a94), var(--lilac-50-a94));
+  --page-grain: var(--noise-grain);        /* .device: зерно поверх фону */
+  --color-lamp-halo: var(--peach-100-a80); /* Р-2: кружок під іконкою (.cx-drop, .cx-ways), смуга вікна подачі,
+                                              ореол фокуса .cx-mfield__box, ореол цифри .cx-bill__num. Світло лампи навколо деталі */
+
+  /* ── Фон картки: скло ── аудит, «Фон картки», рівень 1: .wf-zone, .wf-tile, .wf-mainbox, .wf-hist__month */
+  --color-glass: var(--white-a50);         /* низ скла; найпрозоріша точка. Ще смуга браузера .device::before */
+  --color-glass-top: var(--white-a80);     /* верх скла; поточний пункт навігації, .wf-switcher, кружок кроку і іконки плитки (Р-3).
+                                              ДРЕЙФ: верх картки рахунку в лівій панелі мав .70 → .45 замість .80 → .50. Зведено до скла */
+  --color-glass-edge: var(--white-a75);    /* світлий край: .wf-header, .device::before, .wf-sidebar */
+  --color-sheen: var(--white-a85);         /* білий відблиск згори: .wf-tile::after, .wf-sidebar .wf-account. Два вживання — роль */
+  --color-sheen-strong: var(--white-a95);  /* .wf-tile--balance::after, одне вживання. Окрема роль: за плиткою балансу світить лампа,
+                                              тому відблиск сильніший */
+  --color-sheen-dark: var(--white-a25);    /* .wf-day__hours li.is-off, одне вживання. Окрема роль: відблиск на темній годині
+                                              має бути тихішим, ніж на світлій (там --color-on) */
+
+  /* ── Фон картки: біла панель ── рівень 2: .wf-header, .wf-sidebar .wf-nav li, .wf-menu, .wf-modal__panel, .cx-ways */
+  --color-panel: var(--white);             /* Р-5: як фон. Текст на темних кнопках тепер має свої ролі --color-on-wallet і --color-on-danger */
+  --color-panel-fade: var(--white-a40);    /* низ білої картки, яка тане: .wf-steps::after (kit, rgba .4) і .wf-zone--sheet (bill, color-mix 40 %).
+                                              Два записи одного значення (Д-3) — одна роль */
+
+  /* ── Фон картки: плитка в картці ── рівень 3: .wf-stat, .wf-hist__tile, .cx-accepted > article, .cx-calc, таб кроку */
+  --color-recess: var(--black-a03);        /* ДРЕЙФ: таб кроку мав .05 (Д-4), зведено сюди */
+
+  /* ── Поле вводу ── Д-5: kit, add-account, reading, поп-ап — білий; bill — --color-surface-hi. Зведено до білого */
+  --color-field: var(--white);            /* фон поля вводу .wf-field input, .cx-mfield__box */
+
+  /* ── Тиха поверхня ── DESIGN.md «Тиха поверхня». Р-4: одна змінна мала сім ролей, тут вони розділені */
+  --color-quiet: var(--violet-900-a07);    /* скелет, підкладка аватара і знака, значок .cx-badge, фото до завантаження,
+                                              шапка таблиці .cx-calc, рядок картки .wf-cardlist li, таб кроку */
+  /* Стани взаємодії. Наведення і натиск міняють лише фон, колір або межу. Розмір і місце елемента не міняються */
+  --bg-hover: var(--violet-900-a07);       /* наведення: вторинна кнопка, кнопка-іконка, рядок меню, перемикач, посилання, логотип */
+  --bg-active: var(--violet-900-a12);      /* натиск на ті самі елементи */
+  --bg-hover-quiet: var(--violet-900-a12); /* наведення на елемент, який уже має тиху підкладку: рядок картки, поточний рядок меню, «Закрити» */
+  --bg-active-quiet: var(--violet-900-a18); /* натиск на ті самі елементи */
+  --bg-hover-panel: var(--violet-50);      /* наведення на білому: пункт лівого меню, вибрана картка.
+                                              Колір непрозорий: плашка меню з'являється через opacity (рішення дизайнера, дефект 13) */
+  --bg-active-panel: color-mix(in srgb, var(--violet-900) 12%, var(--white)); /* натиск на ті самі елементи */
+  --color-current-row: var(--violet-900-a07); /* поточний рядок меню рахунків .wf-menu__row:has([aria-current]) */
+  --color-scrim: var(--violet-950-a32);    /* затемнення під поп-апом: .wf-modal--menu, .wf-modal */
+
+  /* ── Лінії ── DESIGN.md «Лінії». Р-6 */
+  --color-line: var(--violet-900-a12);     /* розділювач, рядки малюнка платіжки, скелет міні-шкали, розділювач у графіку */
+  --color-line-strong: var(--violet-500);  /* межа поля і вторинної кнопки (≥ 3:1), лінія між кроками, пунктир днів після вікна */
+
+  /* ── Текст ── аудит, «Основний текст» і «Другорядний текст» */
+  --color-text: var(--violet-950);         /* .device, .wf-button, поле, .wf-menu, .cx-calc, текст статусу.
+                                              Фон кнопки гаманця і ховер «Видалити» тепер мають свої ролі (Р-7) */
+  --color-text-muted: var(--violet-700);   /* .wf-muted, .wf-unit, .wf-period, підписи, .wf-nav a, плейсхолдер, нульова сума,
+                                              межа поля при наведенні (Р-8) */
+  --color-icon: var(--violet-800);         /* іконки Tabler. Точка «ніч» і ховер гаманця тепер мають свої ролі (Р-9) */
+
+  /* ── Посилання ── аудит, «Посилання»: .wf-main a:not(.wf-button) бере колір тексту.
+     Посилання відрізняє підкреслення (.device a, зсув --focus-ring). Окремого кольору в коді немає, новий не вигадуємо */
+  --color-link: var(--violet-950);        /* .wf-main a:not(.wf-button) */
+
+  /* ── Дія: головна ── аудит, «Дія»: .wf-button.wf-primary, .wf-primary--addr, .wf-modal .wf-button.wf-primary */
+  --color-action: var(--orange-400);       /* фон головної кнопки */
+  --color-action-hover: var(--orange-300); /* ховер головної кнопки; середня точка ховера кнопки з адресою */
+  --color-action-active: var(--orange-600); /* натиск на головну кнопку: нижня точка градієнта, верхня — --color-action */
+  --color-on-action: var(--white);         /* текст на головній кнопці (kit: #fff, 3 вживання).
+                                              Білий з тінню — рішення дизайнера, дефект 12. ДРЕЙФ Д-1: старий токен «текст на кнопці»
+                                              мав #2A1406, але кнопки його не брали. Він тепер --color-on-lamp */
+  --color-action-lamp: var(--yellow-300-a50);   /* жовтий шар згори кнопки: kit 4 вживання і --lamp-top (Д-13) */
+  --color-action-lamp-fade: var(--yellow-300-a00); /* низ жовтого шару: шар тане до нуля */
+  --color-action-from: var(--orange-200);  /* градієнт кнопки з адресою .wf-primary--addr: світла точка. Одне вживання.
+                                              Роль окрема, бо середня точка — це --color-action, а не випадкове значення */
+  --color-action-to: var(--orange-600);    /* той самий градієнт, темна точка */
+  --color-action-hover-from: var(--orange-100); /* ховер кнопки з адресою: середня точка — --color-action-hover */
+  --color-action-hover-to: var(--orange-500); /* ховер кнопки з адресою: темна точка */
+
+  /* ── Дія: гаманець ── Д-2: кнопка «Сплатити» в .wf-paybar на bill — кнопки Apple Pay і Google Pay.
+     Темний фон — колір кнопок гаманців, не головна дія продукту. Тому окрема роль */
+  --color-wallet: var(--violet-950);      /* фон кнопки «Сплатити» гаманцем */
+  --color-wallet-hover: var(--violet-800); /* ховер тієї самої кнопки */
+  --color-wallet-active: var(--violet-700); /* натиск на ту саму кнопку */
+  --color-on-wallet: var(--white);        /* текст і логотип на кнопці гаманця */
+
+  /* ── Дія: небезпечна ── Д-2, Р-13: «Видалити» в поп-апі «Видалити картку?» (bill-cards-delete) */
+  --color-danger: var(--rose-800);        /* фон кнопки «Видалити» */
+  --color-danger-hover: var(--violet-950); /* ховер кнопки «Видалити» (bill-cards-delete) */
+  --color-danger-active: color-mix(in srgb, var(--rose-800) 70%, var(--violet-950)); /* натиск на кнопку «Видалити» */
+  --color-on-danger: var(--white);        /* текст на кнопці «Видалити» */
+  --color-danger-bg: var(--rose-100);      /* кружок іконки в h2 поп-апу */
+
+  /* ── Фокус і вибір ── аудит, «Дія»: фокус і вибір */
+  --color-focus: var(--orange-800);        /* :focus-visible, .wf-field input, поле показника, bill і поп-апу, .cx-drop */
+  --color-selected: var(--orange-700);     /* accent-color радіо і чекбокса, межа вибраної картки, курсор поля (Р-11) */
+
+  /* ── Лампа як знак ── DESIGN.md «Лампа (акцент)» і «Лампа як графіка». Р-10, Р-11: колір лампи поза кнопкою */
+  --color-lamp: var(--orange-400);         /* кружок поточного кроку, «сьогодні», пунктир .cx-drop, смуга вікна .cx-window,
+                                              денна частина смуги розшифровки, ::selection */
+  --color-lamp-line: color-mix(in srgb, var(--orange-400) 40%, transparent); /* лінії біля «або» в полі для фото .cx-drop__or */
+  --color-lamp-line-soft: color-mix(in srgb, var(--orange-400) 30%, transparent); /* лінія над порадами .cx-drop__tips */
+  --color-lamp-light: var(--orange-300);   /* світла точка тих самих градієнтів. Раніше --color-accent-hover, хоча це не ховер (Р-10) */
+  --color-on-lamp: var(--orange-950);      /* іконка поточного кроку, цифра «сьогодні», місяць на .cx-date, ::selection */
+  --color-brand: var(--orange-700);        /* поточний статус розпізнавання .cx-ways, маркер списку .wf-list li::marker */
+  --color-current: var(--orange-700);      /* іконка поточного пункту .wf-nav a[aria-current], поточної адреси в меню,
+                                              межа поточного кроку, іконка h2 поп-апу */
+
+  /* ── Статуси продукту ── аудит, «Статуси продукту». Статус не тримається лише на кольорі: є слово */
+  --color-success-bg: var(--green-100);    /* успіх: «прийнято», «сплачено», «листопад закрито», «без боргу».
+                                              .wf-status--ok, .cx-badge--ok, .cx-window__day.is-done.
+                                              Д-15: «прийнято» на bill-cards* має сірий клас — це HTML, правимо на кроці 04 */
+  --color-success-text: var(--green-900);  /* текст і іконка успіху.
+                                              ДРЕЙФ Р-12: іконки порад до фото .cx-drop__tips (одне вживання) — це не статус. Їм іде --color-icon */
+  --color-error-bg: var(--rose-100);       /* помилка: значок на нечіткому фото, іконка «Видалити картку?» */
+  --color-error-text: var(--rose-800);     /* помилка: h2 зони role="alert", поле aria-invalid, «не пройшов», «відхилено» */
+  --color-wait-bg: var(--violet-900-a07);  /* очікування: «чекає показників», «до сплати», «банк ще не відповів» — .wf-status без модифікатора */
+  --color-wait-text: var(--violet-950);   /* текст статусу очікування */
+  --color-info-bg: var(--violet-900-a07);  /* інформація: «орієнтовна», «заплановано», «нараховано». На екранах вигляд той самий,
+                                              що в очікування. Роль окрема: sitemap.md розводить ці статуси */
+  --color-info-text: var(--violet-950);   /* текст інформаційного статусу */
+  --color-warning: var(--orange-700);      /* попередження «Схоже на зайву цифру»: межа і крапка .cx-mfield[data-warn].
+                                              Своєї ролі не мало, брало --color-accent-ink (Р-11). Нового кольору не вигадуємо */
+  --color-off: var(--indigo-700);          /* відключення: години без світла .wf-day__hours li.is-off, .wf-nav__day i.is-off */
+  --color-on: var(--white-a80);            /* години зі світлом .wf-day__hours li.
+                                              Міні-шкала в навігації бере --color-on-mini: вона лежить на білій панелі */
+  --color-on-mini: var(--violet-900-a07);  /* години зі світлом на міні-шкалі .wf-nav__day i (kit: --color-surface-2).
+                                              Д-8 хотів звести її до --color-on, але білий на білій панелі зникає. Тому роль окрема */
+  --color-on-now: var(--white);            /* підпис маркера «зараз» .wf-nav__now::after (kit: #fff) */
+  --color-now: var(--orange-700);          /* поточний момент: маркер «зараз» .wf-nav__now, кільце «сьогодні» і дня нарахування.
+                                              ДРЕЙФ Д-8: лінія «зараз» на великій шкалі .wf-day__now мала --color-text. Зведено сюди */
+
+  /* ── Шеврон кроків ── .wf-zone--primary > .wf-steps li::after */
+  --icon-step-next: var(--chevron-violet-500);   /* шеврон між кроками; колір як --color-line-strong */
+  --icon-step-current: var(--chevron-orange-700); /* шеврон після поточного кроку; колір як --color-current */
+
+  /* ── Зони тарифу ── Р-14: «ніч» і відключення мали одну змінну */
+  --color-zone-day: var(--orange-700);     /* іконка tabler:sun у плитках і полях, друга точка денної смуги */
+  --color-zone-night: var(--indigo-700);   /* іконка tabler:moon, нічна частина смуги розшифровки.
+                                              Значення як у --color-off, роль інша */
+  --color-zone-night-light: var(--violet-800); /* друга точка нічної смуги розшифровки (bill), одне вживання.
+                                              Роль окрема: градієнт має дві точки, другу брали з --color-icon (Р-9) */
+
+  /* ── Складені значення: скло, світло, тіні ── */
+  --glass-fill: /* заливка скла: .wf-zone, .wf-tile, .wf-mainbox */ linear-gradient(160deg, var(--white-a80), var(--white-a50) 60%);
+  --glass-shine: inset 0 1px 0 var(--white-a95), inset 0 0 0 1px var(--white-a35); /* екрани не беруть, лише concept.html */
+  --lamp-top: linear-gradient(180deg, var(--yellow-300-a50), var(--yellow-300-a00)); /* жовтий шар головної кнопки (Д-13) */
+  --glow-lamp: radial-gradient(closest-side, var(--orange-150-a55), transparent); /* світіння лампи за головним числом */
+  --shadow-accent: 0 10px 30px -6px var(--orange-650-a55), inset 0 1px 0 var(--white-a45); /* головна кнопка на concept.html */
+
+  /* ── Глибина: тіні ── тінь несе колір, тому вона — роль. Багатошарові, майже невидимі (рішення дизайнера, дефект 13).
+     Колір — --violet-900 з малою альфою через color-mix: так альфа шарів лишається тут */
+  --shadow-block:                          /* шапка, ліва панель, головний блок, зони, плитки */
+    0 1px 1px color-mix(in srgb, var(--violet-900) 0.45%, transparent),
+    0 2px 2px color-mix(in srgb, var(--violet-900) 0.55%, transparent),
+    0 4px 4px color-mix(in srgb, var(--violet-900) 0.65%, transparent),
+    0 8px 8px color-mix(in srgb, var(--violet-900) 0.75%, transparent),
+    0 16px 16px color-mix(in srgb, var(--violet-900) 0.85%, transparent),
+    0 32px 32px color-mix(in srgb, var(--violet-900) 0.95%, transparent);
+  --shadow-block-deep:                     /* ліва панель, головний блок, зони контексту */
+    0 1px 1px color-mix(in srgb, var(--violet-900) 0.9%, transparent),
+    0 2px 2px color-mix(in srgb, var(--violet-900) 1.1%, transparent),
+    0 4px 4px color-mix(in srgb, var(--violet-900) 1.3%, transparent),
+    0 8px 8px color-mix(in srgb, var(--violet-900) 1.5%, transparent),
+    0 16px 16px color-mix(in srgb, var(--violet-900) 1.7%, transparent),
+    0 32px 32px color-mix(in srgb, var(--violet-900) 1.9%, transparent);
+  --shadow-nav: 0 1px 1px color-mix(in srgb, var(--violet-900) 0.45%, transparent), 0 4px 8px color-mix(in srgb, var(--violet-900) 0.6%, transparent),
+    0 16px 32px color-mix(in srgb, var(--violet-900) 0.95%, transparent); /* картка рахунку і пункти лівого меню */
+  --shadow-nav-item: 0 16px 32px color-mix(in srgb, var(--violet-900) 0.95%, transparent); /* пункт лівого меню */
+  --shadow-knob: 0 1px 2px color-mix(in srgb, var(--violet-900) 6%, transparent), 0 2px 6px color-mix(in srgb, var(--violet-900) 8%, transparent); /* біле коло шеврона перемикача */
+  --shadow-float: 0 1px 2px color-mix(in srgb, var(--violet-900) 6%, transparent), 0 16px 40px -8px var(--purple-900-a18); /* меню рахунків, поп-ап */
+  --shadow-chip: 0 2px 8px -2px color-mix(in srgb, var(--violet-900) 18%, transparent); /* біле коло шеврона після поточного кроку */
+  --shadow-icon: 0 2px 6px -1px var(--purple-900-a14); /* скляний кружок іконки в плитці */
+  --shadow-action: 0 10px 30px -6px var(--orange-650-a55); /* світіння під головною кнопкою */
+  --text-shadow-action: 0 1px 2px var(--orange-900-a25); /* білий текст на головній кнопці (дефект 12) */
+
+}

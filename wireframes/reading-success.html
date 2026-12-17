@@ -21,17 +21,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Подати показники · успіх · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-reading.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -78,9 +76,13 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Подати показники</h1>
-            <p>За фото або вручну</p>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+            <!-- Вікно подачі: 1–8 листопада одним рядком, у вільному місці праворуч від назви екрана. Jobs: R2, R5, E2 -->
+            <!-- Праворуч від назви: вікно подачі і лічильник. Вузька обгортка — під назвою -->
+            <div class="cx-head-side">
+              <div class="cx-window">
+                <div class="cx-window__days" aria-hidden="true"><span class="cx-window__day is-window is-start"><small>нд</small><b>1</b></span><span class="cx-window__day is-window"><small>пн</small><b>2</b></span><span class="cx-window__day is-window is-done"><small>вт</small><b>3<iconify-icon icon="tabler:check"></iconify-icon></b></span><span class="cx-window__day is-window"><small>ср</small><b>4</b></span><span class="cx-window__day is-window is-end"><small>чт</small><b>5</b></span><span class="cx-window__day is-after is-start"><small>пт</small><b>6</b></span><span class="cx-window__day is-after"><small>сб</small><b>7</b></span><span class="cx-window__day is-after is-end is-bill"><small>нд</small><b>8</b></span></div>
+                <p class="cx-window__labels"><span class="cx-window__label">можна виправити</span><span class="cx-window__label cx-window__label--after">нарахуємо 8-го</span></p>
+              </div>
             </div>
           </div>
           <section class="wf-zone wf-zone--primary" aria-labelledby="reading-meter" role="status">
@@ -140,11 +142,8 @@
           <!-- Зона 2. Що далі: історія, виправлення, дата нарахування. Jobs: R2, R5, E2, H3. -->
           <section class="wf-zone wf-zone--ref" aria-labelledby="reading-next">
             <h2 id="reading-next"><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Що далі</h2>
-            <div class="cx-cal" aria-hidden="true"><b>пн</b><b>вт</b><b>ср</b><b>чт</b><b>пт</b><b>сб</b><b>нд</b><i></i><i></i><i></i><i></i><i></i><i></i><span class="is-window">1</span><span class="is-window">2</span><span class="is-window is-today is-done">3<iconify-icon icon="tabler:check"></iconify-icon></span><span class="is-window">4</span><span class="is-window">5</span><span>6</span><span>7</span><span class="is-bill">8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div>
             <ul class="wf-list">
               <li>Показники вже в <a href="history.html">історії</a>.</li>
-              <li>Помилилися — виправте самі до 5 листопада включно.</li>
-              <li>Нарахуємо 8 листопада.</li>
             </ul>
           </section>
 

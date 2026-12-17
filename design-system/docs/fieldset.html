@@ -1,0 +1,462 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Група полів» · design-system/docs/fieldset.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Група полів · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Група полів</h1>
+<p class="lead">Тег <code>fieldset</code> з назвою. Назва — <code>legend</code> або <code>aria-labelledby</code>.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>fieldset</code>. Стиль: <a href="../components/fieldset.css"><code>components/fieldset.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset>
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-193">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-193" autocomplete="off" id="acc-number-193" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-193">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-193">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-193" autocomplete="off" id="acc-proof-193" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-193">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part="legend"><b>Назва групи</b> Каже, звідки взяти дані.</li>
+<li data-part=".wf-pair"><b>Пара полів</b> Компонент <a href="pair.html">«Пара полів»</a>.</li>
+<li data-part=".wf-field"><b>Поле</b> Компонент <a href="field.html">«Поле»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіантів два: група з видимою назвою і група лічильника <code>.cx-meter</code>.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Група з <code>legend</code> · <code>add-account</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset>
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-194">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-194" autocomplete="off" id="acc-number-194" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-194">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-194">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-194" autocomplete="off" id="acc-proof-194" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-194">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Група з помилкою · <code>add-account-error</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset>
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div aria-invalid="true" class="wf-field">
+<label for="acc-number-195">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-195" autocomplete="off" id="acc-number-195" inputmode="numeric" name="number" value="2600 418 357"/>
+<small id="acc-number-hint-195">Звірте номер з платіжкою: 10 цифр, угорі праворуч</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-195">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-195" autocomplete="off" id="acc-proof-195" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-195">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Група лічильника, <code>.cx-meter</code> · <code>reading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter">
+<div class="wf-cols wf-cols--even wf-cols--or cx-ways">
+<div>
+<h3>За фото</h3>
+<label class="cx-drop">
+<input accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats-196 drop-tips-196" class="cx-drop__input" type="file"/>
+<span class="cx-drop__body">
+<iconify-icon aria-hidden="true" icon="tabler:photo-up"></iconify-icon>
+<span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+<span aria-hidden="true" class="cx-drop__or cx-drop__desk">або</span>
+<span class="wf-button cx-drop__button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon>Завантажити фото</span>
+<span class="cx-drop__formats" id="drop-formats-196">JPG, PNG або HEIC, до 10 МБ</span>
+</span>
+<ul class="cx-drop__tips" id="drop-tips-196">
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Усі цифри в кадрі</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Без відблиску</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Рівно, не під кутом</li>
+</ul>
+</label>
+</div>
+<div>
+<h3>Вручну</h3>
+<div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-196">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-196" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-196" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-196"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-196">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-196" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-196" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-196"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div>
+<p class="wf-muted wf-after-fields">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну.</p>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Перші показники · <code>reading-empty</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter">
+<div class="wf-cols wf-cols--even wf-cols--or cx-ways">
+<div>
+<h3>За фото</h3>
+<label class="cx-drop">
+<input accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats-197 drop-tips-197" class="cx-drop__input" type="file"/>
+<span class="cx-drop__body">
+<iconify-icon aria-hidden="true" icon="tabler:photo-up"></iconify-icon>
+<span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+<span aria-hidden="true" class="cx-drop__or cx-drop__desk">або</span>
+<span class="wf-button cx-drop__button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon>Завантажити фото</span>
+<span class="cx-drop__formats" id="drop-formats-197">JPG, PNG або HEIC, до 10 МБ</span>
+</span>
+<ul class="cx-drop__tips" id="drop-tips-197">
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Усі цифри в кадрі</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Без відблиску</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Рівно, не під кутом</li>
+</ul>
+</label>
+</div>
+<div>
+<h3>Вручну</h3>
+<div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-197">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input autocomplete="off" data-digits="6" enterkeyhint="next" id="reading-day-197" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-197">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input autocomplete="off" data-digits="6" enterkeyhint="next" id="reading-night-197" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+</div>
+</div>
+<p class="wf-muted wf-after-fields cx-first"><img alt="" height="600" src="../../concept/img/ill-empty-reading.png" width="600"/>Попередніх показників ще немає. З цими ми порівняємо наступні.</p>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Нечітке фото · <code>reading-error</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="alert"><div data-bare="one"><fieldset class="cx-meter">
+<div class="wf-cols wf-cols--even wf-cols--or cx-ways">
+<div>
+<h3>За фото</h3>
+<figure class="cx-shot"><img alt="Ваше фото: цифри нечіткі" height="675" src="../../concept/img/us-meter.jpg" width="1200"/><span aria-hidden="true" class="cx-shot__badge"><iconify-icon icon="tabler:blur"></iconify-icon></span></figure>
+<p class="wf-muted">Підійдіть ближче: цифри в кадрі, без відблиску.</p>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Зробити нове фото</a>
+</div>
+<div>
+<h3>Вручну</h3>
+<div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-198">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-198" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-198" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-198"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-198">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-198" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-198" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-198"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div>
+<p class="wf-muted wf-after-fields">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну.</p>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Цифри розпізнаємо · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter">
+<div class="wf-cols wf-cols--even wf-cols--or cx-ways">
+<div>
+<h3>За фото</h3>
+<figure class="cx-shot cx-shot--scan"><img alt="Ваше фото лічильника" height="675" src="../../concept/img/us-meter.jpg" width="1200"/></figure>
+<p class="wf-muted" role="status"><iconify-icon aria-hidden="true" icon="tabler:loader-2"></iconify-icon> Розпізнаємо цифри…</p>
+</div>
+<div>
+<h3>Вручну</h3>
+<div class="wf-pair">
+<div class="wf-field cx-mfield">
+<span>День, кВт·год</span>
+<span aria-hidden="true" class="wf-skeleton wf-skeleton--lg"></span>
+<small class="wf-muted" id="reading-day-prev-199"><span>Попередні: <span class="cx-num">12 480</span></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<span>Ніч, кВт·год</span>
+<span aria-hidden="true" class="wf-skeleton wf-skeleton--lg"></span>
+<small class="wf-muted" id="reading-night-prev-199"><span>Попередні: <span class="cx-num">5 236</span></span></small>
+</div>
+</div>
+<p class="wf-muted wf-after-fields">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну.</p>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Група має один свій стан — вимкнено. Атрибут <code>disabled</code> на <code>fieldset</code> блокує всі поля в ній. Окремо ставити його на кожне поле не треба.</p>
+<p>Поле для фото — теж частина групи «Показники». Воно має всі чотири стани. П’ятий стан <code>.is-over</code> ставить скрипт, коли людина тримає файл над полем.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset>
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-200">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-200" autocomplete="off" id="acc-number-200" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-200">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-200">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-200" autocomplete="off" id="acc-proof-200" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-200">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус у полі групи · <code>:focus-visible</code></figcaption>
+<div inert class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset>
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-201">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-201" autocomplete="off" data-force="focus" id="acc-number-201" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-201">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-201">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-201" autocomplete="off" data-force="focus" id="acc-proof-201" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-201">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено · <code>&lt;fieldset disabled&gt;</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset disabled="">
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-202">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-202" autocomplete="off" id="acc-number-202" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-202">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-202">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-202" autocomplete="off" id="acc-proof-202" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-202">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поле для фото. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><label class="cx-drop" data-force="hover">
+<input accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats-203 drop-tips-203" class="cx-drop__input" type="file"/>
+<span class="cx-drop__body">
+<iconify-icon aria-hidden="true" icon="tabler:photo-up"></iconify-icon>
+<span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+<span aria-hidden="true" class="cx-drop__or cx-drop__desk">або</span>
+<span class="wf-button cx-drop__button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon>Завантажити фото</span>
+<span class="cx-drop__formats" id="drop-formats-203">JPG, PNG або HEIC, до 10 МБ</span>
+</span>
+<ul class="cx-drop__tips" id="drop-tips-203">
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Усі цифри в кадрі</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Без відблиску</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Рівно, не під кутом</li>
+</ul>
+</label></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поле для фото. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><label class="cx-drop" data-force="active">
+<input accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats-204 drop-tips-204" class="cx-drop__input" type="file"/>
+<span class="cx-drop__body">
+<iconify-icon aria-hidden="true" icon="tabler:photo-up"></iconify-icon>
+<span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+<span aria-hidden="true" class="cx-drop__or cx-drop__desk">або</span>
+<span class="wf-button cx-drop__button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon>Завантажити фото</span>
+<span class="cx-drop__formats" id="drop-formats-204">JPG, PNG або HEIC, до 10 МБ</span>
+</span>
+<ul class="cx-drop__tips" id="drop-tips-204">
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Усі цифри в кадрі</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Без відблиску</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Рівно, не під кутом</li>
+</ul>
+</label></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поле для фото. Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><label class="cx-drop">
+<input accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats-205 drop-tips-205" class="cx-drop__input" data-force="focus" type="file"/>
+<span class="cx-drop__body">
+<iconify-icon aria-hidden="true" icon="tabler:photo-up"></iconify-icon>
+<span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+<span aria-hidden="true" class="cx-drop__or cx-drop__desk">або</span>
+<span class="wf-button cx-drop__button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon>Завантажити фото</span>
+<span class="cx-drop__formats" id="drop-formats-205">JPG, PNG або HEIC, до 10 МБ</span>
+</span>
+<ul class="cx-drop__tips" id="drop-tips-205">
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Усі цифри в кадрі</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Без відблиску</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Рівно, не під кутом</li>
+</ul>
+</label></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поле для фото. Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><label class="cx-drop">
+<input accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats-206 drop-tips-206" class="cx-drop__input" disabled="" type="file"/>
+<span class="cx-drop__body">
+<iconify-icon aria-hidden="true" icon="tabler:photo-up"></iconify-icon>
+<span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+<span aria-hidden="true" class="cx-drop__or cx-drop__desk">або</span>
+<span class="wf-button cx-drop__button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon>Завантажити фото</span>
+<span class="cx-drop__formats" id="drop-formats-206">JPG, PNG або HEIC, до 10 МБ</span>
+</span>
+<ul class="cx-drop__tips" id="drop-tips-206">
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Усі цифри в кадрі</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Без відблиску</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Рівно, не під кутом</li>
+</ul>
+</label></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поле для фото. Файл над полем · <code>.is-over</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><label class="cx-drop is-over">
+<input accept="image/jpeg,image/png,image/heic" aria-describedby="drop-formats-207 drop-tips-207" class="cx-drop__input" type="file"/>
+<span class="cx-drop__body">
+<iconify-icon aria-hidden="true" icon="tabler:photo-up"></iconify-icon>
+<span class="cx-drop__title"><span class="cx-drop__desk">Перетягніть фото лічильника сюди</span><span class="cx-drop__phone">Сфотографуйте лічильник</span></span>
+<span aria-hidden="true" class="cx-drop__or cx-drop__desk">або</span>
+<span class="wf-button cx-drop__button"><iconify-icon aria-hidden="true" icon="tabler:upload"></iconify-icon>Завантажити фото</span>
+<span class="cx-drop__formats" id="drop-formats-207">JPG, PNG або HEIC, до 10 МБ</span>
+</span>
+<ul class="cx-drop__tips" id="drop-tips-207">
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Усі цифри в кадрі</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Без відблиску</li>
+<li><iconify-icon aria-hidden="true" icon="tabler:check"></iconify-icon>Рівно, не під кутом</li>
+</ul>
+</label></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Група каже, до чого належать поля. На <code>reading</code> це лічильник: назву групи дає його номер. Якщо в оселі два лічильники, показники не переплутати.</p>
+<p>На <code>add-account</code> назва «Дані з платіжки» одразу каже, який папір узяти (<a class="job-ref" href="../../personas.html#job-r5">R5</a>).</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Обидва поля — з однієї платіжки.</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset>
+<legend>Дані з платіжки</legend>
+<div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-208">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-208" autocomplete="off" id="acc-number-208" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-208">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-208">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-208" autocomplete="off" id="acc-proof-208" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-208">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div>
+</fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Групу взято для одного поля, назва повторює підпис. Візьміть компонент <a href="field.html">«Поле»</a>.</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><fieldset><legend>Сума платежу</legend><div class="wf-field"><label>Сума платежу, ₴<input value="1 185,84"/></label></div></fieldset></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Група полів</th><td>Поля мають спільну назву.</td></tr>
+<tr><th scope="row"><a href="pair.html">Пара полів</a></th><td>Поля лише стоять поруч.</td></tr>
+<tr><th scope="row"><a href="zone.html">Зона</a></th><td>Блок екрана. У ньому може бути форма з групою полів.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="pair.html">Пара полів</a> · Наступний: <a href="actions.html">Рядок дій</a></p>
+</div>
+</body>
+</html>

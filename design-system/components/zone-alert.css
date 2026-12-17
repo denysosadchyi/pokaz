@@ -1,0 +1,7 @@
+/* Зона помилки · design-system/components/zone-alert.css
+   головна зона з role="alert".
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Помилка: лише заголовок зони кольору троянди. Без червоного фону і без тривоги (voice.md) */
+.wf-zone[role="alert"] > h2 { color: var(--color-error-text); }
+.wf-zone [role="alert"] .wf-hero > iconify-icon { font-size: var(--icon-md); color: var(--color-error-text); }

@@ -1,0 +1,25 @@
+/* Список визначень · design-system/components/dl.css
+   .wf-dl.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Помилка: цифри для звірки — панель у картці, фон чорний 3 %, показники шрифтом продукту */
+.wf-zone--hist > .wf-dl {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  border-radius: var(--radius-md);
+  background: var(--color-recess);
+}
+.wf-zone--hist > .wf-dl dt { color: var(--color-text-muted); }
+.wf-zone--hist > .wf-dl dt iconify-icon { font-size: var(--icon-sm); }
+.wf-zone--hist > .wf-dl dt iconify-icon[icon="tabler:sun"] { color: var(--color-zone-day); }
+.wf-zone--hist > .wf-dl dt iconify-icon[icon="tabler:moon"] { color: var(--color-zone-night); }
+.wf-zone--hist > .wf-dl .wf-big {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.wf-zone--hist > .wf-dl .wf-big .wf-unit { margin-left: var(--space-1); font-size: var(--fs-xs); }

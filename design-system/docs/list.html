@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Список» · design-system/docs/list.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Список</h1>
+<p class="lead">Маркований список <code>ul</code> у довідковій зоні.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-list</code>. Стиль: <a href="../components/list.css"><code>components/list.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><div class="wf-media" data-bare="one"><ul class="wf-list">
+<li>У платіжці, угорі праворуч.</li>
+<li>У договорі, на першій сторінці.</li>
+<li>Суму платежу — у виписці банку.</li>
+</ul></div></section></aside></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-list"><b>Список</b> Тег <code>ul</code>: зчитувач з екрана каже кількість пунктів.</li>
+<li data-part="li"><b>Пункт</b> Одне речення. Маркер має колір продукту.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмір один. Пункт може мати посилання.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Пункти з посиланням · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><ul class="wf-list">
+<li>Показники вже в <a href="#">історії</a>.</li>
+</ul></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Пункти-підказки · <code>add-account</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><div class="wf-media" data-bare="one"><ul class="wf-list">
+<li>У платіжці, угорі праворуч.</li>
+<li>У договорі, на першій сторінці.</li>
+<li>Суму платежу — у виписці банку.</li>
+</ul></div></section></aside></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Це кроки або поради, не перелік посилань.</p>
+<p>Рядки, які можна вибрати, має <a href="modal.html">«Поп-ап»</a>: список карток і меню рахунків.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Список дає довідку: де знайти номер рахунку, що буде після подачі. Він стоїть у колонці контексту і не має дій-кнопок.</p>
+<p>Пункт — закінчена думка: «У платіжці, угорі праворуч.». Пунктів два або три.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Три місця, де є номер рахунку. Порядок не важливий.</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><div class="wf-media" data-bare="one"><ul class="wf-list">
+<li>У платіжці, угорі праворуч.</li>
+<li>У договорі, на першій сторінці.</li>
+<li>Суму платежу — у виписці банку.</li>
+</ul></div></section></aside></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> У пунктах стоять назви зі значеннями. Візьміть компонент <a href="dl.html">«Список визначень»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><ul class="wf-list"><li>Номер: 0172 5543</li><li>Тип: двозонний</li></ul></section></aside></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Список</th><td>Пункти без назв.</td></tr>
+<tr><th scope="row"><a href="dl.html">Список визначень</a></th><td>Пари «назва — значення».</td></tr>
+<tr><th scope="row"><a href="media.html">Медіа-блок</a></th><td>Список стоїть поруч з малюнком, який його пояснює.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="illustration.html">Ілюстрація стану</a> · Наступний: <a href="loading.html">Рядок завантаження</a></p>
+</div>
+</body>
+</html>

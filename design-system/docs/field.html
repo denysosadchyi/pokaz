@@ -1,0 +1,277 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Поле» · design-system/docs/field.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поле · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Поле</h1>
+<p class="lead">Підпис, поле вводу і підказка під ним.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>.wf-field</code>. Стиль: <a href="../components/field.css"><code>components/field.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-number-162">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-162" autocomplete="off" id="acc-number-162" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-162">10 цифр</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part="label"><b>Підпис</b> Завжди видно. Плейсхолдер його не замінює.</li>
+<li data-part="input"><b>Поле вводу</b> Висота не менша за <code>--size-touch</code>.</li>
+<li data-part="small"><b>Підказка</b> Формат або причина. Її бере <code>aria-describedby</code>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Є звичайне поле і поле показника <code>.cx-mfield</code> з іконкою зони та одиницею. Поле показника можна заповнити просто тут.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Підказка про формат · <code>add-account</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-number-163">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-163" autocomplete="off" id="acc-number-163" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-163">10 цифр</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка, <code>aria-invalid</code> · <code>add-account-error</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div aria-invalid="true" class="wf-field">
+<label for="acc-number-164">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-164" autocomplete="off" id="acc-number-164" inputmode="numeric" name="number" value="2600 418 357"/>
+<small id="acc-number-hint-164">Звірте номер з платіжкою: 10 цифр, угорі праворуч</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Заповнене поле суми · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><div data-bare="one"><div class="wf-field">
+<label for="amount-165">Сума платежу, ₴</label>
+<input aria-describedby="amount-hint-165" id="amount-165" inputmode="decimal" name="amount" value="1 185,84"/>
+<small class="wf-muted" id="amount-hint-165">Можна сплатити частину суми або більше — наперед.</small>
+</div></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Плейсхолдер формату · <code>bill-card</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><div class="wf-field">
+<label for="pan-166">Номер картки</label>
+<input autocomplete="cc-number" id="pan-166" inputmode="numeric" name="pan" placeholder="0000 0000 0000 0000"/>
+</div></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Показник: порожнє поле · <code>reading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary stage__body stage--narrow" data-bare="one">
+<div class="wf-field cx-mfield">
+<label for="reading-day-47-167">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-47-167" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-47-167" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-47-167"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</section></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Показник: різниця з попередніми</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary stage__body stage--narrow" data-bare="one">
+<div class="wf-field cx-mfield">
+<label for="reading-day-48-168">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-48-168" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-48-168" inputmode="numeric" name="day" spellcheck="false" value="12 702"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-48-168"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta">+222 кВт·год за місяць</span></small>
+</div>
+</section></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Показник: помилка, менше за попередні</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary stage__body stage--narrow" data-bare="one">
+<div aria-invalid="true" class="wf-field cx-mfield">
+<label for="reading-night-49-169">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-49-169" aria-invalid="true" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-49-169" inputmode="numeric" name="night" spellcheck="false" value="5 136"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-49-169"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta">Менше за попередні. Перевірте цифри.</span></small>
+</div>
+</section></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Показник: попередження, понад 3× середнього</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary stage__body stage--narrow" data-bare="one">
+<div class="wf-field cx-mfield" data-warn="">
+<label for="reading-day-50-170">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-50-170" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-50-170" inputmode="numeric" name="day" spellcheck="false" value="127 020"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-50-170"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta">Схоже на зайву цифру. Перевірте.</span></small>
+</div>
+</section></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Показник: скелет на місці поля · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary stage__body stage--narrow" data-bare="one">
+<div class="wf-field cx-mfield">
+<span>День, кВт·год</span>
+<span aria-hidden="true" class="wf-skeleton wf-skeleton--lg"></span>
+<small class="wf-muted" id="reading-day-prev-51-171"><span>Попередні: <span class="cx-num">12 480</span></span></small>
+</div>
+</section></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Поле змінює лише межу. Натиску окремо немає: поле одразу отримує фокус. Рамка фокуса є і від миші, бо людина мусить бачити, куди вводить.</p>
+<p>Помилка сильніша за наведення: межа лишається <code>--color-error-text</code>, а підказка каже причину словами.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-number-172">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-172" autocomplete="off" id="acc-number-172" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-172">10 цифр</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-number-173">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-173" autocomplete="off" data-force="hover" id="acc-number-173" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-173">10 цифр</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-number-174">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-174" autocomplete="off" data-force="focus" id="acc-number-174" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-174">10 цифр</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>З даними</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-number-175">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-175" autocomplete="off" id="acc-number-175" inputmode="numeric" name="number" value="0412 7785 31"/>
+<small class="wf-muted" id="acc-number-hint-175">10 цифр</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Помилка · <code>aria-invalid="true"</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div aria-invalid="true" class="wf-field">
+<label for="acc-number-176">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-176" autocomplete="off" id="acc-number-176" inputmode="numeric" name="number" value="2600 418 357"/>
+<small id="acc-number-hint-176">Звірте номер з платіжкою: 10 цифр, угорі праворуч</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-number-177">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-177" autocomplete="off" disabled="" id="acc-number-177" inputmode="numeric" name="number" value="0412 7785 31"/>
+<small class="wf-muted" id="acc-number-hint-177">10 цифр</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поле суми, фокус · <code>bill</code></figcaption>
+<div inert class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><div data-bare="one"><div class="wf-field">
+<label for="amount-178">Сума платежу, ₴</label>
+<input aria-describedby="amount-hint-178" data-force="focus" id="amount-178" inputmode="decimal" name="amount" value="1 185,84"/>
+<small class="wf-muted" id="amount-hint-178">Можна сплатити частину суми або більше — наперед.</small>
+</div></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поле суми, вимкнено · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><div data-bare="one"><div class="wf-field">
+<label for="amount-179">Сума платежу, ₴</label>
+<input aria-describedby="amount-hint-179" disabled="" id="amount-179" inputmode="decimal" name="amount" value="1 185,84"/>
+<small class="wf-muted" id="amount-hint-179">Можна сплатити частину суми або більше — наперед.</small>
+</div></div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Поле стоїть у подачі показників, в оплаті й у додаванні рахунку. Підказка каже, звідки взяти значення: «Попередні: 12 480» (<a class="job-ref" href="../../personas.html#job-r1">R1</a>).</p>
+<p>Помилка каже, що звірити, і не звинувачує: «Звірте номер з платіжкою: 10 цифр, угорі праворуч». Попередження про стрибок не блокує подачу.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Підпис, формат і причина запитання видно до вводу.</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair" data-bare="one"><div class="wf-field">
+<label for="acc-proof-180">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-180" autocomplete="off" id="acc-proof-180" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-180">Так ми перевіримо, що рахунок ваш</small>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Підпис стоїть у плейсхолдері й зникає під час вводу. Додайте <code>label</code> і підказку <code>small</code>.</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div class="wf-field"><input aria-label="Сума останнього платежу" placeholder="Сума останнього платежу"/></div></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Поле</th><td>Одне значення.</td></tr>
+<tr><th scope="row"><a href="pair.html">Пара полів</a></th><td>Два поля, які людина заповнює разом.</td></tr>
+<tr><th scope="row"><a href="fieldset.html">Група полів</a></th><td>Усі поля одного предмета: лічильника або платіжки.</td></tr>
+<tr><th scope="row"><a href="dl.html">Список визначень</a></th><td>Значення лише для читання.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="skeleton.html">Скелет</a> · Наступний: <a href="pair.html">Пара полів</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<!--
+  Вітрина кіта · Фундамент · «Колір» · design-system/docs/color.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Колір · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Колір</h1>
+<p class="lead">Колір у системі має два рівні. Палітра дає сирі значення. Роль каже, де колір стоїть і навіщо. Компонент бере лише роль.</p>
+<p>Рівень: <a href="index.html#fundament">фундамент</a>. Джерело значень: <a href="../tokens.css"><code>tokens.css</code></a>. Числа й кольори на цій сторінці приходять звідти.</p>
+<section aria-labelledby="fon">
+<h2 id="fon">Фон і поверхні</h2>
+<p>Що ближче поверхня до людини, то вона біліша: сторінка, скло, біла панель.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--color-page</code></th><td><span class="smp smp--color" style="--v: var(--color-page)" aria-hidden="true"></span></td><td data-token="--color-page"></td><td>Фон рамки екрана. Від цього кольору рахуємо контраст тексту.</td></tr>
+<tr><th scope="row"><code>--color-glass-top</code></th><td><span class="smp smp--color" style="--v: var(--color-glass-top)" aria-hidden="true"></span></td><td data-token="--color-glass-top"></td><td>Верх скла і поточний пункт меню.</td></tr>
+<tr><th scope="row"><code>--color-glass</code></th><td><span class="smp smp--color" style="--v: var(--color-glass)" aria-hidden="true"></span></td><td data-token="--color-glass"></td><td>Низ скла: найпрозоріша точка картки.</td></tr>
+<tr><th scope="row"><code>--color-glass-edge</code></th><td><span class="smp smp--color" style="--v: var(--color-glass-edge)" aria-hidden="true"></span></td><td data-token="--color-glass-edge"></td><td>Світлий край шапки, меню і смуги браузера.</td></tr>
+<tr><th scope="row"><code>--color-panel</code></th><td><span class="smp smp--color" style="--v: var(--color-panel)" aria-hidden="true"></span></td><td data-token="--color-panel"></td><td>Біла панель: шапка, пункти меню, поп-ап, головна зона.</td></tr>
+<tr><th scope="row"><code>--color-field</code></th><td><span class="smp smp--color" style="--v: var(--color-field)" aria-hidden="true"></span></td><td data-token="--color-field"></td><td>Фон поля вводу.</td></tr>
+<tr><th scope="row"><code>--color-recess</code></th><td><span class="smp smp--color" style="--v: var(--color-recess)" aria-hidden="true"></span></td><td data-token="--color-recess"></td><td>Плитка всередині картки.</td></tr>
+<tr><th scope="row"><code>--color-quiet</code></th><td><span class="smp smp--color" style="--v: var(--color-quiet)" aria-hidden="true"></span></td><td data-token="--color-quiet"></td><td>Тиха поверхня: скелет, підкладка аватара, рядок картки.</td></tr>
+<tr><th scope="row"><code>--color-scrim</code></th><td><span class="smp smp--color" style="--v: var(--color-scrim)" aria-hidden="true"></span></td><td data-token="--color-scrim"></td><td>Затемнення екрана під поп-апом.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="tekst">
+<h2 id="tekst">Текст, іконки і лінії</h2>
+<p>Текст стоїть на світлому фоні. Посилання відрізняє підкреслення, а не окремий колір.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--color-text</code></th><td><span class="smp smp--color" style="--v: var(--color-text)" aria-hidden="true"></span></td><td data-token="--color-text"></td><td>Основний текст, числа і назви.</td></tr>
+<tr><th scope="row"><code>--color-text-muted</code></th><td><span class="smp smp--color" style="--v: var(--color-text-muted)" aria-hidden="true"></span></td><td data-token="--color-text-muted"></td><td>Підпис, одиниця, період, примітка.</td></tr>
+<tr><th scope="row"><code>--color-link</code></th><td><span class="smp smp--color" style="--v: var(--color-link)" aria-hidden="true"></span></td><td data-token="--color-link"></td><td>Посилання в робочій області.</td></tr>
+<tr><th scope="row"><code>--color-icon</code></th><td><span class="smp smp--color" style="--v: var(--color-icon)" aria-hidden="true"></span></td><td data-token="--color-icon"></td><td>Іконки меню і заголовків.</td></tr>
+<tr><th scope="row"><code>--color-line</code></th><td><span class="smp smp--color" style="--v: var(--color-line)" aria-hidden="true"></span></td><td data-token="--color-line"></td><td>Розділювач і рядки таблиці.</td></tr>
+<tr><th scope="row"><code>--color-line-strong</code></th><td><span class="smp smp--color" style="--v: var(--color-line-strong)" aria-hidden="true"></span></td><td data-token="--color-line-strong"></td><td>Межа поля і вторинної кнопки.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="diia">
+<h2 id="diia">Дія</h2>
+<p>Помаранчевий колір лампи веде до головної дії. На екрані така дія одна.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--color-action</code></th><td><span class="smp smp--color" style="--v: var(--color-action)" aria-hidden="true"></span></td><td data-token="--color-action"></td><td>Фон головної кнопки.</td></tr>
+<tr><th scope="row"><code>--color-action-hover</code></th><td><span class="smp smp--color" style="--v: var(--color-action-hover)" aria-hidden="true"></span></td><td data-token="--color-action-hover"></td><td>Головна кнопка під курсором.</td></tr>
+<tr><th scope="row"><code>--color-action-active</code></th><td><span class="smp smp--color" style="--v: var(--color-action-active)" aria-hidden="true"></span></td><td data-token="--color-action-active"></td><td>Натиск на головну кнопку.</td></tr>
+<tr><th scope="row"><code>--color-on-action</code></th><td><span class="smp smp--color" style="--v: var(--color-on-action)" aria-hidden="true"></span></td><td data-token="--color-on-action"></td><td>Білий текст на головній кнопці.</td></tr>
+<tr><th scope="row"><code>--color-wallet</code></th><td><span class="smp smp--color" style="--v: var(--color-wallet)" aria-hidden="true"></span></td><td data-token="--color-wallet"></td><td>Кнопка оплати гаманцем.</td></tr>
+<tr><th scope="row"><code>--color-danger</code></th><td><span class="smp smp--color" style="--v: var(--color-danger)" aria-hidden="true"></span></td><td data-token="--color-danger"></td><td>Кнопка «Видалити» в поп-апі.</td></tr>
+<tr><th scope="row"><code>--color-focus</code></th><td><span class="smp smp--color" style="--v: var(--color-focus)" aria-hidden="true"></span></td><td data-token="--color-focus"></td><td>Кільце фокуса.</td></tr>
+<tr><th scope="row"><code>--color-selected</code></th><td><span class="smp smp--color" style="--v: var(--color-selected)" aria-hidden="true"></span></td><td data-token="--color-selected"></td><td>Вибрана картка, чекбокс і курсор поля.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="stany-kolir">
+<h2 id="stany-kolir">Наведення і натиск</h2>
+<p>Стан змінює лише фон, колір або межу. Розмір і місце елемента не змінюються.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--bg-hover</code></th><td><span class="smp smp--color" style="--v: var(--bg-hover)" aria-hidden="true"></span></td><td data-token="--bg-hover"></td><td>Наведення на прозорий елемент: вторинна кнопка, рядок меню, посилання.</td></tr>
+<tr><th scope="row"><code>--bg-active</code></th><td><span class="smp smp--color" style="--v: var(--bg-active)" aria-hidden="true"></span></td><td data-token="--bg-active"></td><td>Натиск на ті самі елементи.</td></tr>
+<tr><th scope="row"><code>--bg-hover-quiet</code></th><td><span class="smp smp--color" style="--v: var(--bg-hover-quiet)" aria-hidden="true"></span></td><td data-token="--bg-hover-quiet"></td><td>Наведення на елемент, який уже має тихий фон.</td></tr>
+<tr><th scope="row"><code>--bg-active-quiet</code></th><td><span class="smp smp--color" style="--v: var(--bg-active-quiet)" aria-hidden="true"></span></td><td data-token="--bg-active-quiet"></td><td>Натиск на ті самі елементи.</td></tr>
+<tr><th scope="row"><code>--bg-hover-panel</code></th><td><span class="smp smp--color" style="--v: var(--bg-hover-panel)" aria-hidden="true"></span></td><td data-token="--bg-hover-panel"></td><td>Наведення на білому: пункт лівого меню.</td></tr>
+<tr><th scope="row"><code>--bg-active-panel</code></th><td><span class="smp smp--color" style="--v: var(--bg-active-panel)" aria-hidden="true"></span></td><td data-token="--bg-active-panel"></td><td>Натиск на ті самі елементи.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="statusy">
+<h2 id="statusy">Статуси</h2>
+<p>Статус має колір і слово. Самого кольору не досить.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--color-success-bg</code></th><td><span class="smp smp--color" style="--v: var(--color-success-bg)" aria-hidden="true"></span></td><td data-token="--color-success-bg"></td><td>Фон статусу «прийнято» і «сплачено».</td></tr>
+<tr><th scope="row"><code>--color-success-text</code></th><td><span class="smp smp--color" style="--v: var(--color-success-text)" aria-hidden="true"></span></td><td data-token="--color-success-text"></td><td>Текст та іконка успіху.</td></tr>
+<tr><th scope="row"><code>--color-wait-bg</code></th><td><span class="smp smp--color" style="--v: var(--color-wait-bg)" aria-hidden="true"></span></td><td data-token="--color-wait-bg"></td><td>Фон статусу, який чекає дії.</td></tr>
+<tr><th scope="row"><code>--color-wait-text</code></th><td><span class="smp smp--color" style="--v: var(--color-wait-text)" aria-hidden="true"></span></td><td data-token="--color-wait-text"></td><td>Текст цього статусу.</td></tr>
+<tr><th scope="row"><code>--color-error-bg</code></th><td><span class="smp smp--color" style="--v: var(--color-error-bg)" aria-hidden="true"></span></td><td data-token="--color-error-bg"></td><td>Значок на нечіткому фото.</td></tr>
+<tr><th scope="row"><code>--color-error-text</code></th><td><span class="smp smp--color" style="--v: var(--color-error-text)" aria-hidden="true"></span></td><td data-token="--color-error-text"></td><td>Заголовок помилки і контур поля з помилкою.</td></tr>
+<tr><th scope="row"><code>--color-warning</code></th><td><span class="smp smp--color" style="--v: var(--color-warning)" aria-hidden="true"></span></td><td data-token="--color-warning"></td><td>Попередження «Схоже на зайву цифру».</td></tr>
+<tr><th scope="row"><code>--color-info-bg</code></th><td><span class="smp smp--color" style="--v: var(--color-info-bg)" aria-hidden="true"></span></td><td data-token="--color-info-bg"></td><td>Інформація. Екрани цю роль ще не беруть.</td></tr>
+<tr><th scope="row"><code>--color-info-text</code></th><td><span class="smp smp--color" style="--v: var(--color-info-text)" aria-hidden="true"></span></td><td data-token="--color-info-text"></td><td>Текст інформації. Екрани цю роль ще не беруть.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="lampa">
+<h2 id="lampa">Лампа і час</h2>
+<p>Лампа як знак показує, де людина зараз: поточний крок, сьогоднішній день, поточний час.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--color-lamp</code></th><td><span class="smp smp--color" style="--v: var(--color-lamp)" aria-hidden="true"></span></td><td data-token="--color-lamp"></td><td>Коло поточного кроку, «сьогодні» і смуга вікна подачі.</td></tr>
+<tr><th scope="row"><code>--color-lamp-light</code></th><td><span class="smp smp--color" style="--v: var(--color-lamp-light)" aria-hidden="true"></span></td><td data-token="--color-lamp-light"></td><td>Світла точка того самого градієнта.</td></tr>
+<tr><th scope="row"><code>--color-on-lamp</code></th><td><span class="smp smp--color" style="--v: var(--color-on-lamp)" aria-hidden="true"></span></td><td data-token="--color-on-lamp"></td><td>Темна іконка або цифра на лампі.</td></tr>
+<tr><th scope="row"><code>--color-lamp-halo</code></th><td><span class="smp smp--color" style="--v: var(--color-lamp-halo)" aria-hidden="true"></span></td><td data-token="--color-lamp-halo"></td><td>Світло навколо іконки і поля у фокусі.</td></tr>
+<tr><th scope="row"><code>--color-current</code></th><td><span class="smp smp--color" style="--v: var(--color-current)" aria-hidden="true"></span></td><td data-token="--color-current"></td><td>Іконка поточного пункту меню.</td></tr>
+<tr><th scope="row"><code>--color-now</code></th><td><span class="smp smp--color" style="--v: var(--color-now)" aria-hidden="true"></span></td><td data-token="--color-now"></td><td>Маркер «зараз» на шкалі доби.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="zony">
+<h2 id="zony">Зони тарифу і відключення</h2>
+<p>День теплий, ніч холодна. Години без світла темні.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--color-zone-day</code></th><td><span class="smp smp--color" style="--v: var(--color-zone-day)" aria-hidden="true"></span></td><td data-token="--color-zone-day"></td><td>Іконка зони «День».</td></tr>
+<tr><th scope="row"><code>--color-zone-night</code></th><td><span class="smp smp--color" style="--v: var(--color-zone-night)" aria-hidden="true"></span></td><td data-token="--color-zone-night"></td><td>Іконка зони «Ніч».</td></tr>
+<tr><th scope="row"><code>--color-off</code></th><td><span class="smp smp--color" style="--v: var(--color-off)" aria-hidden="true"></span></td><td data-token="--color-off"></td><td>Година без світла.</td></tr>
+<tr><th scope="row"><code>--color-on</code></th><td><span class="smp smp--color" style="--v: var(--color-on)" aria-hidden="true"></span></td><td data-token="--color-on"></td><td>Година зі світлом на великій шкалі.</td></tr>
+<tr><th scope="row"><code>--color-on-mini</code></th><td><span class="smp smp--color" style="--v: var(--color-on-mini)" aria-hidden="true"></span></td><td data-token="--color-on-mini"></td><td>Година зі світлом на малій шкалі в меню.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="palitra">
+<h2 id="palitra">Палітра</h2>
+<p>Це сирі кольори. Компонент їх не бере: гейт зупинить такий код. Прозорі варіанти тих самих кольорів стоять у <a href="../tokens.css">tokens.css</a>.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--violet-50</code></th><td><span class="smp smp--color" style="--v: var(--violet-50)" aria-hidden="true"></span></td><td data-token="--violet-50"></td><td>Найсвітліший фіолетовий.</td></tr>
+<tr><th scope="row"><code>--violet-500</code></th><td><span class="smp smp--color" style="--v: var(--violet-500)" aria-hidden="true"></span></td><td data-token="--violet-500"></td><td>Лінії.</td></tr>
+<tr><th scope="row"><code>--violet-700</code></th><td><span class="smp smp--color" style="--v: var(--violet-700)" aria-hidden="true"></span></td><td data-token="--violet-700"></td><td>Другорядний текст.</td></tr>
+<tr><th scope="row"><code>--violet-800</code></th><td><span class="smp smp--color" style="--v: var(--violet-800)" aria-hidden="true"></span></td><td data-token="--violet-800"></td><td>Іконки.</td></tr>
+<tr><th scope="row"><code>--violet-900</code></th><td><span class="smp smp--color" style="--v: var(--violet-900)" aria-hidden="true"></span></td><td data-token="--violet-900"></td><td>Основа для тіней і прозорих фонів.</td></tr>
+<tr><th scope="row"><code>--violet-950</code></th><td><span class="smp smp--color" style="--v: var(--violet-950)" aria-hidden="true"></span></td><td data-token="--violet-950"></td><td>Основний текст.</td></tr>
+<tr><th scope="row"><code>--orange-100</code></th><td><span class="smp smp--color" style="--v: var(--orange-100)" aria-hidden="true"></span></td><td data-token="--orange-100"></td><td>Найсвітліша точка градієнта кнопки.</td></tr>
+<tr><th scope="row"><code>--orange-200</code></th><td><span class="smp smp--color" style="--v: var(--orange-200)" aria-hidden="true"></span></td><td data-token="--orange-200"></td><td>Світла точка кнопки з адресою.</td></tr>
+<tr><th scope="row"><code>--orange-300</code></th><td><span class="smp smp--color" style="--v: var(--orange-300)" aria-hidden="true"></span></td><td data-token="--orange-300"></td><td>Наведення і світло лампи.</td></tr>
+<tr><th scope="row"><code>--orange-400</code></th><td><span class="smp smp--color" style="--v: var(--orange-400)" aria-hidden="true"></span></td><td data-token="--orange-400"></td><td>Головний колір лампи.</td></tr>
+<tr><th scope="row"><code>--orange-500</code></th><td><span class="smp smp--color" style="--v: var(--orange-500)" aria-hidden="true"></span></td><td data-token="--orange-500"></td><td>Темна точка кнопки з адресою під курсором.</td></tr>
+<tr><th scope="row"><code>--orange-600</code></th><td><span class="smp smp--color" style="--v: var(--orange-600)" aria-hidden="true"></span></td><td data-token="--orange-600"></td><td>Натиск.</td></tr>
+<tr><th scope="row"><code>--orange-700</code></th><td><span class="smp smp--color" style="--v: var(--orange-700)" aria-hidden="true"></span></td><td data-token="--orange-700"></td><td>Іконки і маркери кольору лампи.</td></tr>
+<tr><th scope="row"><code>--orange-800</code></th><td><span class="smp smp--color" style="--v: var(--orange-800)" aria-hidden="true"></span></td><td data-token="--orange-800"></td><td>Кільце фокуса.</td></tr>
+<tr><th scope="row"><code>--orange-950</code></th><td><span class="smp smp--color" style="--v: var(--orange-950)" aria-hidden="true"></span></td><td data-token="--orange-950"></td><td>Текст на лампі.</td></tr>
+<tr><th scope="row"><code>--peach-200</code></th><td><span class="smp smp--color" style="--v: var(--peach-200)" aria-hidden="true"></span></td><td data-token="--peach-200"></td><td>Фон сторінки.</td></tr>
+<tr><th scope="row"><code>--green-100</code></th><td><span class="smp smp--color" style="--v: var(--green-100)" aria-hidden="true"></span></td><td data-token="--green-100"></td><td>Фон успіху.</td></tr>
+<tr><th scope="row"><code>--green-900</code></th><td><span class="smp smp--color" style="--v: var(--green-900)" aria-hidden="true"></span></td><td data-token="--green-900"></td><td>Текст успіху.</td></tr>
+<tr><th scope="row"><code>--rose-100</code></th><td><span class="smp smp--color" style="--v: var(--rose-100)" aria-hidden="true"></span></td><td data-token="--rose-100"></td><td>Фон помилки.</td></tr>
+<tr><th scope="row"><code>--rose-800</code></th><td><span class="smp smp--color" style="--v: var(--rose-800)" aria-hidden="true"></span></td><td data-token="--rose-800"></td><td>Текст помилки.</td></tr>
+<tr><th scope="row"><code>--indigo-700</code></th><td><span class="smp smp--color" style="--v: var(--indigo-700)" aria-hidden="true"></span></td><td data-token="--indigo-700"></td><td>Ніч і години без світла.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="pravyla-koloru">
+<h2 id="pravyla-koloru">Правила</h2>
+<ul>
+<li>Компонент бере лише роль. Нового кольору в класі немає.</li>
+<li>Помаранчева лампа стоїть там, де дія або поточний момент. Для прикраси її не вживаємо.</li>
+<li>Нова пара кольорів іде в <code>tools/contrast.mjs</code>. Контраст кожної пари — у <a href="../../concept/contrast.md">contrast.md</a>.</li>
+<li>Білий текст на головній кнопці — рішення дизайнера. На інші елементи воно не діє.</li>
+<li>Тема одна — світла.</li>
+</ul>
+</section>
+<p class="pager">Попередній: <a href="why.html">Чому система така</a> · Наступний: <a href="type.html">Типографіка</a></p>
+</div>
+</body>
+</html>

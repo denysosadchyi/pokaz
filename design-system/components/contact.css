@@ -1,0 +1,5 @@
+/* Рядок контакт-центру · design-system/components/contact.css
+   p.wf-muted.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Окремих правил немає: рядок бере .wf-muted з base.css і посилання .wf-main a з base.css. */

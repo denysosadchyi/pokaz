@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+  Приклад дизайн-системи: Споживання · usage.html. Це перевірка системи, а не екран продукту. У sitemap.md його немає.
+  Jobs: E3 — почуватися в контролі; R3 — розуміти суму. Персона: Наталя. Момент — 10 листопада 2026, листопад нараховано.
+  Правило: лише наявні компоненти і патерни з design-system/. Сторінка не має власних стилів і атрибутів style, крім годин у навігації.
+  Чого забракло — backlog.md у корені. Ключі тексту — microcopy.md, usage.*.
+  Компонування: робоча колонка — відповідь «на скільки більше» (патерн «Наступний крок місяця»), різниця по зонах, три місяці поруч;
+    колонка контексту — показники і тариф, з яких складається сума.
+-->
+<html lang="uk" data-root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Споживання · приклад системи</title>
+  <link rel="stylesheet" href="../../../_nav/nav.css?v=202612172100">
+  <script src="../../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../../wireframes/_frame.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../../index.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+</head>
+<body>
+  <div class="device" data-url="pokaz.ua/usage">
+
+    <!-- Шапка: спільний компонент -->
+    <header class="wf-header">
+      <a class="wf-product" href="../../../wireframes/month.html"><img class="wf-wordmark wf-wordmark--lockup" src="../../../concept/img/logo-pokaz-lockup.svg" alt="Показ" width="125" height="32"></a>
+      <div class="wf-user">
+        <img class="wf-avatar wf-avatar--photo" src="../../../concept/img/avatar-natalia.jpg" alt="" width="36" height="36">
+        <span class="wf-user__name">Наталя Коваль<small>власниця договору</small></span>
+        <button class="wf-icon-button" type="button" aria-label="Налаштування"><iconify-icon icon="tabler:settings" aria-hidden="true"></iconify-icon></button>
+      </div>
+    </header>
+
+    <!-- Перемикач особового рахунку — у шапці. Сайдбар: глобальна навігація (sitemap.md, «Навігація») -->
+    <aside class="wf-sidebar" aria-label="Навігація">
+      <div class="wf-account">
+        <a class="wf-switcher" href="../../../wireframes/account-menu.html" aria-haspopup="menu">
+          <span class="wf-switcher__text"><b><iconify-icon class="wf-switcher__pin" icon="tabler:map-pin" aria-hidden="true"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+          <iconify-icon icon="tabler:chevron-right" aria-hidden="true"></iconify-icon>
+        </a>
+        <p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+      </div>
+      <nav class="wf-nav" aria-label="Головна навігація">
+        <ul>
+          <li><a href="../../../wireframes/month.html"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a></li>
+          <li><a href="../../../wireframes/bill.html"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge" aria-label="до сплати 1 185,84 ₴">1 185,84 ₴</span></a></li>
+          <li><a href="../../../wireframes/history.html"><iconify-icon icon="tabler:history" aria-hidden="true"></iconify-icon>Історія</a></li>
+          <li><a href="../../../wireframes/outages.html"><iconify-icon icon="tabler:bolt-off" aria-hidden="true"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span class="wf-nav__day" role="img" aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30."><b class="wf-nav__now" style="left: 39.6%" data-t="09:30"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span class="wf-nav__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="wf-main">
+
+      <div class="wf-layout">
+        <div class="wf-work">
+
+          <!-- Зона 1. Відповідь: на скільки більше і скільки платити. Патерн «Наступний крок місяця» без кроків. -->
+          <div class="wf-mainbox">
+            <div class="wf-page-head">
+              <h1>Споживання</h1>
+              <p>Лічильник № 0172 5543 · двозонний</p>
+              <div class="wf-page-info">
+                <span class="wf-period">Листопад 2026<small>нараховано 8 листопада</small></span>
+              </div>
+            </div>
+            <section class="wf-zone wf-zone--primary" aria-labelledby="usage-answer">
+              <h2 id="usage-answer"><small><span class="wf-period"><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Листопад 2026</span></small>На 136,08 ₴ більше, ніж у жовтні</h2>
+              <p>До сплати 1 185,84 ₴. У жовтні було 1 049,76 ₴.</p>
+              <footer>
+                <a class="wf-button wf-primary wf-primary--addr" href="../../../wireframes/bill.html"><span class="wf-primary__label">Сплатити</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+              </footer>
+            </section>
+          </div>
+
+          <!-- Зона 2. Різниця по зонах. Плитки .wf-hist__grid, три в ряд, як на history-error. Job R3. -->
+          <section class="wf-zone wf-zone--hist" aria-labelledby="usage-diff">
+            <h2 id="usage-diff"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>З чого складається різниця</h2>
+            <div class="wf-hist__grid">
+                <div class="wf-hist__tile">
+                  <h3><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h3>
+                  <p class="wf-hist__value">103,68<span class="wf-unit">₴</span></p>
+                  <p class="wf-hist__sub">на 24 кВт·год більше × 4,32 ₴</p>
+                </div>
+                <div class="wf-hist__tile">
+                  <h3><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h3>
+                  <p class="wf-hist__value">32,40<span class="wf-unit">₴</span></p>
+                  <p class="wf-hist__sub">на 15 кВт·год більше × 4,32 ₴ × 0,5</p>
+                </div>
+                <div class="wf-hist__tile">
+                  <h3><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Разом</h3>
+                  <p class="wf-hist__value">136,08<span class="wf-unit">₴</span></p>
+                  <p class="wf-hist__sub">на 39 кВт·год більше</p>
+                </div>
+            </div>
+          </section>
+
+          <!-- Зона 3. Три місяці поруч. Графіка порівняння в системі немає (backlog.md), тому лише числа. Job E3. -->
+          <section class="wf-zone wf-zone--hist" aria-labelledby="usage-months">
+            <h2 id="usage-months"><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Порівняння за місяцями</h2>
+            <div class="wf-hist__grid">
+                <div class="wf-hist__tile">
+                  <h3><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Листопад 2026</h3>
+                  <p class="wf-hist__value">327<span class="wf-unit">кВт·год</span></p>
+                  <p class="wf-hist__sub">день 222, ніч 105</p>
+                </div>
+                <div class="wf-hist__tile">
+                  <h3><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Жовтень 2026</h3>
+                  <p class="wf-hist__value">288<span class="wf-unit">кВт·год</span></p>
+                  <p class="wf-hist__sub">день 198, ніч 90</p>
+                </div>
+                <div class="wf-hist__tile">
+                  <h3><iconify-icon icon="tabler:calendar" aria-hidden="true"></iconify-icon>Листопад 2025</h3>
+                  <p class="wf-hist__value">318<span class="wf-unit">кВт·год</span></p>
+                  <p class="wf-hist__sub">день 215, ніч 103</p>
+                </div>
+            </div>
+          </section>
+
+        </div>
+
+        <aside class="wf-context" aria-label="Довідка">
+
+          <!-- Зона 4. Показники, з яких складається сума. Jobs R3, E1. -->
+          <section class="wf-zone wf-zone--ref" aria-labelledby="usage-reading">
+            <h2 id="usage-reading"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Показники за листопад</h2>
+            <p>День 12 702, ніч 5 341 кВт·год</p>
+            <p class="wf-muted">Подано 3 листопада, 19:42 · Наталя, за фото</p>
+            <footer><a class="wf-button wf-tile__btn" href="../../../wireframes/history.html">Історія</a></footer>
+          </section>
+
+          <!-- Зона 5. Тариф. Job R3. -->
+          <section class="wf-zone wf-zone--ref" aria-labelledby="usage-tariff">
+            <h2 id="usage-tariff"><iconify-icon icon="tabler:info-circle" aria-hidden="true"></iconify-icon>Тариф</h2>
+            <p>4,32 ₴ за кВт·год, ніч — × 0,5</p>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <aside class="wf-note">
+    <p>Приклад системи · «Споживання». Екран складено лише з компонентів і патернів дизайн-системи, без власних стилів. Чого забракло, записано в <a href="../../../backlog.md">backlog.md</a>.</p>
+  </aside>
+
+</body>
+</html>

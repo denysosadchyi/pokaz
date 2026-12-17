@@ -3,24 +3,24 @@
   Екран: Додати рахунок · add-account-error.html. Стан «помилка»: не знайшли рахунок, перевірте номер.
   Група «Рахунки» (sitemap.md, «Екрани»). У flow M: «Подати показники» (порожній) → [Додати рахунок] → «Рахунок підключено?».
   Кроки і тексти — flows.md, R7 (перший рахунок Наталі — найпростіший шлях R7: свій рахунок, підтвердження з платіжки).
-  Компонування — _conventions.md: шапка, сайдбар, голова сторінки, .wf-layout (блок під блоком).
+  Компонування — _conventions.md: шапка, сайдбар, голова сторінки, .wf-layout. Верх .cx-state над формою.
+  Зону «Де знайти номер рахунку» прибрано: де шукати, каже підказка під полем.
+  Стан на 2026-12-10 (дизайнер): верх стану — ілюстрація, заголовок 32 px і текст по центру. Колонки контексту і періоду немає.
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Додати рахунок · помилка · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-account.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -64,18 +64,12 @@
           <div class="wf-page-head">
             <h1>Додати рахунок</h1>
             <p>Особовий рахунок на світло</p>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-            </div>
           </div>
           <section class="wf-zone wf-zone--primary" aria-labelledby="add-form">
-            <h2 id="add-form">Знайдемо рахунок за номером</h2>
-            <div class="wf-media">
-              <figure class="cx-photo"><img src="../concept/img/us-building-night.jpg" alt="" width="1200" height="675"></figure>
-              <div role="alert">
-                <p class="wf-hero"><iconify-icon icon="tabler:alert-circle" aria-hidden="true"></iconify-icon> <span class="wf-big">Не знайшли рахунок</span></p>
-                <p>№ 2600 418 357 немає серед договорів. Часто плутають дві останні цифри.</p>
-              </div>
+            <div class="cx-state" role="alert">
+              <figure class="cx-ill"><img src="../concept/img/ill-error-account.png" alt="" width="600" height="600"></figure>
+              <h2 id="add-form">Не знайшли рахунок</h2>
+              <p>№ 2600 418 357 немає серед договорів. Часто плутають дві останні цифри.</p>
             </div>
             <form id="add-account-form">
               <fieldset>
@@ -84,7 +78,7 @@
                 <div class="wf-field" aria-invalid="true">
                   <label for="acc-number">Номер особового рахунку</label>
                   <input id="acc-number" name="number" inputmode="numeric" autocomplete="off" aria-describedby="acc-number-hint" value="2600 418 357" autofocus>
-                  <small id="acc-number-hint">Звірте номер з платіжкою: 10 цифр</small>
+                  <small id="acc-number-hint">Звірте номер з платіжкою: 10 цифр, угорі праворуч</small>
                 </div>
                 <div class="wf-field">
                   <label for="acc-proof">Сума останнього платежу, ₴</label>
@@ -102,24 +96,6 @@
           </div>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Зона 2. Де знайти дані. Jobs: R7 («номер рахунку або адреса є під рукою?»). Дії немає. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="where">
-            <h2 id="where"><iconify-icon icon="tabler:file-text" aria-hidden="true"></iconify-icon>Де знайти номер рахунку</h2>
-            <div class="wf-media">
-              <!-- Схема платіжки: номер рахунку — угорі праворуч. Малюнок на CSS, без тексту -->
-              <div class="cx-bill" aria-hidden="true"><span class="cx-bill__logo"></span><span class="cx-bill__num"></span><i></i><i></i><i></i><i></i><span class="cx-bill__sum"></span></div>
-              <ul class="wf-list">
-                <li>У платіжці, угорі праворуч.</li>
-                <li>У договорі, на першій сторінці.</li>
-                <li>Суму платежу — у виписці банку.</li>
-              </ul>
-            </div>
-          </section>
-
-        </aside>
       </div>
     </main>
   </div>

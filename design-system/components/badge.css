@@ -1,0 +1,10 @@
+/* Значок стану · design-system/components/badge.css
+   .cx-badge.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Значок замість фото, коли фото на тему немає (сповіщення) */
+.cx-badge { display: grid; place-items: center; width: var(--photo-state-sm); aspect-ratio: 1 / 1; margin: 0 0 var(--space-4); border-radius: var(--radius-md); background: var(--color-quiet); }
+.cx-badge iconify-icon { font-size: var(--icon-lg); }
+/* Варіант --ok — успіх */
+.cx-badge--ok { background: var(--color-success-bg); }
+.cx-badge--ok iconify-icon { color: var(--color-success-text); }

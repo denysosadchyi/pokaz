@@ -1,0 +1,126 @@
+/* Поп-ап · design-system/components/modal.css
+   .wf-modal: панель, заголовок, кнопки, форма, питання role="alertdialog".
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css.
+   Список карток .wf-cardlist і чекбокс .wf-check — у one-off.css. Меню рахунків .wf-modal--menu — теж там. */
+
+/* @scope не додає специфічності. Корінь — сторінка, на якій є поп-ап: екран або вітрина.
+   Корінь .wf-modal не підходить: тоді селектор .wf-modal усередині шару не знаходить сам корінь.
+   При рівній специфічності правило з @scope сильніше за правило без нього. */
+@scope (html:has(.wf-modal:not(.wf-modal--menu))) {
+  /* Де стоїть: «Картки», «Нова картка», «Видалити картку?» (bill-cards*.html, bill-card.html), поверх екрана «Сплатити».
+     Панель біла, як шапка і головний блок. Світло лампи — у верхньому куті. */
+  /* Затемнення без розмиття: сума і рахунок під поп-апом лишаються видимими.
+     Поп-ап стоїть по центру екрана, як меню рахунку (2026-12-10, дизайнер). */
+  .wf-modal {
+    align-items: center;
+    padding: var(--space-5) var(--space-4);
+    background: var(--color-scrim);
+  }
+  /* Панель: біла, м'який кут, тінь плаває. Світіння лампи — у правому верхньому куті */
+  .wf-modal__panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-panel);
+    box-shadow: var(--shadow-float);
+  }
+  .wf-modal__panel::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    width: calc(var(--photo-side) * 2); aspect-ratio: 1 / 1;
+    right: calc(var(--photo-side) * -1); top: calc(var(--photo-side) * -1);
+    background: var(--glow-lamp); opacity: .6;
+  }
+  /* Заголовок: шрифт сум і назв, іконка — у тонованому кружку кольору лампи */
+  .wf-modal__panel h2 {
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
+  }
+  .wf-modal__panel h2 > iconify-icon {
+    box-sizing: content-box;
+    padding: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-quiet);
+    color: var(--color-brand);
+    font-size: var(--icon-md);
+  }
+  .wf-modal .wf-icon-button { background: var(--color-quiet); border-radius: var(--radius-pill); }
+  .wf-modal .wf-icon-button:hover { background: var(--bg-hover-quiet); }
+  .wf-modal .wf-icon-button:active { background: var(--bg-active-quiet); }
+  .wf-modal__panel > p { color: var(--color-text-muted); }
+  .wf-modal__panel > p strong { color: var(--color-text); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  /* ── Кнопки поп-апу: пігулка на всю ширину. Головна — лампа з бліком і теплим світінням ── */
+  .wf-modal .wf-button {
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-h);
+    padding: var(--optical-label) var(--space-6) 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong);
+    font-family: var(--font-text);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+  }
+  .wf-modal .wf-button:hover { background: var(--bg-hover); }
+  .wf-modal .wf-button:active { background: var(--bg-active); }
+  .wf-modal .wf-button iconify-icon { font-size: var(--icon-sm); color: currentColor; }
+  .wf-modal__panel > footer { gap: var(--space-3); }
+  .wf-modal__panel > footer > .wf-button { min-height: var(--control-h-lg); font-size: var(--fs-md); }
+  .wf-modal .wf-button.wf-primary {
+    color: var(--color-on-action); /* білий текст з тінню на всіх головних кнопках (рішення дизайнера, дефект 12) */
+    text-shadow: var(--text-shadow-action);
+    background: linear-gradient(180deg, var(--color-action-hover), var(--color-action));
+    box-shadow: var(--shadow-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .wf-modal .wf-button.wf-primary:hover { background: var(--color-action-hover); }
+  .wf-modal .wf-button.wf-primary:active { background: linear-gradient(180deg, var(--color-action), var(--color-action-active)); }
+  .wf-modal__panel > footer > .wf-muted { display: block; font-size: var(--fs-xs); }
+  /* ── Форма «Нова картка» ── */
+  .wf-modal__form { gap: var(--space-4); }
+  .wf-modal .wf-field { min-width: 0; }
+  .wf-modal .wf-field { gap: var(--space-2); }
+  .wf-modal .wf-field > label { font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+  .wf-modal .wf-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control-h);
+    padding: 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-field);
+    box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Підказка в полі — тихий звичайний текст, не схожа на введене число */
+  .wf-modal .wf-field input::placeholder { font-family: var(--font-text); font-size: var(--fs-md); font-weight: var(--weight-regular); letter-spacing: normal; color: var(--color-text-muted); opacity: 1; }
+  .wf-modal .wf-field input:hover { box-shadow: inset 0 0 0 var(--border-control) var(--color-text-muted); }
+  .wf-modal .wf-field input:focus-visible { outline: var(--focus-ring) solid var(--color-focus); outline-offset: 0; border-radius: var(--radius-md); }
+  /* Галочка «Зберегти картку»: колір лампи, зона натискання 44 px */
+  .wf-modal input[type="radio"], .wf-modal input[type="checkbox"] { accent-color: var(--color-selected); width: var(--icon-sm); height: var(--icon-sm); }
+  /* «Додати картку» — тиха дія: пігулка з межею */
+  .wf-modal__add { min-height: var(--control-h); }
+  /* ── «Видалити картку?» — питання по центру, значок кошика в кружку троянди.
+     Колір троянди тихий: дія незворотна, але без тривоги (voice.md) ── */
+  .wf-modal[role="alertdialog"] .wf-modal__panel h2 > iconify-icon { background: var(--color-danger-bg); color: var(--color-danger); }
+  .wf-modal[role="alertdialog"] .wf-modal__panel > footer > .wf-button.wf-primary {
+    color: var(--color-on-danger);
+    background: var(--color-danger);
+    box-shadow: none;
+  }
+  .wf-modal[role="alertdialog"] .wf-modal__panel > footer > .wf-button.wf-primary:hover { background: var(--color-danger-hover); }
+  .wf-modal[role="alertdialog"] .wf-modal__panel > footer > .wf-button.wf-primary:active { background: var(--color-danger-active); }
+  .wf-modal[role="alertdialog"] .wf-modal__panel::before { opacity: .35; }
+}

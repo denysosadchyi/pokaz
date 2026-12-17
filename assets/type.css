@@ -55,7 +55,7 @@ blockquote cite { font-family: var(--font-sans); font-style: normal; font-size: 
 }
 a { color: var(--active); }
 a:hover { color: var(--active-hover); }
-:focus-visible { outline: 2px solid var(--active) !important; outline-offset: 2px; }
+:focus-visible:where(:not(.stage *)) { outline: 2px solid var(--active) !important; outline-offset: 2px; }
 main button {
   color: var(--active) !important; border-color: color-mix(in srgb, var(--active) 40%, transparent) !important;
   background: var(--active-tint-2) !important; font-family: var(--font-sans);

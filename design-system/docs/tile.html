@@ -1,0 +1,312 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Плитка з числом» · design-system/docs/tile.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Плитка з числом · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Плитка з числом</h1>
+<p class="lead">Маленька картка на одне значення. У коді три класи: <code>.wf-tile</code>, <code>.wf-stat</code> і <code>.wf-hist__tile</code>.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>.wf-tile</code>. Стиль: <a href="../components/tile.css"><code>components/tile.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article aria-labelledby="balance-236" class="wf-tile wf-tile--balance">
+<h2 id="balance-236"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+<ol class="parts">
+<li data-part="h2"><b>Назва з іконкою</b> Каже, що це за число і за який місяць.</li>
+<li data-part=".wf-tile__value"><b>Значення</b> Найбільший текст плитки, табличні цифри.</li>
+<li data-part=".wf-unit"><b>Одиниця</b> Менша за число: «₴», «кВт·год».</li>
+<li data-part=".wf-status"><b>Мітка</b> Компонент <a href="status.html">«Мітка статусу»</a>.</li>
+<li data-part=".wf-muted"><b>Підпис</b> Звідки число.</li>
+<li data-part=".wf-tile__btn"><b>Кнопка</b> Компонент <a href="tile-button.html">«Кнопка в плитці»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Три класи відповідають трьом екранам. Будова спільна: назва, значення, підпис.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption><code>.wf-tile</code> у бенто · <code>month</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section aria-label="Сума і попередні показники" class="wf-bento" data-bare="">
+<article aria-labelledby="balance-237" class="wf-tile wf-tile--balance">
+<h2 id="balance-237"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article>
+<article aria-labelledby="last-reading-237" class="wf-tile wf-tile--prev">
+<h2 id="last-reading-237"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Попередні показники <span class="wf-status wf-status--ok">прийнято</span></h2>
+<p class="wf-muted">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну</p>
+<a class="wf-button wf-tile__btn" href="#">Історія</a>
+</article>
+<article class="wf-tile wf-tile--day">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-tile__value">12 480<span class="wf-unit">кВт·год</span></p>
+</article>
+<article class="wf-tile wf-tile--night">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-tile__value">5 236<span class="wf-unit">кВт·год</span></p>
+</article>
+</section></aside></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption><code>.wf-stat</code> · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><section class="wf-zone" data-bare="one"><div class="wf-stats" data-bare="">
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-stat__value">959,04 ₴</p>
+<p class="wf-stat__sub">222 кВт·год × 4,32 ₴</p>
+</article>
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-stat__value">226,80 ₴</p>
+<p class="wf-stat__sub">105 кВт·год × 4,32 ₴ × 0,5</p>
+</article>
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Залишок</h3>
+<p class="wf-stat__value wf-stat__value--zero">0,00 ₴</p>
+<p class="wf-stat__sub">на 1 листопада</p>
+</article>
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплачено</h3>
+<p class="wf-stat__value wf-stat__value--zero">0,00 ₴</p>
+<p class="wf-stat__sub">у листопаді</p>
+</article>
+</div></section></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption><code>.wf-hist__tile</code> · <code>history</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--hist" data-bare="one"><ol class="wf-hist" data-bare="one"><li class="wf-hist__month" data-bare="one"><div class="wf-hist__grid" data-bare="">
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-hist__value">12 702<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-hist__value">5 341<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:clock"></iconify-icon>Подано</h3>
+<p class="wf-hist__value"><time datetime="2026-11-03T19:42">3 листопада, 19:42</time></p>
+<p class="wf-hist__sub">Наталя, за фото</p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Платіж</h3>
+<p class="wf-hist__value">ще немає</p>
+<p class="wf-hist__sub">коли нарахуємо суму</p>
+</div>
+</div></li></ol></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Дані помилки · <code>history-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--hist" data-bare="one" role="alert"><div class="wf-hist__grid" data-bare="">
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-hist__value">12 702<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-hist__value">5 341<span class="wf-unit">кВт·год</span></p>
+</div>
+<div class="wf-hist__tile">
+<h3><iconify-icon aria-hidden="true" icon="tabler:clock"></iconify-icon>Подано</h3>
+<p class="wf-hist__value"><time datetime="2026-11-03T19:42">3 листопада, 19:42</time></p>
+<p class="wf-hist__sub">Наталя, за фото</p>
+</div>
+</div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Скелет <code>.wf-tile</code> · <code>month-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section aria-label="Сума і попередні показники" class="wf-bento" data-bare="">
+<article aria-labelledby="balance-241" class="wf-tile wf-tile--balance">
+<h2 id="balance-241"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<span class="wf-skeleton wf-skeleton--lg wf-skeleton--w60"></span>
+<span class="wf-skeleton wf-skeleton--w90"></span>
+</article>
+<article aria-labelledby="last-reading-241" class="wf-tile wf-tile--prev">
+<h2 id="last-reading-241"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Попередні показники</h2>
+<span class="wf-skeleton wf-skeleton--w70"></span>
+</article>
+<article class="wf-tile wf-tile--day">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<span class="wf-skeleton wf-skeleton--w60"></span>
+</article>
+<article class="wf-tile wf-tile--night">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<span class="wf-skeleton wf-skeleton--w60"></span>
+</article>
+</section></aside></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Скелет <code>.wf-stat</code> · <code>bill-loading</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><section class="wf-zone" data-bare="one"><div aria-hidden="true" class="wf-stats" data-bare="">
+<span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+<span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+<span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+<span class="wf-stat"><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+</div></section></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Плитка не є посиланням, тому вона не реагує на курсор. Стани має лише <a href="tile-button.html">«Кнопка в плитці»</a> у ній. Так людина бачить точне місце дії.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article aria-labelledby="balance-243" class="wf-tile wf-tile--balance">
+<h2 id="balance-243"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article aria-labelledby="balance-244" class="wf-tile wf-tile--balance">
+<h2 id="balance-244"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" data-force="hover" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article aria-labelledby="balance-245" class="wf-tile wf-tile--balance">
+<h2 id="balance-245"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" data-force="active" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article aria-labelledby="balance-246" class="wf-tile wf-tile--balance">
+<h2 id="balance-246"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" data-force="focus" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article aria-labelledby="balance-247" class="wf-tile wf-tile--balance">
+<h2 id="balance-247"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a aria-disabled="true" class="wf-button wf-tile__btn">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Плитка відповідає на питання «скільки» одним поглядом. Вона тримає атрибут «Цифри головні, а не декор». Під числом завжди є підпис з джерелом: «222 кВт·год × 4,32 ₴» (<a class="job-ref" href="../../personas.html#job-r3">R3</a>).</p>
+<p>Плитки стоять поруч, коли людина порівнює значення: день і ніч, залишок і сплачено. Нуль теж пишемо: «0,00 ₴», сірим кольором.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Кілька рівних значень. Кожне має назву і розрахунок.</figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><section class="wf-zone" data-bare="one"><div class="wf-stats" data-bare="">
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-stat__value">959,04 ₴</p>
+<p class="wf-stat__sub">222 кВт·год × 4,32 ₴</p>
+</article>
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-stat__value">226,80 ₴</p>
+<p class="wf-stat__sub">105 кВт·год × 4,32 ₴ × 0,5</p>
+</article>
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Залишок</h3>
+<p class="wf-stat__value wf-stat__value--zero">0,00 ₴</p>
+<p class="wf-stat__sub">на 1 листопада</p>
+</article>
+<article class="wf-stat">
+<h3><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплачено</h3>
+<p class="wf-stat__value wf-stat__value--zero">0,00 ₴</p>
+<p class="wf-stat__sub">у листопаді</p>
+</article>
+</div></section></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> У плитці стоїть абзац без числа. Для пояснення візьміть компонент <a href="zone.html">«Зона»</a> з <code>--ref</code>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile"><h2><iconify-icon aria-hidden="true" icon="tabler:info-circle"></iconify-icon>Звідки графік</h2><p class="wf-tile__value">Графік дає ДТЕК Київські електромережі, а ми його лише показуємо</p></article></section></aside></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Плитка з числом</th><td>Кілька рівних значень поруч, кожне з підписом.</td></tr>
+<tr><th scope="row"><a href="hero.html">Велике число</a></th><td>Одне головне значення екрана.</td></tr>
+<tr><th scope="row"><a href="dl.html">Список визначень</a></th><td>Пари «назва — значення» рядками, без карток і підписів.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="media.html">Медіа-блок</a> · Наступний: <a href="switcher.html">Перемикач рахунку</a></p>
+</div>
+</body>
+</html>

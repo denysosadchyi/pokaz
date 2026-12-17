@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  Вітрина кіта · Фундамент · «Форма, глибина і рух» · design-system/docs/depth.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Форма, глибина і рух · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Форма, глибина і рух</h1>
+<p class="lead">Глибину дають скло і світло, а не темні тіні. Кути м’які. Руху мало, і він має причину.</p>
+<p>Рівень: <a href="index.html#fundament">фундамент</a>. Джерело значень: <a href="../tokens.css"><code>tokens.css</code></a>. Числа й кольори на цій сторінці приходять звідти.</p>
+<section aria-labelledby="radiusy">
+<h2 id="radiusy">Радіуси</h2>
+<p>Що більший блок, то більший його радіус. Блок усередині іншого блоку має менший радіус.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--radius-lg</code></th><td><span class="smp smp--radius" style="--v: var(--radius-lg)" aria-hidden="true"></span></td><td data-token="--radius-lg"></td><td>Головний блок, меню і картка.</td></tr>
+<tr><th scope="row"><code>--radius-md</code></th><td><span class="smp smp--radius" style="--v: var(--radius-md)" aria-hidden="true"></span></td><td data-token="--radius-md"></td><td>Поле, кнопка-іконка і значок стану.</td></tr>
+<tr><th scope="row"><code>--radius-inner</code></th><td><span class="smp smp--radius" style="--v: var(--radius-inner)" aria-hidden="true"></span></td><td data-token="--radius-inner"></td><td>Картка всередині головного блоку.</td></tr>
+<tr><th scope="row"><code>--radius-sm</code></th><td><span class="smp smp--radius" style="--v: var(--radius-sm)" aria-hidden="true"></span></td><td data-token="--radius-sm"></td><td>Скелет, знак продукту і малі підкладки.</td></tr>
+<tr><th scope="row"><code>--radius-xs</code></th><td><span class="smp smp--radius" style="--v: var(--radius-xs)" aria-hidden="true"></span></td><td data-token="--radius-xs"></td><td>Година на шкалі доби.</td></tr>
+<tr><th scope="row"><code>--radius-pill</code></th><td><span class="smp smp--radius" style="--v: var(--radius-pill)" aria-hidden="true"></span></td><td data-token="--radius-pill"></td><td>Кнопка, мітка статусу і кружок.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="sklo">
+<h2 id="sklo">Скло і світло</h2>
+<p>Скло має світлий верх і прозоріший низ. За ним видно розмитий фон сторінки.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--glass-fill</code></th><td><span class="smp smp--paint" style="--v: var(--glass-fill)" aria-hidden="true"></span></td><td>Заливка зони, плитки і головного блоку.</td></tr>
+<tr><th scope="row"><code>--lamp-top</code></th><td><span class="smp smp--paint" style="--v: var(--lamp-top)" aria-hidden="true"></span></td><td>Жовте світло зверху на головній кнопці.</td></tr>
+<tr><th scope="row"><code>--glow-lamp</code></th><td><span class="smp smp--paint" style="--v: var(--glow-lamp)" aria-hidden="true"></span></td><td>Світло лампи за сумою в плитці балансу.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="tini">
+<h2 id="tini">Тіні</h2>
+<p>Тіні зон майже невидимі. Це рішення дизайнера.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--shadow-block</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-block)" aria-hidden="true"><i></i></span></td><td>Шапка, зони і плитки.</td></tr>
+<tr><th scope="row"><code>--shadow-block-deep</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-block-deep)" aria-hidden="true"><i></i></span></td><td>Ліва панель і головний блок.</td></tr>
+<tr><th scope="row"><code>--shadow-nav</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-nav)" aria-hidden="true"><i></i></span></td><td>Картка рахунку в меню.</td></tr>
+<tr><th scope="row"><code>--shadow-nav-item</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-nav-item)" aria-hidden="true"><i></i></span></td><td>Пункт меню.</td></tr>
+<tr><th scope="row"><code>--shadow-icon</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-icon)" aria-hidden="true"><i></i></span></td><td>Кружок іконки в плитці.</td></tr>
+<tr><th scope="row"><code>--shadow-chip</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-chip)" aria-hidden="true"><i></i></span></td><td>Кружок стрілки між кроками.</td></tr>
+<tr><th scope="row"><code>--shadow-knob</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-knob)" aria-hidden="true"><i></i></span></td><td>Кружок стрілки в перемикачі рахунку.</td></tr>
+<tr><th scope="row"><code>--shadow-float</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-float)" aria-hidden="true"><i></i></span></td><td>Меню рахунків і поп-ап.</td></tr>
+<tr><th scope="row"><code>--shadow-action</code></th><td><span class="smp smp--shadow" style="--v: var(--shadow-action)" aria-hidden="true"><i></i></span></td><td>Світло під головною кнопкою.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="rukh">
+<h2 id="rukh">Рух</h2>
+<p>Рух показує, що система працює. Людина, яка вимкнула анімацію у своїй системі, повторюваного руху не бачить.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--time-fast</code></th><td data-token="--time-fast"></td><td>Наведення на пункт меню і поле для фото.</td></tr>
+<tr><th scope="row"><code>--time-spin</code></th><td data-token="--time-spin"></td><td>Коло очікування під час оплати.</td></tr>
+<tr><th scope="row"><code>--time-spin-slow</code></th><td data-token="--time-spin-slow"></td><td>Коло очікування під час розпізнавання фото.</td></tr>
+<tr><th scope="row"><code>--time-scan</code></th><td data-token="--time-scan"></td><td>Лінія на фото і світло на скелеті.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="vymkneno">
+<h2 id="vymkneno">Вимкнений елемент</h2>
+<p>Вимкнений елемент прозоріший. Окремого сірого кольору немає.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--opacity-disabled</code></th><td><span class="smp smp--opacity" style="--v: var(--opacity-disabled)" aria-hidden="true"></span></td><td data-token="--opacity-disabled"></td><td>Кнопка і поле, які зараз не діють.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="pravyla-hlybyny">
+<h2 id="pravyla-hlybyny">Правила</h2>
+<ul>
+<li>Зона не має межі. Її відділяють скло і тінь.</li>
+<li>Тінь компонент бере з токена і не складає сам.</li>
+<li>Світло лампи стоїть лише біля головного числа або головної дії.</li>
+</ul>
+</section>
+<p class="pager">Попередній: <a href="spacing.html">Відступи і розміри</a> · Наступний: <a href="icons.html">Іконки</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Рядок завантаження» · design-system/docs/loading.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рядок завантаження · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Рядок завантаження</h1>
+<p class="lead">Абзац з <code>role="status"</code>. Зчитувач з екрана читає його без переміщення фокуса.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>role=&quot;status&quot;</code>. Стиль: <a href="../components/loading.css"><code>components/loading.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one">
+<p class="wf-muted" role="status"><iconify-icon aria-hidden="true" icon="tabler:loader-2"></iconify-icon> Розпізнаємо цифри…</p>
+</div></div></fieldset></div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part="[role=&quot;status&quot;]"><b>Рядок</b> Роль <code>status</code>, тихий текст.</li>
+<li data-part="[role=&quot;status&quot;] iconify-icon"><b>Іконка</b> Є лише там, де працює розпізнавання або банк.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Текст свій на кожному екрані. Власних правил CSS компонент не має: вигляд дають <code>.wf-muted</code> і зона.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption><code>month-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p class="wf-muted" role="status">Завантажуємо показники і суму…</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>bill-loading</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><p class="wf-muted" role="status">Завантажуємо суму…</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>history-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--hist" data-bare="one"><p class="wf-muted" role="status">Завантажуємо показники і платежі…</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>outages-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p class="wf-muted" role="status">Завантажуємо графік…</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>З іконкою <code>loader-2</code> · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><p class="wf-muted" role="status"><iconify-icon aria-hidden="true" icon="tabler:loader-2"></iconify-icon> Розпізнаємо цифри…</p></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>З терміном · <code>add-account-loading</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p role="status">Перевіряємо № 2600 418 375 і суму платежу — кілька секунд.</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Роль має вся зона, <code>.cx-spin</code> у заголовку · <code>bill-paying</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-132" class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one" role="status">
+<h2 id="pay-132"><iconify-icon aria-hidden="true" class="cx-spin" icon="tabler:loader-2"></iconify-icon>Надсилаємо платіж у банк</h2>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Чекаємо відповіді банку · <code>bill-processing</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-133" class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one" role="status">
+<h2 id="pay-133"><iconify-icon aria-hidden="true" icon="tabler:clock"></iconify-icon>Чекаємо відповіді банку</h2>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Рядок сам є станом. Програма читання озвучує його через <code>role="status"</code>.</p>
+<p>Кнопку, яка чекає на ці дані, вимикає атрибут <code>disabled</code>: <a href="button-primary.html">«Головна кнопка»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Рядок називає предмет: «Завантажуємо суму…», а не «Зачекайте». Якщо чекати довше, він каже термін: «кілька секунд».</p>
+<p>Платіж — окремий випадок. Роль має вся зона, бо людина мусить знати: сторінку закривати не треба. Тексти — ключі <code>*.loading</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Названо предмет і термін.</figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p role="status">Перевіряємо № 2600 418 375 і суму платежу — кілька секунд.</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Рядок каже про готовий результат. Для нього візьміть компонент <a href="zone-success.html">«Зона успіху»</a> з доказом.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p class="wf-muted" role="status">Показники прийнято.</p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Рядок завантаження</th><td>Чекаємо, результат невідомий.</td></tr>
+<tr><th scope="row"><a href="skeleton.html">Скелет</a></th><td>Місце для даних. Працює разом з рядком.</td></tr>
+<tr><th scope="row"><a href="zone-success.html">Зона успіху</a></th><td>Результат є. Та сама роль <code>status</code>, але з доказом.</td></tr>
+<tr><th scope="row"><a href="status.html">Мітка статусу</a></th><td>Стан числа, а не процес.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="list.html">Список</a> · Наступний: <a href="contact.html">Рядок контакт-центру</a></p>
+</div>
+</body>
+</html>

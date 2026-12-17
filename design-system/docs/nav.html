@@ -1,0 +1,301 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Глобальна навігація» · design-system/docs/nav.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Глобальна навігація · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Глобальна навігація</h1>
+<p class="lead">Чотири пункти бічного меню. Останній пункт — окрема картка зі шкалою доби.</p>
+<p>Рівень: <a href="index.html#orhanizmy">організм</a>. Код: <code>.wf-nav</code>. Стиль: <a href="../components/nav.css"><code>components/nav.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+<ol class="parts">
+<li data-part="[aria-current=&quot;page&quot;]"><b>Поточний пункт</b> Атрибут <code>aria-current="page"</code> задає вигляд.</li>
+<li data-part="li:nth-child(3) a iconify-icon"><b>Іконка</b> Є в перших трьох пунктах.</li>
+<li data-part=".wf-nav__badge"><b>Сума</b> Скільки сплатити. Стоїть лише біля «Сплатити».</li>
+<li data-part=".wf-nav__sub"><b>Підпис черги</b> Черга і години без світла словами.</li>
+<li data-part=".wf-nav__day"><b>Мала шкала доби</b> Родич компонента <a href="day.html">«Шкала доби»</a>.</li>
+<li data-part=".wf-nav__now"><b>Позначка «зараз»</b> Поточний час на шкалі.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмір один. Варіанти різняться поточним пунктом і станом даних.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Поточний — «Подати показники» · <code>month</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поточний — «Сплатити» · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поточний — «Історія» · <code>history</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поточний — «Графік відключень» · <code>outages</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поточного пункту немає · <code>reading</code></figcaption>
+<div class="stage device stage--reading">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Суму не завантажено · <code>month-error</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати: не завантажено" class="wf-nav__badge">—</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Сума ще завантажується · <code>month-loading</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати: завантажуємо" class="wf-nav__badge">…</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Відключень немає · <code>outages-empty</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">без відключень</small><span aria-label="Сьогодні без відключень. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Шкала завантажується · <code>outages-loading</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Завантажуємо…</small><span aria-label="Графік завантажується" class="wf-nav__day wf-nav__day--loading" role="img"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Наведення показує плашка <code>--bg-hover-panel</code>. Картка графіка змінює весь фон. Рамка фокуса стоїть усередині пункту: зовні її закрив би сусідній пункт.</p>
+<p>Вимкненого стану немає. Екран без даних теж відкривається і пояснює, чого бракує.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a data-force="hover" href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a data-force="hover" href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a data-force="active" href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a data-force="active" href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус, пункт · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a data-force="focus" href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус, картка графіка · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a data-force="focus" href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Поточний пункт під курсором · <code>aria-current="page"</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a aria-current="page" data-force="hover" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Навігація стоїть на кожному екрані. Назва пункту збігається з назвою екрана. Людина бачить суму і години без світла, навіть якщо не відкриває ці екрани.</p>
+<p>Сума біля «Сплатити» — число, а не крапка-сповіщення. Під час помилки там стоїть «—». Тексти — ключі <code>common.nav.*</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Пункт веде на екран. Сума каже стан без натискання.</figcaption>
+<div class="stage device stage--bill">
+<aside class="wf-sidebar" data-bare="one"><nav aria-label="Головна навігація" class="wf-nav">
+<ul>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></li>
+<li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>Сплатити<span aria-label="до сплати 1 185,84 ₴" class="wf-nav__badge">1 185,84 ₴</span></a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></li>
+<li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:bolt-off"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30." class="wf-nav__day" role="img"><b class="wf-nav__now" data-t="09:30" style="left: 39.6%"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span aria-hidden="true" class="wf-nav__scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
+</ul>
+</nav></aside>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Дія «Повторити» стоїть пунктом меню. Для дії візьміть компонент <a href="button-primary.html">«Головна кнопка»</a> або <a href="button.html">«Вторинна кнопка»</a>.</figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><nav class="wf-nav"><ul><li><a aria-current="page" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a></li><li><a href="#"><iconify-icon aria-hidden="true" icon="tabler:file-download"></iconify-icon>Квитанція, PDF</a></li></ul></nav></aside>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Глобальна навігація</th><td>Перехід між екранами. Мала шкала доби — лише натяк на графік.</td></tr>
+<tr><th scope="row"><a href="switcher.html">Перемикач рахунку</a></th><td>Зміна рахунку, а не екрана.</td></tr>
+<tr><th scope="row"><a href="day.html">Шкала доби</a></th><td>Повний графік на екрані <code>outages</code>: великі години і підпис «зараз».</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="header.html">Шапка</a> · Наступний: <a href="zone.html">Зона</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Поп-ап» · design-system/docs/modal.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поп-ап · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Поп-ап</h1>
+<p class="lead">Панель над затемненим екраном. Вона має назву, «Закрити» і рядок дій.</p>
+<p>Рівень: <a href="index.html#orhanizmy">організм</a>. Код: <code>.wf-modal</code>. Стиль: <a href="../components/modal.css"><code>components/modal.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div aria-labelledby="modal-title-351" class="wf-modal" data-bare="one" role="dialog">
+<div class="wf-modal__panel">
+<header role="none"><h2 id="modal-title-351"><iconify-icon aria-hidden="true" icon="tabler:cards"></iconify-icon>Картки</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<ul aria-label="Збережені картки" class="wf-cardlist">
+<li><label><input checked="" name="card-351" type="radio" value="4417"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:visa"></iconify-icon></span><span>Visa •• 4417<small>діє до 08/28 · останній платіж</small></span></label><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li><label><input name="card-351" type="radio" value="0921"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:mastercard"></iconify-icon></span><span>Mastercard •• 0921<small>діє до 03/27</small></span></label><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul>
+<a class="wf-button wf-modal__add" href="#"><iconify-icon aria-hidden="true" icon="tabler:plus"></iconify-icon>Додати картку</a>
+<footer role="none">
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:lock"></iconify-icon>Сплатити 1 185,84 ₴</a>
+</footer>
+</div>
+</div></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-modal__panel"><b>Панель</b> Біла картка по центру.</li>
+<li data-part="h2"><b>Назва</b> Каже предмет: «Картки». Її бере <code>aria-labelledby</code>.</li>
+<li data-part=".wf-icon-button"><b>Закрити</b> Компонент <a href="icon-button.html">«Кнопка-іконка»</a>.</li>
+<li data-part=".wf-cardlist"><b>Вміст</b> Список карток — блок з розділу «Разове».</li>
+<li data-part=".wf-modal__add"><b>Додати картку</b> Компонент <a href="button.html">«Вторинна кнопка»</a>.</li>
+<li data-part=".wf-modal__panel &gt; footer"><b>Рядок дій</b> Компонент <a href="actions.html">«Рядок дій»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіантів чотири. Роль <code>alertdialog</code> має лише запит перед видаленням.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Меню рахунків, <code>.wf-menu--flyout</code> · <code>account-menu</code></figcaption>
+<div class="stage device">
+<div aria-labelledby="account-menu-title-352" class="wf-menu wf-menu--flyout" id="account-menu-352" role="dialog">
+<header class="wf-menu__head" role="none"><h2 class="wf-menu__label" id="account-menu-title-352">Ваші рахунки</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<div class="wf-menu__row">
+<a aria-current="true" class="wf-menu__item" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<div class="wf-menu__row">
+<a class="wf-menu__item" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<a class="wf-button wf-menu__add" href="#"><iconify-icon aria-hidden="true" icon="tabler:plus"></iconify-icon>Додати рахунок</a>
+</div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вибір картки, <code>role="dialog"</code> · <code>bill-cards</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div aria-labelledby="modal-title-353" class="wf-modal" data-bare="one" role="dialog">
+<div class="wf-modal__panel">
+<header role="none"><h2 id="modal-title-353"><iconify-icon aria-hidden="true" icon="tabler:cards"></iconify-icon>Картки</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<ul aria-label="Збережені картки" class="wf-cardlist">
+<li><label><input checked="" name="card-353" type="radio" value="4417"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:visa"></iconify-icon></span><span>Visa •• 4417<small>діє до 08/28 · останній платіж</small></span></label><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li><label><input name="card-353" type="radio" value="0921"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:mastercard"></iconify-icon></span><span>Mastercard •• 0921<small>діє до 03/27</small></span></label><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul>
+<a class="wf-button wf-modal__add" href="#"><iconify-icon aria-hidden="true" icon="tabler:plus"></iconify-icon>Додати картку</a>
+<footer role="none">
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:lock"></iconify-icon>Сплатити 1 185,84 ₴</a>
+</footer>
+</div>
+</div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Форма картки, <code>role="dialog"</code> · <code>bill-card</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div aria-labelledby="modal-title-354" class="wf-modal" data-bare="one" role="dialog">
+<div class="wf-modal__panel">
+<header role="none"><h2 id="modal-title-354"><iconify-icon aria-hidden="true" icon="tabler:credit-card"></iconify-icon>Нова картка</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<form class="wf-modal__form" id="card-form-354">
+<div class="wf-field">
+<label for="pan-354">Номер картки</label>
+<input autocomplete="cc-number" id="pan-354" inputmode="numeric" name="pan" placeholder="0000 0000 0000 0000"/>
+</div>
+<div class="wf-fields">
+<div class="wf-field">
+<label for="exp-354">Діє до</label>
+<input autocomplete="cc-exp" id="exp-354" inputmode="numeric" name="exp" placeholder="ММ / РР"/>
+</div>
+<div class="wf-field">
+<label for="cvv-354">CVV</label>
+<input autocomplete="cc-csc" id="cvv-354" inputmode="numeric" name="cvv" placeholder="3 цифри"/>
+</div>
+</div>
+<label class="wf-check"><input checked="" name="save" type="checkbox"/>Зберегти картку</label>
+</form>
+<footer role="none">
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:lock"></iconify-icon>Сплатити 1 185,84 ₴</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:arrow-left"></iconify-icon>До карток</a>
+<span class="wf-muted">Зберігаємо лише останні 4 цифри [?]</span>
+</footer>
+</div>
+</div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Запит перед видаленням, <code>--sm</code>, <code>role="alertdialog"</code> · <code>bill-cards-delete</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div aria-describedby="modal-desc-355" aria-labelledby="modal-title-355" class="wf-modal" data-bare="one" role="alertdialog">
+<div class="wf-modal__panel wf-modal__panel--sm">
+<header role="none"><h2 id="modal-title-355"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon>Видалити картку?</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<p id="modal-desc-355"><strong>Mastercard •• 0921</strong> зникне зі списку. Наступного разу її доведеться ввести знову.</p>
+<footer role="none">
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon>Видалити</a>
+<a class="wf-button" href="#">Скасувати</a>
+</footer>
+</div>
+</div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Панель своїх станів не має. Стани мають рядки й елементи в ній: картка, чекбокс, рядок меню, «Закрити».</p>
+<p>Рядок картки реагує весь, бо весь рядок вибирає картку. Вибрана картка має межу <code>--color-selected</code> і радіо, тому вибір видно без кольору.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><ul aria-label="Збережені картки" class="wf-cardlist">
+<li><label><input checked="" name="card-356" type="radio" value="4417"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:visa"></iconify-icon></span><span>Visa •• 4417<small>діє до 08/28 · останній платіж</small></span></label><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li><label><input name="card-356" type="radio" value="0921"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:mastercard"></iconify-icon></span><span>Mastercard •• 0921<small>діє до 03/27</small></span></label><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Рядок картки. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><ul aria-label="Збережені картки" class="wf-cardlist">
+<li><label><input checked="" name="card-357" type="radio" value="4417"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:visa"></iconify-icon></span><span>Visa •• 4417<small>діє до 08/28 · останній платіж</small></span></label><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li><label data-force="hover"><input name="card-357" type="radio" value="0921"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:mastercard"></iconify-icon></span><span>Mastercard •• 0921<small>діє до 03/27</small></span></label><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Рядок картки. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><ul aria-label="Збережені картки" class="wf-cardlist">
+<li><label><input checked="" name="card-358" type="radio" value="4417"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:visa"></iconify-icon></span><span>Visa •• 4417<small>діє до 08/28 · останній платіж</small></span></label><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li><label data-force="active"><input name="card-358" type="radio" value="0921"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:mastercard"></iconify-icon></span><span>Mastercard •• 0921<small>діє до 03/27</small></span></label><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Рядок картки. Фокус · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><ul aria-label="Збережені картки" class="wf-cardlist">
+<li><label><input checked="" name="card-359" type="radio" value="4417"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:visa"></iconify-icon></span><span>Visa •• 4417<small>діє до 08/28 · останній платіж</small></span></label><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li><label><input data-force="focus" name="card-359" type="radio" value="0921"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:mastercard"></iconify-icon></span><span>Mastercard •• 0921<small>діє до 03/27</small></span></label><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Рядок картки. Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><ul aria-label="Збережені картки" class="wf-cardlist">
+<li><label><input checked="" name="card-360" type="radio" value="4417"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:visa"></iconify-icon></span><span>Visa •• 4417<small>діє до 08/28 · останній платіж</small></span></label><a aria-label="Видалити Visa •• 4417" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+<li><label><input disabled="" name="card-360" type="radio" value="0921"/><span class="wf-cardlist__brand"><iconify-icon aria-hidden="true" icon="simple-icons:mastercard"></iconify-icon></span><span>Mastercard •• 0921<small>діє до 03/27</small></span></label><a aria-label="Видалити Mastercard •• 0921" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon></a></li>
+</ul></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Чекбокс. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><label class="wf-check" data-force="hover"><input checked="" name="save" type="checkbox"/>Зберегти картку</label></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Чекбокс. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><label class="wf-check" data-force="active"><input checked="" name="save" type="checkbox"/>Зберегти картку</label></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Чекбокс. Фокус · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><label class="wf-check"><input checked="" data-force="focus" name="save" type="checkbox"/>Зберегти картку</label></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Чекбокс. Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal stage--part" data-bare="one"><div class="wf-modal" data-bare="one" role="group"><div class="wf-modal__panel wf-modal__panel--sm" data-bare="one"><label class="wf-check"><input checked="" disabled="" name="save" type="checkbox"/>Зберегти картку</label></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Меню рахунків. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div aria-labelledby="account-menu-title-365" class="wf-menu wf-menu--flyout" id="account-menu-365" role="dialog">
+<header class="wf-menu__head" role="none"><h2 class="wf-menu__label" id="account-menu-title-365">Ваші рахунки</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<div class="wf-menu__row" data-force="hover">
+<a aria-current="true" class="wf-menu__item" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<div class="wf-menu__row" data-force="hover">
+<a class="wf-menu__item" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<a class="wf-button wf-menu__add" href="#"><iconify-icon aria-hidden="true" icon="tabler:plus"></iconify-icon>Додати рахунок</a>
+</div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Меню рахунків. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div aria-labelledby="account-menu-title-366" class="wf-menu wf-menu--flyout" id="account-menu-366" role="dialog">
+<header class="wf-menu__head" role="none"><h2 class="wf-menu__label" id="account-menu-title-366">Ваші рахунки</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<div class="wf-menu__row">
+<a aria-current="true" class="wf-menu__item" data-force="active" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<div class="wf-menu__row">
+<a class="wf-menu__item" data-force="active" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<a class="wf-button wf-menu__add" href="#"><iconify-icon aria-hidden="true" icon="tabler:plus"></iconify-icon>Додати рахунок</a>
+</div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Меню рахунків. Фокус · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div aria-labelledby="account-menu-title-367" class="wf-menu wf-menu--flyout" id="account-menu-367" role="dialog">
+<header class="wf-menu__head" role="none"><h2 class="wf-menu__label" id="account-menu-title-367">Ваші рахунки</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<div class="wf-menu__row">
+<a aria-current="true" class="wf-menu__item" data-force="focus" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Липова, 14, кв. 27, Київ<small>Рахунок № 2600 418 375 · чекає показників</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Липова, 14, кв. 27" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<div class="wf-menu__row">
+<a class="wf-menu__item" data-force="focus" href="#">
+<iconify-icon aria-hidden="true" icon="tabler:map-pin"></iconify-icon><span>вул. Шевченка, 3, кв. 8, Біла Церква<small>Рахунок № 2600 771 042 · сплачено</small></span>
+</a>
+<a aria-label="Редагувати рахунок: вул. Шевченка, 3, кв. 8" class="wf-menu__edit" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon></a>
+</div>
+<a class="wf-button wf-menu__add" href="#"><iconify-icon aria-hidden="true" icon="tabler:plus"></iconify-icon>Додати рахунок</a>
+</div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Поп-ап відкриває людина, а не система. У ньому одна коротка справа: вибрати рахунок, вибрати картку, ввести картку, видалити картку. Після неї людина повертається на той самий екран.</p>
+<p>Запит перед видаленням називає предмет і наслідок: «Mastercard •• 0921 зникне зі списку». Кнопка каже дію — «Видалити», а не «Так». Тексти — ключі <code>bill.cards.*</code>, <code>bill.card.*</code>, <code>bill.cardDelete.*</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Запит перед дією, яку не можна скасувати.</figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div aria-describedby="modal-desc-368" aria-labelledby="modal-title-368" class="wf-modal" data-bare="one" role="alertdialog">
+<div class="wf-modal__panel wf-modal__panel--sm">
+<header role="none"><h2 id="modal-title-368"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon>Видалити картку?</h2><a aria-label="Закрити" class="wf-icon-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon></a></header>
+<p id="modal-desc-368"><strong>Mastercard •• 0921</strong> зникне зі списку. Наступного разу її доведеться ввести знову.</p>
+<footer role="none">
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon>Видалити</a>
+<a class="wf-button" href="#">Скасувати</a>
+</footer>
+</div>
+</div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Помилка завантаження закриває екран поп-апом. Візьміть компонент <a href="zone-alert.html">«Зона помилки»</a>: вона лишається на місці даних.</figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div class="wf-modal" data-bare="one" role="dialog"><div class="wf-modal__panel wf-modal__panel--sm"><header role="none"><h2>Не вдалося завантажити суму</h2></header><p>Перевірте інтернет і повторіть.</p><footer role="none"><a class="wf-button wf-primary" href="#">Повторити</a></footer></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Поп-ап</th><td>Людина сама відкрила коротку справу.</td></tr>
+<tr><th scope="row"><a href="zone.html">Зона</a></th><td>Вміст потрібен увесь час, поки людина на екрані.</td></tr>
+<tr><th scope="row"><a href="zone-alert.html">Зона помилки</a></th><td>Система каже про помилку. Вона не перекриває екран.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="zone-empty.html">Порожня зона</a> · Наступний: <a href="patterns.html">Патерни</a></p>
+</div>
+</body>
+</html>

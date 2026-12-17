@@ -1,0 +1,5 @@
+/* Рядок завантаження · design-system/components/loading.css
+   текст з role="status".
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Окремих правил немає: рядок бере .wf-muted з base.css, спінер — іконка Tabler. */

@@ -1,0 +1,25 @@
+/* Скелет · design-system/components/skeleton.css
+   .wf-skeleton, розміри cx-skeleton--*, скелет бейджа в навігації.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* ── Скелетон і плейсхолдери стану ── */
+.wf-skeleton { border-radius: var(--radius-sm); background: var(--color-quiet); }
+.wf-zone--primary .wf-skeleton { background: var(--color-quiet); }
+/* ── Завантаження: смуги на місці полів і кнопки — тієї самої форми, що й елементи ── */
+.wf-skeleton.cx-skeleton--field { width: 100%; height: var(--control-h); border-radius: var(--radius-md); }
+.wf-skeleton.cx-skeleton--button { width: 100%; height: var(--control-h-lg); border-radius: var(--radius-pill); }
+.wf-zone > footer > .wf-skeleton { margin: 0; }
+/* ── Скелет: ширина і висота смуги. Ширина — частка рядка або кратне --space-1. Висота кнопки — зона натискання ── */
+.wf-skeleton.wf-skeleton--w40 { width: 40%; }
+.wf-skeleton.wf-skeleton--w45 { width: 45%; }
+.wf-skeleton.wf-skeleton--w50 { width: 50%; }
+.wf-skeleton.wf-skeleton--w60 { width: 60%; }
+.wf-skeleton.wf-skeleton--w70 { width: 70%; }
+.wf-skeleton.wf-skeleton--w80 { width: 80%; }
+.wf-skeleton.wf-skeleton--w85 { width: 85%; }
+.wf-skeleton.wf-skeleton--w90 { width: 90%; }
+.wf-skeleton.wf-skeleton--w100 { width: 100%; }
+.wf-skeleton.wf-skeleton--title { width: calc(var(--space-1) * 30); }
+.wf-skeleton.wf-skeleton--action { width: calc(var(--space-1) * 35); }
+.wf-skeleton.wf-skeleton--sub { width: calc(var(--space-1) * 80); }
+.wf-skeleton.wf-skeleton--touch { height: var(--size-touch); }

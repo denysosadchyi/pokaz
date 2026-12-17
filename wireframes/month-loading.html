@@ -13,16 +13,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Подати показники · завантаження · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки Solar. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -50,7 +49,7 @@
       <nav class="wf-nav" aria-label="Головна навігація">
         <ul>
           <li><a href="month.html" aria-current="page"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a></li>
-          <li><a href="bill.html"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge wf-nav__badge--wait" aria-label="до сплати: завантажуємо">…</span></a></li>
+          <li><a href="bill.html"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>Сплатити<span class="wf-nav__badge" aria-label="до сплати: завантажуємо">…</span></a></li>
           <li><a href="history.html"><iconify-icon icon="tabler:history" aria-hidden="true"></iconify-icon>Історія</a></li>
           <li><a href="outages.html"><iconify-icon icon="tabler:bolt-off" aria-hidden="true"></iconify-icon><span class="wf-nav__text">Графік відключень<small class="wf-nav__sub">Черга 3.2 · без світла 18:00–22:00</small><span class="wf-nav__day" role="img" aria-label="Сьогодні без світла 18:00–22:00. Зараз 09:30."><b class="wf-nav__now" style="left: 39.6%" data-t="09:30"></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span class="wf-nav__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span></span></a></li>
         </ul>
@@ -66,7 +65,7 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Подати показники</h1>
-            <p><span class="wf-skeleton" style="width: 320px"></span></p>
+            <p><span class="wf-skeleton wf-skeleton--sub"></span></p>
             <div class="wf-page-info">
               <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
             </div>
@@ -79,13 +78,12 @@
                 <li><span class="wf-steps__icon"></span><span class="wf-skeleton"></span></li>
               </ol>
               <h2 id="month-status">Листопад 2026</h2>
-              <figure class="cx-photo cx-photo--pulse"><img src="../concept/img/us-lamp.jpg" alt="" width="1200" height="1837"></figure>
               <p class="wf-muted" role="status">Завантажуємо показники і суму…</p>
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 45%"></span>
-              <span class="wf-skeleton" style="width: 70%"></span>
-              <span class="wf-skeleton" style="width: 60%"></span>
+              <span class="wf-skeleton wf-skeleton--lg wf-skeleton--w45"></span>
+              <span class="wf-skeleton wf-skeleton--w70"></span>
+              <span class="wf-skeleton wf-skeleton--w60"></span>
               <footer>
-                <span class="wf-skeleton wf-skeleton--lg" style="width: 100%; height: 44px"></span>
+                <span class="wf-skeleton wf-skeleton--lg wf-skeleton--w100 wf-skeleton--touch"></span>
               </footer>
             </section>
           </div>
@@ -98,20 +96,20 @@
           <section class="wf-bento" aria-label="Сума і попередні показники">
             <article class="wf-tile wf-tile--balance" aria-labelledby="balance">
               <h2 id="balance"><iconify-icon icon="tabler:wallet" aria-hidden="true"></iconify-icon>До сплати за листопад</h2>
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 60%"></span>
-              <span class="wf-skeleton" style="width: 90%"></span>
+              <span class="wf-skeleton wf-skeleton--lg wf-skeleton--w60"></span>
+              <span class="wf-skeleton wf-skeleton--w90"></span>
             </article>
             <article class="wf-tile wf-tile--prev" aria-labelledby="last-reading">
               <h2 id="last-reading"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Попередні показники</h2>
-              <span class="wf-skeleton" style="width: 70%"></span>
+              <span class="wf-skeleton wf-skeleton--w70"></span>
             </article>
             <article class="wf-tile wf-tile--day">
               <h3><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h3>
-              <span class="wf-skeleton" style="width: 60%"></span>
+              <span class="wf-skeleton wf-skeleton--w60"></span>
             </article>
             <article class="wf-tile wf-tile--night">
               <h3><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h3>
-              <span class="wf-skeleton" style="width: 60%"></span>
+              <span class="wf-skeleton wf-skeleton--w60"></span>
             </article>
           </section>
 

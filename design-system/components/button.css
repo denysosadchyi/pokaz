@@ -1,0 +1,33 @@
+/* Вторинна кнопка · design-system/components/button.css
+   .wf-button і button у main.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* ── Кнопки ── */
+.wf-main button, .wf-button {
+  min-height: var(--control-h);
+  padding: 0 var(--space-5);
+  gap: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong);
+  font-family: var(--font-text);
+  font-weight: var(--weight-semibold);
+}
+.wf-button:hover { background: var(--bg-hover); }
+.wf-button:active { background: var(--bg-active); }
+.wf-button iconify-icon { font-size: var(--icon-sm); color: currentColor; }
+/* Вторинна кнопка — без фону і без тіні, лише межа. Текст оптично по центру:
+   у Fixel над малими літерами більше місця, ніж під ними, тому текст іде на 1 px вгору (відступ знизу 2 px) */
+.wf-main button:not(.wf-primary), .wf-button:not(.wf-primary) {
+  background: none; box-shadow: inset 0 0 0 var(--border-control) var(--color-line-strong);
+}
+.wf-main button:not(.wf-primary):hover, .wf-button:not(.wf-primary):hover { background: var(--bg-hover); }
+.wf-main button:not(.wf-primary):active, .wf-button:not(.wf-primary):active { background: var(--bg-active); }
+/* Оптичний центр кнопки: центр великої літери на центрі кнопки. Заміри пікселів дали зсув .12em.
+   Іконка Tabler стоїть на 0,6 px нижче центру літери, тому вона йде вгору на .035em */
+.wf-main button, .wf-button { padding-inline: var(--space-6); line-height: 1; padding-block: var(--optical-label) 0; }
+.wf-main button > iconify-icon, .wf-button > iconify-icon { transform: translateY(var(--optical-icon)); }
+/* Усі кнопки — пігулка. Головна кнопка теж */
+.wf-main button,
+.wf-button { border-radius: var(--radius-pill); }

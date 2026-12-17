@@ -1,0 +1,235 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Головна кнопка» · design-system/docs/button-primary.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Головна кнопка · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Головна кнопка</h1>
+<p class="lead">Кнопка з градієнтом кольору лампи. Вона показує наступний крок людини.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-button.wf-primary</code>. Стиль: <a href="../components/button-primary.css"><code>components/button-primary.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-primary"><b>Поле кнопки</b> Градієнт і тінь. Висота не менша за <code>--size-touch</code>.</li>
+<li data-part=".wf-primary__label"><b>Назва дії</b> Дієслово і предмет. Шрифт Fixel Display.</li>
+<li data-part=".wf-primary__addr"><b>Адреса</b> Другий рядок: куди піде дія.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Вигляд залежить від місця і стану. Колір задає компонент, а не екран.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>З адресою, <code>--addr</code> · <code>month</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Іконка і текст · <code>month-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one"><a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Іконка і текст · <code>add-account</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one"><a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:search"></iconify-icon>Знайти рахунок</a></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Гаманці, <code>.wf-paybar .wf-primary</code> · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><footer data-bare="one"><div class="wf-paybar" data-bare="">
+<a aria-label="Сплатити 1 185,84 ₴ через Apple Pay" class="wf-button wf-primary" href="#"><img alt="Apple" class="wf-paylogo wf-paylogo--apple" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg"/><span class="wf-paylabel">Pay</span></a>
+<a aria-label="Сплатити 1 185,84 ₴ через Google Pay" class="wf-button wf-primary" href="#"><img alt="Google Pay" class="wf-paylogo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/googlepay.svg"/></a>
+</div></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнена, <code>disabled</code> · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<button class="wf-button wf-primary wf-primary--addr cx-submit" disabled="" type="submit"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></button>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Видалення, в <code>alertdialog</code> · <code>bill-cards-delete</code></figcaption>
+<div class="stage device">
+<div class="wf-main stage__body stage--modal" data-bare="one"><div class="wf-modal" data-bare="one" role="alertdialog">
+<div class="wf-modal__panel wf-modal__panel--sm" data-bare="one">
+<footer data-bare="one" role="none">
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:trash"></iconify-icon>Видалити</a>
+</footer>
+</div>
+</div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Наведення робить лампу ближчою, натиск — темнішою. Розмір і місце кнопки не змінюються.</p>
+<p>Поки дані завантажуються, кнопка має атрибут <code>disabled</code>. Сірої кнопки, яку можна натиснути, у системі немає.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>З адресою. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<a class="wf-button wf-primary wf-primary--addr" data-force="hover" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>З адресою. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<a class="wf-button wf-primary wf-primary--addr" data-force="active" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>З адресою. Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<a class="wf-button wf-primary wf-primary--addr" data-force="focus" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>З адресою. Вимкнено, поки дані завантажуються · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<button class="wf-button wf-primary wf-primary--addr cx-submit" disabled="" type="submit"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></button>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Звичайна. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one"><a class="wf-button wf-primary" data-force="hover" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Звичайна. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one"><a class="wf-button wf-primary" data-force="active" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Звичайна. Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one"><a class="wf-button wf-primary" data-force="focus" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Звичайна. Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one"><a aria-disabled="true" class="wf-button wf-primary"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Гаманець. Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><footer data-bare="one"><div class="wf-paybar" data-bare="">
+<a aria-label="Сплатити 1 185,84 ₴ через Apple Pay" class="wf-button wf-primary" data-force="hover" href="#"><img alt="Apple" class="wf-paylogo wf-paylogo--apple" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg"/><span class="wf-paylabel">Pay</span></a>
+<a aria-label="Сплатити 1 185,84 ₴ через Google Pay" class="wf-button wf-primary" href="#"><img alt="Google Pay" class="wf-paylogo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/googlepay.svg"/></a>
+</div></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Гаманець. Натиск · <code>:active</code></figcaption>
+<div inert class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><footer data-bare="one"><div class="wf-paybar" data-bare="">
+<a aria-label="Сплатити 1 185,84 ₴ через Apple Pay" class="wf-button wf-primary" data-force="active" href="#"><img alt="Apple" class="wf-paylogo wf-paylogo--apple" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg"/><span class="wf-paylabel">Pay</span></a>
+<a aria-label="Сплатити 1 185,84 ₴ через Google Pay" class="wf-button wf-primary" href="#"><img alt="Google Pay" class="wf-paylogo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/googlepay.svg"/></a>
+</div></footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Гаманець. Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><footer data-bare="one"><div class="wf-paybar" data-bare="">
+<a aria-label="Сплатити 1 185,84 ₴ через Apple Pay" class="wf-button wf-primary" data-force="focus" href="#"><img alt="Apple" class="wf-paylogo wf-paylogo--apple" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/apple.svg"/><span class="wf-paylabel">Pay</span></a>
+<a aria-label="Сплатити 1 185,84 ₴ через Google Pay" class="wf-button wf-primary" href="#"><img alt="Google Pay" class="wf-paylogo" src="https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/googlepay.svg"/></a>
+</div></footer></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Головна кнопка — одна наступна дія екрана: «Подати показники», «Знайти рахунок», «Повторити». Вона веде людину до закритого місяця (<a class="job-ref" href="../../personas.html#job-m">M</a>). На <code>bill</code> головних кнопок дві: Apple Pay і Google Pay — рівні способи оплати.</p>
+<p>Адреса стоїть на кнопці, коли дія стосується конкретної оселі. Людина з двома рахунками не подасть показники не туди (<a class="job-ref" href="../../personas.html#job-r4">R4</a>).</p>
+<p>Білий текст на кнопці не проходить AA. Це погоджений виняток дизайнера, дефект 12 у <a href="../../concept.md">concept.md</a>. Тексти — ключі <code>*.action</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Одна головна дія. Адреса каже, для якої оселі.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare="one">
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Дві головні кнопки поруч: незрозуміло, що робити далі. Для «Скасувати» візьміть компонент <a href="button.html">«Вторинна кнопка»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><footer data-bare=""><a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:search"></iconify-icon>Знайти рахунок</a><a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:x"></iconify-icon>Скасувати</a></footer></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Головна кнопка</th><td>Наступний крок. Один на екран, виняток — гаманці на <code>bill</code>.</td></tr>
+<tr><th scope="row"><a href="button.html">Вторинна кнопка</a></th><td>Інша дія поруч з головною або вихід з екрана.</td></tr>
+<tr><th scope="row"><a href="tile-button.html">Кнопка в плитці</a></th><td>Дія одного числа в плитці.</td></tr>
+<tr><th scope="row"><a href="icon-button.html">Кнопка-іконка</a></th><td>Дія, яку всі знають за іконкою: закрити, видалити.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="icons.html">Іконки</a> · Наступний: <a href="button.html">Вторинна кнопка</a></p>
+</div>
+</body>
+</html>

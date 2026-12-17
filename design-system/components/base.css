@@ -1,0 +1,27 @@
+/* Основа · design-system/components/base.css
+   Правила, які не належать жодному компоненту: іконки Tabler у рамці, посилання й тихий текст у main, файли шрифтів.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* ── Іконки Tabler, лінія 2 px (iconify-icon) ── */
+.device iconify-icon { display: inline-block; flex: none; width: 1em; height: 1em; font-size: var(--icon-md); color: var(--color-icon); }
+.wf-main a:not(.wf-button) { color: var(--color-link); }
+.wf-main a:not([class]) { border-radius: var(--radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.wf-main a:not([class]):hover { background: var(--bg-hover); box-shadow: 0 0 0 var(--pad-chip) var(--bg-hover); }
+.wf-main a:not([class]):active { background: var(--bg-active); box-shadow: 0 0 0 var(--pad-chip) var(--bg-active); }
+/* ── Вимкнено ── одне правило для всіх компонентів: прозорість з токена, без дії миші й без курсора-руки.
+   Клавіатуру блокує розмітка: disabled на <button> і полі; на <a> — aria-disabled="true" без href (гейт це перевіряє).
+   Обгортка <label> блідне разом з полем, тому саме поле в ній вдруге не блідне */
+.device :is(button, input, select, textarea):disabled, .device [aria-disabled="true"], .device label:has(:disabled) {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+.device label :disabled { opacity: 1; }
+.wf-muted { color: var(--color-text-muted); }
+/* Усі жирні тексти — товщина 500 (рішення дизайнера).
+   Товщини 600 і 700 на цих екранах показують файли Medium. Так правило діє на кожен жирний текст, без переліку селекторів */
+@font-face { font-family: "Fixel Text"; src: url("../../concept/fonts/FixelText-Medium.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Fixel Display"; src: url("../../concept/fonts/FixelDisplay-Medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+/* «Подати показники» жирніше: окреме ім'я шрифту з файлом Fixel Display SemiBold (600).
+   Правило «усі жирні — 500» лишається для іншого тексту. Адреса ближче до назви */
+@font-face { font-family: "Fixel Display Strong"; src: url("../../concept/fonts/FixelDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }

@@ -1,0 +1,125 @@
+/* Вітрина кіта · design-system/docs/docs.css
+   Спільний стиль сторінок вітрини: сірий сайт навколо і сцена .stage для живих прикладів.
+   Вигляд компонентів тут не змінюємо. Він приходить лише з ../index.css. */
+/* Екрани не підключають type.css. Тут він стоїть у шарі, тож стиль кіта завжди сильніший за нього.
+   Шар site-reset знімає типографіку сайту зі сцен: приклад має вигляд, як на екрані */
+@import url("../../assets/type.css") layer(site);
+@layer site-reset {
+  .stage, .stage :not(img, svg, svg *) { all: revert; }
+}
+:root {
+  --site-bg: #f8f8f8; --site-line: #d7d7d7; --site-fg: #1d1d1d; --site-muted: #5b5b5b; --site-code: #efefef;
+  --link: #0f766e; --link-hover: #115e59;
+}
+body { margin: 0; padding: 0; background: var(--site-bg); color: var(--site-fg); font: var(--fs-body)/1.6 var(--font-sans); }
+/* Сцена: той самий базовий шрифт, що на екрані (body у _frame.css). Нульова вага: правила кіта сильніші */
+:where(.stage) { font: 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .stage { overflow-x: auto; } }
+.doc { max-width: none; padding: 40px 32px 96px; }
+.doc > h1 { margin: 0 0 8px; }
+.doc > section > h2 { margin: 64px 0 8px; padding-top: 16px; border-top: 1px solid var(--site-line); }
+.doc > p, .doc > section > p { color: var(--site-muted); }
+.doc a:not(.stage a) { color: var(--link); }
+
+/* Сцена: рамка .device без смуги браузера і сітки. Усередині — те місце екрана, де стоїть компонент:
+   .wf-main (робоча область), .wf-context у .wf-main (колонка контексту) або .wf-sidebar. Так кіт діє, як на екрані */
+.stage.device { display: block; max-width: none; min-height: 0; margin: 0; padding: var(--space-6); box-shadow: none; }
+.stage.device::before, .stage.device::after { content: none; }
+.stage > .wf-main { display: block; padding: 0; }
+.stage .wf-work { display: block; padding: 0; }
+/* На екрані поле стоїть у .cx-ways. Приклад не має цієї обгортки, тож розмір підпису задано тут */
+.stage--reading .cx-mfield > .wf-muted { font-size: var(--fs-sm); }
+.stage__body > * + * { margin-top: var(--space-3); }
+.stage > .wf-sidebar { margin: 0; position: static; max-width: calc(var(--wf-sidebar-w) - var(--space-4)); }
+.stage--narrow > * { max-width: calc(var(--space-7) * 10); }
+.stage--narrow:has(> .wf-status, > .cx-badge, > .wf-button, > .wf-icon-button, > .wf-skeleton) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.stage--narrow:has(> .wf-status, > .cx-badge, > .wf-button, > .wf-icon-button) > * { margin: 0; }
+.stage--narrow:has(> .wf-skeleton) { flex-direction: column; align-items: stretch; }
+/* Поп-ап у рамці екрана: сцена дає йому висоту */
+.stage:has(> .stage--modal) { position: relative; min-height: calc(var(--space-7) * 9); overflow: hidden; }
+
+/* ── Сторінка компонента ── */
+.doc > .lead { color: var(--site-fg); }
+.doc > section > h3 { margin: 40px 0 8px; }
+.doc > section > p, .doc > p { max-width: none; }
+.doc table:not(.stage *) { width: 100%; margin: 16px 0 0; border-collapse: collapse; }
+.doc :is(th, td):not(.stage *) { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--site-line); text-align: left; vertical-align: top; }
+.doc code:not(.stage *) { padding: 1px 5px; border-radius: 4px; background: var(--site-code); overflow-wrap: anywhere; }
+.toc-table :is(th, td):first-child { width: 22%; }
+.toc-table :is(th, td):nth-child(3) { width: 24%; }
+.toc-table :is(th, td):nth-child(4) { width: 18%; }
+.pager { margin: 64px 0 0; padding-top: 16px; border-top: 1px solid var(--site-line); }
+
+/* Приклади поруч. Широкий приклад бере весь рядок */
+.exs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px 24px; margin: 24px 0 0; }
+/* Стани: вузькі сцени поруч */
+.exs--states { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.ex { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.doc > section > .ex { margin: 16px 0 32px; }
+.ex--wide { grid-column: 1 / -1; }
+.ex > figcaption { margin: 0 0 8px; color: var(--site-fg); }
+.ex > .stage { flex: 1; }
+
+/* Анатомія: живий компонент і номери його частин. Номери ставить docs.js, без нього лишається список */
+.anat { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 24px; align-items: start; margin: 24px 0 0; }
+/* Поле навколо компонента — місце для номерів */
+.anat > .stage.device { position: relative; overflow: visible; padding: 44px; }
+.callouts { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.callouts svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.callouts polyline { fill: none; stroke: var(--site-fg); stroke-width: 1px; }
+.parts { margin: 0; padding: 0; list-style: none; counter-reset: part; }
+.parts > li { position: relative; margin: 0; padding: 10px 8px 10px 40px; border-bottom: 1px solid var(--site-line); counter-increment: part; }
+.parts > li::before, .pin {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--site-fg); color: #fff; font: 600 12px/1 var(--font-sans);
+}
+.parts > li::before { content: counter(part); position: absolute; left: 8px; top: 12px; }
+.parts > li > b { display: block; }
+.parts > li.is-on { background: var(--site-code); }
+.pin { position: absolute; transform: translate(-50%, -50%); }
+.pin-box[hidden] { display: none; }
+.pin-box { position: absolute; outline: 1px solid var(--site-fg); outline-offset: 2px; }
+
+/* ── Фундамент: зразок токена. Значення приходить у --v з tokens.css ── */
+.tok :is(th, td):first-child { width: 24%; }
+.tok td { vertical-align: middle; }
+.tok th { vertical-align: middle; font-weight: 400; }
+.tok thead th { font-weight: 600; }
+.smp { display: block; color: var(--color-text); }
+.smp--color { width: 88px; height: 40px; border-radius: 8px; outline: 1px solid var(--site-line); background: linear-gradient(var(--v), var(--v)), var(--color-page); }
+.smp--paint { width: 160px; height: 88px; border-radius: 8px; outline: 1px solid var(--site-line); background: var(--v), var(--color-page); }
+.smp--font { font-family: var(--v); font-size: var(--fs-xl); line-height: var(--lh-tight); }
+.smp--weight { font-family: var(--font-text); font-size: var(--fs-lg); font-weight: var(--v); }
+.smp--size { font-family: var(--font-display); font-size: var(--v); line-height: var(--lh-tight); white-space: nowrap; }
+.smp--bar { width: var(--v); height: 16px; background: var(--site-fg); }
+.smp--line { width: 88px; border-top: var(--v) solid var(--site-fg); }
+.smp--radius { width: 88px; height: 56px; border: 1px solid var(--site-fg); border-radius: var(--v); background: #fff; }
+.smp--shadow { width: 176px; padding: 24px; border-radius: 8px; background: var(--color-page); }
+.smp--shadow > i { display: block; height: 48px; border-radius: 12px; background: var(--color-panel); box-shadow: var(--v); }
+.smp--opacity { width: 88px; height: 40px; border-radius: 999px; background: var(--color-action); opacity: var(--v); }
+.smp--icon { font-size: var(--v); line-height: 1; color: var(--color-icon); }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; margin: 24px 0 0; padding: 0; list-style: none; }
+.icons > li { margin: 0; }
+.icons iconify-icon { display: block; margin: 0 0 8px; font-size: 32px; }
+.icons b { display: block; font-weight: 600; }
+@media (max-width: 1100px) { .anat { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .doc { padding: 24px 16px 64px; } }
+
+/* ── Голий компонент ──
+   Стиль кіта залежить від місця: кнопка бере свій вигляд від .wf-zone--primary > footer. Тому предки лишаються в розмітці.
+   Атрибут data-bare знімає з них увесь вигляд: фон, межу, тінь, відступ. На сторінці видно лише сам компонент */
+.stage.device { padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+.stage [data-bare] {
+  position: static !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; outline: 0 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; clip-path: none !important;
+  overflow: visible !important;
+}
+.stage [data-bare]::before, .stage [data-bare]::after { content: none !important; }
+.stage [data-bare="one"] { display: block !important; width: auto !important; }
+.stage > .wf-sidebar[data-bare] { max-width: calc(var(--wf-sidebar-w) - var(--space-4)) !important; }
+.stage > .stage--modal { container-type: normal; }
+.stage:has(> .stage--modal) { min-height: 0; overflow: visible; }
+.stage .wf-modal__panel { margin-inline: 0; }
+.stage > .wf-menu--flyout { position: relative; inset: auto; width: auto; margin: 0; }

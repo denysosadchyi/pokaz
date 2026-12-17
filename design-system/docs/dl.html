@@ -1,0 +1,111 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Список визначень» · design-system/docs/dl.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список визначень · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Список визначень</h1>
+<p class="lead">Список <code>dl</code>: назва зліва, значення справа. Зчитувач з екрана читає їх парою.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>.wf-dl</code>. Стиль: <a href="../components/dl.css"><code>components/dl.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-cols wf-cols--even cx-accepted" data-bare="one"><article data-bare="one"><dl class="wf-dl">
+<dt><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon> День</dt><dd class="wf-big">12 702<span class="wf-unit">кВт·год</span></dd>
+<dt><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon> Ніч</dt><dd class="wf-big">5 341<span class="wf-unit">кВт·год</span></dd>
+</dl></article></div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part="dt"><b>Назва</b> З іконкою зони або без неї.</li>
+<li data-part="dd"><b>Значення</b> Число або текст.</li>
+<li data-part=".wf-unit"><b>Одиниця</b> Стоїть у тому самому <code>dd</code>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіантів два: великі показники і короткі дані лічильника.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Показники, <code>dd.wf-big</code> · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-cols wf-cols--even cx-accepted" data-bare="one"><article data-bare="one"><dl class="wf-dl">
+<dt><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon> День</dt><dd class="wf-big">12 702<span class="wf-unit">кВт·год</span></dd>
+<dt><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon> Ніч</dt><dd class="wf-big">5 341<span class="wf-unit">кВт·год</span></dd>
+</dl></article></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Дані лічильника · <code>history</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><dl class="wf-dl">
+<dt>Номер</dt><dd>0172 5543</dd>
+<dt>Тип</dt><dd>двозонний: день і ніч</dd>
+</dl></section></aside></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Список визначень показує дані.</p>
+<p>Якщо біля рядка потрібна дія, поставте під списком <a href="button.html">«Вторинна кнопка»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Список стоїть там, де людина звіряє дані зі своїм папером або лічильником. На успіху подачі він повторює показники, які ми прийняли (<a class="job-ref" href="../../personas.html#job-e1">E1</a>).</p>
+<p>Назви короткі й без двокрапки: «День», «Ніч», «Номер», «Тип».</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Дані лічильника: дві пари, які людина звіряє.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><dl class="wf-dl">
+<dt>Номер</dt><dd>0172 5543</dd>
+<dt>Тип</dt><dd>двозонний: день і ніч</dd>
+</dl></section></aside></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Кроки без назв стоять парами. Для пунктів без назви візьміть компонент <a href="list.html">«Список»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one"><dl class="wf-dl"><dt>1</dt><dd>У платіжці, угорі праворуч.</dd><dt>2</dt><dd>У договорі, на першій сторінці.</dd></dl></section></aside></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Список визначень</th><td>Кожне значення має назву.</td></tr>
+<tr><th scope="row"><a href="list.html">Список</a></th><td>Пункти без назв: місця, поради, посилання.</td></tr>
+<tr><th scope="row"><a href="tile.html">Плитка з числом</a></th><td>Значення потребує підпису або кнопки.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="actions.html">Рядок дій</a> · Наступний: <a href="media.html">Медіа-блок</a></p>
+</div>
+</body>
+</html>

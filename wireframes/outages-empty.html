@@ -4,24 +4,23 @@
   Job: R8 — знати, коли не буде світла. Стани (sitemap.md): заплановано, триває, завершено [?]; відключень немає; помилка.
   Цей файл: стан «порожній»: відключень не заплановано. Вихід — «Подати показники».
   Персона: Наталя, один рахунок, черга 3.2. Момент — 10 листопада 2026, ранок.
-  Компонування (_conventions.md, р. 9): робоча колонка — «Наступне відключення», «Найближчі дні»;
-    колонка контексту — «Сповіщення» [?], «Звідки дані».
+  Компонування (_conventions.md, р. 9): лише робоча колонка — порожній стан по центру зони.
+    Колонки контексту немає (2026-12-10, дизайнер). Текст про сповіщення і джерело графіка стоїть у головній зоні.
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Графік відключень · порожній · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки Solar. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -70,10 +69,11 @@
               <span class="wf-period">10 листопада 2026<small>оновлено о 09:30</small></span>
             </div>
           </div>
-            <section class="wf-zone wf-zone--primary" aria-labelledby="out-next">
+            <section class="wf-zone wf-zone--primary wf-zone--empty" aria-labelledby="out-next">
+              <figure class="cx-ill"><img src="../concept/img/ill-empty-outages.png" alt="" width="600" height="600"></figure>
               <h2 id="out-next">Відключень не заплановано</h2>
-              <figure class="cx-photo"><img src="../concept/img/us-window-warm.jpg" alt="" width="1200" height="2134"></figure>
-              <p>Для черги 3.2 на найближчі дні відключень не заплановано.</p>
+              <p>Напишемо, щойно з’явиться відключення.</p>
+              <p class="wf-muted">Графік дає ДТЕК Київські електромережі.</p>
               <footer>
                 <a class="wf-button" href="month.html"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a>
               </footer>
@@ -81,23 +81,6 @@
           </div>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Зона 2. Сповіщення [?] (sitemap.md, «Сповіщення»; гіпотеза H3). Окремого екрана налаштувань ще немає — без дії. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="out-notify">
-            <h2 id="out-notify"><iconify-icon icon="tabler:bell" aria-hidden="true"></iconify-icon>Сповіщення</h2>
-            <span class="cx-badge" aria-hidden="true"><iconify-icon icon="tabler:bell"></iconify-icon></span>
-            <p>Напишемо, щойно з’явиться відключення.</p>
-          </section>
-
-          <!-- Зона 3. Звідки дані. Черга вже в голові сторінки, адреса — у перемикачі; тут лише джерело графіка. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="out-source">
-            <h2 id="out-source"><iconify-icon icon="tabler:info-circle" aria-hidden="true"></iconify-icon>Звідки графік</h2>
-            <p>ДТЕК Київські електромережі</p>
-          </section>
-
-        </aside>
       </div>
     </main>
   </div>

@@ -2,8 +2,8 @@
 <!--
   Екран: Сплатити · bill-empty.html. Стан «порожній» (sitemap.md, колонка «Стани»). Група «Сума».
   Базова сторінка — bill.html. Шапка, сайдбар і порядок зон ті самі, змінено лише вміст.
-  Компонування (_conventions.md, р. 9): робоча колонка — зона 1 «Оплата» (головна дія) і зона 2 «Розшифровка»;
-    колонка контексту — зона 3 «Основа нарахування».
+  Компонування (_conventions.md, р. 9): лише зона 1 «Оплата» — порожній стан по центру: ілюстрація, заголовок, текст, дія.
+    Зони «Розшифровка» і «Основа нарахування» прибрано (2026-12-10, дизайнер). Дата нарахування і рядок «показники прийнято» стоять у зоні 1.
 
   Варіант: «без боргу», суми до сплати немає. Людина відкрила екран з меню.
   Дата — між 3 і 8 листопада: показники прийнято, нарахування ще немає.
@@ -18,17 +18,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Сплатити · порожній · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-bill.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -72,53 +70,27 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Сплатити</h1>
-            <p>Нарахуємо 8 листопада</p>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-            </div>
           </div>
-          <section class="wf-zone wf-zone--primary wf-zone--sheet" aria-labelledby="pay">
-            <h2 id="pay"><iconify-icon icon="tabler:circle-check" aria-hidden="true"></iconify-icon>Ви нічого не винні<span class="wf-h2-meta">вул. Липова, 14, кв. 27</span></h2>
-            <p class="wf-hero wf-hero--sum"><span class="wf-big">0,00<span class="wf-unit">₴</span></span> <span class="wf-status wf-status--ok">без боргу</span></p>
-
+          <section class="wf-zone wf-zone--primary wf-zone--empty" aria-labelledby="pay">
+            <figure class="cx-ill"><img src="../concept/img/ill-empty-bill.png" alt="" width="600" height="600"></figure>
+            <h2 id="pay">Ви нічого не винні</h2>
+            <p>Нарахуємо <time datetime="2026-11-08">8 листопада 2026</time>. Тоді покажемо, з чого складається сума: день і ніч.</p>
+            <p class="wf-muted">Показники від 3 листопада прийнято.</p>
             <footer>
               <a class="wf-button wf-primary" href="month.html"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a>
             </footer>
           </section>
           </div>
 
-          <!-- Зона 2. Розшифровка. Нарахування листопада ще немає. Показуємо дату, а не порожню таблицю. -->
-          <section class="wf-zone" aria-labelledby="breakdown">
-            <h2 id="breakdown"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>З чого складається сума</h2>
-            <figure class="cx-date" aria-hidden="true"><span>листопад</span><b>8</b></figure>
-            <p><strong>Нарахуємо <time datetime="2026-11-08">8 листопада 2026</time>.</strong> Тоді покажемо, з чого складається сума: день і ніч.</p>
-          </section>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Зона 3. Основа нарахування. Показники уже прийнято. Наступне нарахування пораховуємо за ним. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="basis">
-            <h2 id="basis"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Показники лічильника <span class="wf-status wf-status--ok">прийнято</span></h2>
-            <div class="wf-stats">
-              <article class="wf-stat"><h3><iconify-icon icon="tabler:sun" aria-hidden="true"></iconify-icon>День</h3><p class="wf-stat__value">12 702<span class="wf-unit">кВт·год</span></p><p class="wf-stat__sub">спожито 222 кВт·год</p></article>
-              <article class="wf-stat"><h3><iconify-icon icon="tabler:moon" aria-hidden="true"></iconify-icon>Ніч</h3><p class="wf-stat__value">5 341<span class="wf-unit">кВт·год</span></p><p class="wf-stat__sub">спожито 105 кВт·год</p></article>
-              <article class="wf-stat"><h3><iconify-icon icon="tabler:clock" aria-hidden="true"></iconify-icon>Подано</h3><p class="wf-stat__value"><time datetime="2026-11-03T19:42">3 листопада, 19:42</time></p><p class="wf-stat__sub">Наталя, за фото</p></article>
-            </div>
-            <footer>
-              <a class="wf-button wf-tile__btn" href="history.html"><iconify-icon icon="tabler:history" aria-hidden="true"></iconify-icon>Історія</a>
-            </footer>
-          </section>
-
-        </aside>
       </div>
     </main>
   </div>
 
   <aside class="wf-note">
     <p>Вайрфрейм · «Сплатити» · стан «порожній». Суми до сплати немає, баланс «без боргу». Людина відкрила екран з меню до 8 листопада.</p>
-    <p>Вихід — «До показників і оплати»; друга дія — «Відкрити історію». Flow M: «Є сума до сплати?» — ні, кінець на «Подати показники». Flow R6: «нарахування ще немає, показуємо дату».</p>
+    <p>Вихід — «Подати показники» (month.html). Flow M: «Є сума до сплати?» — ні, кінець на «Подати показники». Flow R6: «нарахування ще немає, показуємо дату».</p>
     <p>Інший варіант цього стану — «переплата»: сума зі знаком плюс і та сама дія-вихід [?].</p>
   </aside>
 

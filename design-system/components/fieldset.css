@@ -1,0 +1,13 @@
+/* Група полів · design-system/components/fieldset.css
+   fieldset + legend.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* ── Форма в головній зоні: група полів без рамки, поле — біле, межа 1,5 px, кут 16 px ── */
+.wf-mainbox .wf-zone--primary fieldset { margin: var(--space-4) 0 0; padding: 0; border: 0; min-width: 0; }
+.wf-mainbox .wf-zone--primary legend {
+  margin-bottom: var(--space-3);
+  padding: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}

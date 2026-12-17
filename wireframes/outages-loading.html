@@ -12,16 +12,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Графік відключень · завантаження · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки Solar. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -72,9 +71,8 @@
           </div>
             <section class="wf-zone wf-zone--primary" aria-labelledby="out-next">
               <h2 id="out-next"><iconify-icon icon="tabler:bolt-off" aria-hidden="true"></iconify-icon>Наступне відключення</h2>
-              <figure class="cx-photo cx-photo--pulse"><img src="../concept/img/us-lamp.jpg" alt="" width="1200" height="1837"></figure>
               <p class="wf-muted" role="status">Завантажуємо графік…</p>
-              <span class="wf-skeleton wf-skeleton--lg" style="width: 40%"></span>
+              <span class="wf-skeleton wf-skeleton--lg wf-skeleton--w40"></span>
               <div class="wf-day" aria-hidden="true">
                 <ol class="wf-day__hours" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
                 <div class="wf-day__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>

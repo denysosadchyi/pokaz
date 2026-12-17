@@ -1,0 +1,124 @@
+<!doctype html>
+<!--
+  Вітрина кіта: зміст · design-system/docs/index.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дизайн-система · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Дизайн-система</h1>
+<p class="lead">Зміст вітрини за атомарним принципом: від малого до великого. Фундамент дає значення. Атоми беруть ці значення. Молекули та організми складаються з атомів. Патерни показують, як поєднати готові компоненти.</p>
+<p>Кіт — файл <a href="../index.css"><code>design-system/index.css</code></a>. Він підключає <code>tokens.css</code> і файли з <code>design-system/components/</code>. Компонент — це блок, який є на двох або більше екранах. Перелік — у <a href="../inventory.md">inventory.md</a>. Блоки одного екрана стоять у <code>components/one-off.css</code>, окремих сторінок вони не мають.</p>
+<p>Сторінки беруть той самий <code>index.css</code>, що й екрани. Правка кіта змінює екран і вітрину разом. У підписах стоять назви екранів без розширення: <code>month</code>, <code>bill</code>. Їх перелік — у <a href="../../sitemap.md">sitemap.md</a>.</p>
+<p>Перший день у проєкті? Почніть зі сторінки <a href="why.html">«Чому система така»</a>.</p>
+<section aria-labelledby="fundament">
+<h2 id="fundament">Фундамент</h2>
+<p>Значення і правила, які діють у всіх компонентах. Їхнє джерело — <a href="../tokens.css"><code>tokens.css</code></a>.</p>
+<table class="toc-table">
+<thead><tr><th scope="col">Сторінка</th><th scope="col">Що там</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="why.html">Чому система така</a></th><td>Візуальна мова, її джерела і рішення дизайнера.</td></tr>
+<tr><th scope="row"><a href="color.html">Колір</a></th><td>Ролі кольору, палітра і правила. Кожна роль має одну роботу.</td></tr>
+<tr><th scope="row"><a href="type.html">Типографіка</a></th><td>Шрифти, вага, шкала розмірів і правила для чисел.</td></tr>
+<tr><th scope="row"><a href="spacing.html">Відступи і розміри</a></th><td>Шкала відступів, висота елементів керування, зона натискання.</td></tr>
+<tr><th scope="row"><a href="depth.html">Форма, глибина і рух</a></th><td>Радіуси, скло, тіні, світло лампи і тривалість руху.</td></tr>
+<tr><th scope="row"><a href="icons.html">Іконки</a></th><td>Набір Tabler: яка іконка що означає, розміри і правила.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="atomy">
+<h2 id="atomy">Атоми</h2>
+<p>Атом — один елемент з однією роллю. Він не має всередині інших компонентів, крім іконки.</p>
+<table class="toc-table">
+<thead><tr><th scope="col">Компонент</th><th scope="col">Що робить</th><th scope="col">Код</th><th scope="col">Стиль</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="button-primary.html">Головна кнопка</a></th><td>Виконує головну дію екрана.</td><td><code>.wf-button.wf-primary</code></td><td><a href="../components/button-primary.css"><code>button-primary.css</code></a></td></tr>
+<tr><th scope="row"><a href="button.html">Вторинна кнопка</a></th><td>Інша дія поруч з головною.</td><td><code>.wf-button</code></td><td><a href="../components/button.css"><code>button.css</code></a></td></tr>
+<tr><th scope="row"><a href="tile-button.html">Кнопка в плитці</a></th><td>Дія, яка стосується одного числа.</td><td><code>.wf-tile__btn</code></td><td><a href="../components/tile-button.css"><code>tile-button.css</code></a></td></tr>
+<tr><th scope="row"><a href="icon-button.html">Кнопка-іконка</a></th><td>Відома дія без тексту.</td><td><code>.wf-icon-button</code></td><td><a href="../components/icon-button.css"><code>icon-button.css</code></a></td></tr>
+<tr><th scope="row"><a href="hero.html">Велике число</a></th><td>Одне головне значення екрана.</td><td><code>.wf-hero, .wf-big</code></td><td><a href="../components/hero.css"><code>hero.css</code></a></td></tr>
+<tr><th scope="row"><a href="day.html">Шкала доби</a></th><td>Показує години без світла на добовій смузі.</td><td><code>.wf-day</code></td><td><a href="../components/day.css"><code>day.css</code></a></td></tr>
+<tr><th scope="row"><a href="status.html">Мітка статусу</a></th><td>Каже стан суми, показників або графіка одним словом.</td><td><code>.wf-status</code></td><td><a href="../components/status.css"><code>status.css</code></a></td></tr>
+<tr><th scope="row"><a href="badge.html">Значок стану</a></th><td>Позначає текст поруч колом з іконкою.</td><td><code>.cx-badge</code></td><td><a href="../components/badge.css"><code>badge.css</code></a></td></tr>
+<tr><th scope="row"><a href="illustration.html">Ілюстрація стану</a></th><td>Показує настрій стану над заголовком.</td><td><code>.cx-ill</code></td><td><a href="../components/zone-empty.css"><code>zone-empty.css</code></a></td></tr>
+<tr><th scope="row"><a href="list.html">Список</a></th><td>Короткі пункти довідки з маркером.</td><td><code>.wf-list</code></td><td><a href="../components/list.css"><code>list.css</code></a></td></tr>
+<tr><th scope="row"><a href="loading.html">Рядок завантаження</a></th><td>Каже словами, на що людина чекає.</td><td><code>role=&quot;status&quot;</code></td><td><a href="../components/loading.css"><code>loading.css</code></a></td></tr>
+<tr><th scope="row"><a href="contact.html">Рядок контакт-центру</a></th><td>Дає номер, коли дія не допомогла.</td><td><code>p.wf-muted</code></td><td><a href="../components/contact.css"><code>contact.css</code></a></td></tr>
+<tr><th scope="row"><a href="skeleton.html">Скелет</a></th><td>Тримає місце для даних, які ще йдуть.</td><td><code>.wf-skeleton</code></td><td><a href="../components/skeleton.css"><code>skeleton.css</code></a></td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="molekuly">
+<h2 id="molekuly">Молекули</h2>
+<p>Молекула — кілька елементів, які разом роблять одну справу.</p>
+<table class="toc-table">
+<thead><tr><th scope="col">Компонент</th><th scope="col">Що робить</th><th scope="col">Код</th><th scope="col">Стиль</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="field.html">Поле</a></th><td>Одне значення, яке вводить людина.</td><td><code>.wf-field</code></td><td><a href="../components/field.css"><code>field.css</code></a></td></tr>
+<tr><th scope="row"><a href="pair.html">Пара полів</a></th><td>Ставить два поля поруч.</td><td><code>.wf-pair</code></td><td><a href="../components/pair.css"><code>pair.css</code></a></td></tr>
+<tr><th scope="row"><a href="fieldset.html">Група полів</a></th><td>Дає назву полям одного предмета.</td><td><code>fieldset</code></td><td><a href="../components/fieldset.css"><code>fieldset.css</code></a></td></tr>
+<tr><th scope="row"><a href="actions.html">Рядок дій</a></th><td>Збирає дії зони в одному місці.</td><td><code>footer</code></td><td><a href="../components/actions.css"><code>actions.css</code></a></td></tr>
+<tr><th scope="row"><a href="dl.html">Список визначень</a></th><td>Пари «назва — значення» рядками.</td><td><code>.wf-dl</code></td><td><a href="../components/dl.css"><code>dl.css</code></a></td></tr>
+<tr><th scope="row"><a href="media.html">Медіа-блок</a></th><td>Значок або малюнок зліва, текст про нього справа.</td><td><code>.wf-media</code></td><td><a href="../components/media.css"><code>media.css</code></a></td></tr>
+<tr><th scope="row"><a href="tile.html">Плитка з числом</a></th><td>Показує одне значення: назву, число і підпис.</td><td><code>.wf-tile</code></td><td><a href="../components/tile.css"><code>tile.css</code></a></td></tr>
+<tr><th scope="row"><a href="switcher.html">Перемикач рахунку</a></th><td>Показує адресу, з якою людина працює, і відкриває меню рахунків.</td><td><code>.wf-switcher</code></td><td><a href="../components/switcher.css"><code>switcher.css</code></a></td></tr>
+<tr><th scope="row"><a href="page-head.html">Заголовок сторінки</a></th><td>Каже, який це екран, який лічильник і який період.</td><td><code>.wf-page-head</code></td><td><a href="../components/page-head.css"><code>page-head.css</code></a></td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="orhanizmy">
+<h2 id="orhanizmy">Організми</h2>
+<p>Організм — самостійна частина екрана. Він складається з атомів і молекул.</p>
+<table class="toc-table">
+<thead><tr><th scope="col">Компонент</th><th scope="col">Що робить</th><th scope="col">Код</th><th scope="col">Стиль</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="header.html">Шапка</a></th><td>Каже, чий це кабінет, і веде до налаштувань.</td><td><code>.wf-header</code></td><td><a href="../components/header.css"><code>header.css</code></a></td></tr>
+<tr><th scope="row"><a href="nav.html">Глобальна навігація</a></th><td>Веде між чотирма екранами, показує суму і відключення сьогодні.</td><td><code>.wf-nav</code></td><td><a href="../components/nav.css"><code>nav.css</code></a></td></tr>
+<tr><th scope="row"><a href="zone.html">Зона</a></th><td>Ділить екран на блоки. Вид зони каже, що головне.</td><td><code>.wf-zone</code></td><td><a href="../components/zone.css"><code>zone.css</code></a></td></tr>
+<tr><th scope="row"><a href="zone-alert.html">Зона помилки</a></th><td>Каже, що не вдалося, що збережено і що робити.</td><td><code>role=&quot;alert&quot;</code></td><td><a href="../components/zone-alert.css"><code>zone-alert.css</code></a></td></tr>
+<tr><th scope="row"><a href="zone-success.html">Зона успіху</a></th><td>Підтверджує, що дію прийнято, і показує доказ.</td><td><code>role=&quot;status&quot;</code></td><td><a href="../components/zone-success.css"><code>zone-success.css</code></a></td></tr>
+<tr><th scope="row"><a href="zone-empty.html">Порожня зона</a></th><td>Каже, що даних ще немає, і пропонує перший крок.</td><td><code>.wf-zone--empty</code></td><td><a href="../components/zone-empty.css"><code>zone-empty.css</code></a></td></tr>
+<tr><th scope="row"><a href="modal.html">Поп-ап</a></th><td>Коротка дія поверх екрана.</td><td><code>.wf-modal</code></td><td><a href="../components/modal.css"><code>modal.css</code></a></td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="paterny">
+<h2 id="paterny">Патерни</h2>
+<p>Патерн — поєднання компонентів, яке відповідає на одне питання людини. Власного стилю він не має. Усі патерни — на сторінці <a href="patterns.html">«Патерни»</a>.</p>
+<table class="toc-table">
+<thead><tr><th scope="col">Патерн</th><th scope="col">Що робить</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="patterns.html#krok-misiatsia">Наступний крок місяця</a></th><td>Відповідає на питання «що мені робити зараз і до якого дня».</td></tr>
+<tr><th scope="row"><a href="patterns.html#dani-misiatsia">Сума і попередні показники</a></th><td>Відповідає на питання «скільки платити і які показники вже подано».</td></tr>
+<tr><th scope="row"><a href="patterns.html#oplata">Сума і способи оплати</a></th><td>Відповідає на питання «скільки платити і як».</td></tr>
+<tr><th scope="row"><a href="patterns.html#rozshyfrovka">Розшифровка суми</a></th><td>Відповідає на питання «чому стільки».</td></tr>
+<tr><th scope="row"><a href="patterns.html#dovidka">Довідка поруч з дією</a></th><td>Відповідає на питання «звідки ця сума».</td></tr>
+<tr><th scope="row"><a href="patterns.html#rozklad-dnia">Час і шкала доби</a></th><td>Відповідає на питання «коли не буде світла».</td></tr>
+<tr><th scope="row"><a href="patterns.html#mesiats-v-istorii">Місяць в історії</a></th><td>Відповідає на питання «чи мої показники на місці».</td></tr>
+<tr><th scope="row"><a href="patterns.html#rezultat">Результат дії</a></th><td>Відповідає на питання «чи прийняли показники».</td></tr>
+<tr><th scope="row"><a href="patterns.html#porozhnii-ekran">Порожній екран</a></th><td>Відповідає на питання «чому тут нічого немає».</td></tr>
+<tr><th scope="row"><a href="patterns.html#zavantazhennia">Екран завантаження</a></th><td>Відповідає на питання «чи працює сторінка».</td></tr>
+</tbody>
+</table>
+</section>
+
+</div>
+</body>
+</html>

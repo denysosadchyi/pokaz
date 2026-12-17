@@ -1,0 +1,229 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Порожня зона» · design-system/docs/zone-empty.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Порожня зона · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Порожня зона</h1>
+<p class="lead">Головна зона з вмістом по центру: ілюстрація, заголовок, текст і дія.</p>
+<p>Рівень: <a href="index.html#orhanizmy">організм</a>. Код: <code>.wf-zone--empty</code>. Стиль: <a href="../components/zone-empty.css"><code>components/zone-empty.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-339" class="wf-zone wf-zone--primary wf-zone--empty">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-account.png" width="600"/></figure>
+<h2 id="month-status-339">Рахунків ще немає</h2>
+<p>Додайте особовий рахунок, щоб подавати показники й бачити статус місяця.</p>
+<p class="wf-muted">Номер рахунку є в договорі та платіжці за світло.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:circle-plus"></iconify-icon>Додати рахунок</a>
+</footer>
+</section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".cx-ill"><b>Ілюстрація</b> Компонент <a href="illustration.html">«Ілюстрація стану»</a>.</li>
+<li data-part="h2"><b>Факт</b> Чого немає.</li>
+<li data-part=".wf-zone &gt; p"><b>Що потрібно</b> Що підготувати або коли дані зʼявляться.</li>
+<li data-part="footer"><b>Перший крок</b> Компонент <a href="actions.html">«Рядок дій»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіантів пʼять. На <code>reading-empty</code> порожній стан — форма з підписом <code>.cx-first</code>.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Рахунків немає · <code>month-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="month-status-340" class="wf-zone wf-zone--primary wf-zone--empty">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-account.png" width="600"/></figure>
+<h2 id="month-status-340">Рахунків ще немає</h2>
+<p>Додайте особовий рахунок, щоб подавати показники й бачити статус місяця.</p>
+<p class="wf-muted">Номер рахунку є в договорі та платіжці за світло.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:circle-plus"></iconify-icon>Додати рахунок</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Нарахування ще не було · <code>bill-empty</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-341" class="wf-zone wf-zone--primary wf-zone--empty">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-bill.png" width="600"/></figure>
+<h2 id="pay-341">Ви нічого не винні</h2>
+<p>Нарахуємо <time datetime="2026-11-08">8 листопада 2026</time>. Тоді покажемо, з чого складається сума: день і ніч.</p>
+<p class="wf-muted">Показники від 3 листопада прийнято.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Історії ще немає · <code>history-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="hist-records-342" class="wf-zone wf-zone--primary wf-zone--empty wf-zone--hist">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-history.png" width="600"/></figure>
+<h2 id="hist-records-342">Показників і платежів ще немає</h2>
+<p>Коли подасте показники, вони з’являться тут: цифри, дата і хто подав. Потім тут будуть і платежі.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+<span class="wf-muted">до 5 листопада включно</span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Відключень немає · <code>outages-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="out-next-343" class="wf-zone wf-zone--primary wf-zone--empty">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-outages.png" width="600"/></figure>
+<h2 id="out-next-343">Відключень не заплановано</h2>
+<p>Напишемо, щойно з’явиться відключення.</p>
+<p class="wf-muted">Графік дає ДТЕК Київські електромережі.</p>
+<footer>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Перші показники, <code>.cx-first</code> · <code>reading-empty</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one">
+<form data-bare="one" id="reading-form-344">
+<fieldset class="cx-meter" data-bare="one">
+<div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one">
+<div data-bare="one">
+<p class="wf-muted wf-after-fields cx-first"><img alt="" height="600" src="../../concept/img/ill-empty-reading.png" width="600"/>Попередніх показників ще немає. З цими ми порівняємо наступні.</p>
+</div>
+</div>
+</fieldset>
+</form>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Зона сама на курсор не реагує. Стани має дія, яка виводить з порожнього стану. Її не вимикають.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="hist-records-345" class="wf-zone wf-zone--primary wf-zone--empty wf-zone--hist">
+<h2 id="hist-records-345">Показників і платежів ще немає</h2>
+<p>Коли подасте показники, вони з’являться тут: цифри, дата і хто подав. Потім тут будуть і платежі.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+<span class="wf-muted">до 5 листопада включно</span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="hist-records-346" class="wf-zone wf-zone--primary wf-zone--empty wf-zone--hist">
+<h2 id="hist-records-346">Показників і платежів ще немає</h2>
+<p>Коли подасте показники, вони з’являться тут: цифри, дата і хто подав. Потім тут будуть і платежі.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" data-force="hover" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+<span class="wf-muted">до 5 листопада включно</span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="hist-records-347" class="wf-zone wf-zone--primary wf-zone--empty wf-zone--hist">
+<h2 id="hist-records-347">Показників і платежів ще немає</h2>
+<p>Коли подасте показники, вони з’являться тут: цифри, дата і хто подав. Потім тут будуть і платежі.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" data-force="active" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+<span class="wf-muted">до 5 листопада включно</span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус на першій дії · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="hist-records-348" class="wf-zone wf-zone--primary wf-zone--empty wf-zone--hist">
+<h2 id="hist-records-348">Показників і платежів ще немає</h2>
+<p>Коли подасте показники, вони з’являться тут: цифри, дата і хто подав. Потім тут будуть і платежі.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" data-force="focus" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+<span class="wf-muted">до 5 листопада включно</span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Порожня зона — нормальний стан, а не збій. Новій людині вона каже, з чого почати. Іншій — що все гаразд: відключень немає.</p>
+<p>Колонки контексту на порожньому екрані немає: показати ще нічого. Дія одна. Якщо від людини нічого не треба, дія вторинна.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Добра новина і спокійна пропозиція.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="out-next-349" class="wf-zone wf-zone--primary wf-zone--empty">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-outages.png" width="600"/></figure>
+<h2 id="out-next-349">Відключень не заплановано</h2>
+<p>Напишемо, щойно з’явиться відключення.</p>
+<p class="wf-muted">Графік дає ДТЕК Київські електромережі.</p>
+<footer>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Дані не завантажено, а зона каже «немає». Людина вирішить, що історія зникла. Візьміть компонент <a href="zone-alert.html">«Зона помилки»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--empty"><h2>Історії немає</h2><p>Перевірте інтернет і повторіть.</p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Порожня зона</th><td>Ми знаємо, що даних немає.</td></tr>
+<tr><th scope="row"><a href="zone-alert.html">Зона помилки</a></th><td>Ми не знаємо, бо дані не прийшли.</td></tr>
+<tr><th scope="row"><a href="skeleton.html">Скелет</a></th><td>Ми ще чекаємо на дані.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="zone-success.html">Зона успіху</a> · Наступний: <a href="modal.html">Поп-ап</a></p>
+</div>
+</body>
+</html>

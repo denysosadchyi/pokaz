@@ -1,0 +1,7 @@
+/* Кнопка-іконка · design-system/components/icon-button.css
+   .wf-icon-button.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-icon-button { width: var(--size-touch); height: var(--size-touch); border-radius: var(--radius-md); color: var(--color-icon); }
+.wf-icon-button:hover { background: var(--bg-hover); }
+.wf-icon-button:active { background: var(--bg-active); }

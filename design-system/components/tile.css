@@ -1,0 +1,60 @@
+/* Плитка з числом · design-system/components/tile.css
+   .wf-tile, .wf-stat, .wf-hist__tile: заголовок з іконкою, значення, підпис.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-tile h2,
+.wf-tile h3 { gap: var(--space-2); font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+.wf-tile h2 iconify-icon,
+.wf-tile h3 iconify-icon { font-size: var(--icon-sm); }
+.wf-tile { padding: var(--space-5); gap: var(--space-2); border-radius: var(--radius-lg); }
+.wf-tile__value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-1); white-space: nowrap; font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--fs-xl); letter-spacing: var(--tracking-display); line-height: var(--lh-tight); }
+.wf-tile {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+}
+/* Іконки заголовків плиток — у скляному кружку; день — лампа, ніч — вечірній синій */
+.wf-tile h2 iconify-icon,
+.wf-tile h3 iconify-icon {
+  box-sizing: content-box;
+  padding: var(--optical-7);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-top);
+}
+.wf-tile { border: 0; box-shadow: none; }
+.wf-tile h2 iconify-icon,
+.wf-tile h3 iconify-icon { box-shadow: none; }
+.wf-tile {
+  box-shadow:
+    var(--shadow-block);
+}
+/* Плитки: білий радіальний градієнт угорі, як світло згори. Шар ::after поверх фону, під текстом, кліки проходять крізь нього */
+.wf-tile { position: relative; isolation: isolate; }
+.wf-tile::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(80% 60% at 50% 0%, var(--color-sheen), transparent 70%);
+}
+/* Кружки іконок у плитках — легка тінь */
+.wf-main .wf-tile h2 iconify-icon, .wf-main .wf-tile h3 iconify-icon { box-shadow: var(--shadow-icon); }
+/* Підпис плитки: іконка в білому кружку з легкою тінню, як у плитках month.html */
+.wf-hist__tile :is(h3, h4) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+.wf-hist__tile :is(h3, h4) iconify-icon {
+  box-sizing: content-box;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-icon);
+  font-size: var(--icon-sm);
+}
+.wf-hist__tile :is(h3, h4) iconify-icon[icon="tabler:sun"] { color: var(--color-zone-day); }
+.wf-hist__tile :is(h3, h4) iconify-icon[icon="tabler:moon"] { color: var(--color-zone-night); }

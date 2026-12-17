@@ -1,0 +1,222 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Перемикач рахунку» · design-system/docs/switcher.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перемикач рахунку · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Перемикач рахунку</h1>
+<p class="lead">Картка вгорі бічного меню: адреса і номер рахунку. Натискання відкриває меню рахунків.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>.wf-switcher</code>. Стиль: <a href="../components/switcher.css"><code>components/switcher.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+<ol class="parts">
+<li data-part=".wf-switcher"><b>Поле натискання</b> Уся картка — одне посилання на меню рахунків.</li>
+<li data-part=".wf-switcher__pin"><b>Мітка адреси</b> Іконка <code>tabler:map-pin</code>.</li>
+<li data-part=".wf-switcher__text"><b>Адреса</b> Місто жирно, вулиця і квартира під ним.</li>
+<li data-part=".wf-switcher &gt; iconify-icon"><b>Шеврон</b> Каже, що адресу можна змінити.</li>
+<li data-part=".wf-account__meta"><b>Номер рахунку</b> Вкладка під карткою.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмір один. Варіанти різняться станом.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Рахунок є · <code>month</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Меню відкрито, <code>aria-expanded="true"</code> · <code>account-menu</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-expanded="true" class="wf-switcher" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Адресу змінити не можна, <code>aria-disabled="true"</code> · <code>reading</code></figcaption>
+<div class="stage device stage--reading">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-disabled="true" aria-haspopup="menu" class="wf-switcher">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Рахунку ще немає · <code>month-empty</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<button aria-haspopup="menu" class="wf-switcher" disabled="" type="button">
+<span>Рахунків ще немає</span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</button>
+<p class="wf-account__meta"><span>Додайте особовий рахунок</span></p>
+</div></aside>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Наведення і натиск показує плашка під адресою. Адреса не зсувається. Вимкнений перемикач не має <code>href</code>, тому Tab його минає.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" data-force="hover" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" data-force="active" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" data-force="focus" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено, посилання без <code>href</code> · <code>aria-disabled="true"</code></figcaption>
+<div class="stage device stage--reading">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-disabled="true" aria-haspopup="menu" class="wf-switcher">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено, кнопка · <code>disabled</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<button aria-haspopup="menu" class="wf-switcher" disabled="" type="button">
+<span>Рахунків ще немає</span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</button>
+<p class="wf-account__meta"><span>Додайте особовий рахунок</span></p>
+</div></aside>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Перемикач стоїть на кожному екрані. Він тримає атрибут «Адреса завжди поруч, а не в меню»: людина з кількома рахунками бачить, за яку адресу платить (<a class="job-ref" href="../../personas.html#job-r4">R4</a>).</p>
+<p>Під час внесення показників адресу змінити не можна. Так показники не потраплять на інший рахунок. Без рахунків картка каже «Рахунків ще немає» і «Додайте особовий рахунок». Тексти — ключі <code>common.switcher.*</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Перемикач змінює рахунок. Екран лишається той самий.</figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Перемикач веде на інший екран. Для переходу між екранами візьміть компонент <a href="nav.html">«Глобальна навігація»</a>.</figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare="one"><div class="wf-account" data-bare="one"><a class="wf-switcher" href="#"><span class="wf-switcher__text"><b>Історія</b><small>показники і платежі</small></span><iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon></a></div></aside>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Перемикач рахунку</th><td>Людина змінює рахунок. Питання: «чия це адреса?».</td></tr>
+<tr><th scope="row"><a href="nav.html">Глобальна навігація</a></th><td>Людина змінює екран. Питання: «що я хочу зробити?».</td></tr>
+<tr><th scope="row"><a href="modal.html">Поп-ап</a></th><td>Меню рахунків, яке відкриває перемикач, — варіант поп-апу.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="tile.html">Плитка з числом</a> · Наступний: <a href="page-head.html">Заголовок сторінки</a></p>
+</div>
+</body>
+</html>

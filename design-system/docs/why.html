@@ -1,0 +1,312 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Чому система така» · design-system/docs/why.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чому система така · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Чому система така</h1>
+<p class="lead">Сторінка для нового розробника. Вона каже, звідки взято вигляд продукту і яку задачу людини він розвʼязує. Значення токенів стоять у <a href="../tokens.css">tokens.css</a>, правила — у <a href="../../DESIGN.md">DESIGN.md</a>, повний запис вибору — у <a href="../../concept.md">concept.md</a>.</p>
+<section aria-labelledby="korotko">
+<h2 id="korotko">Коротко</h2>
+<p>Продукт просить від людини одну хвилину на місяць. Людина подає показники, бачить суму і платить. Після цього питань немає (<a class="job-ref" href="../../personas.html#job-m">M</a>).</p>
+<p>Стиль має назву «Вечірнє вікно». Людина ввечері дивиться у своє вікно: там тепло, спокійно і все на місці. Екран так само показує, що місяць під контролем.</p>
+<p>Тому стиль майже всюди тихий. Виразних місць чотири:</p>
+<ul>
+<li>теплий фон з мʼякими плямами кольору;</li>
+<li>скляні зони на цьому фоні;</li>
+<li>головна кнопка кольору лампи;</li>
+<li>ілюстрації порожніх станів, помилок і результатів.</li>
+</ul>
+<figure class="ex">
+<figcaption>Головна зона <code>month</code>: одна дія, число, стан</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare=""><div class="wf-work" data-bare=""><div class="wf-mainbox" data-bare="">
+<div class="wf-page-head">
+<h1>Подати показники</h1>
+<p>Лічильник № 0172 5543 · двозонний</p>
+<div class="wf-page-info">
+<span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
+</div>
+</div>
+<section aria-labelledby="month-status-1" class="wf-zone wf-zone--primary">
+<ol aria-label="Кроки місяця" class="wf-steps">
+<li aria-current="step"><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon></span><span>Чекає показників<small>зараз · до 5 листопада</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:circle-check"></iconify-icon></span><span>Показники прийнято<small>одразу, як подасте</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:receipt"></iconify-icon></span><span>Нараховано<small>8 листопада</small></span></li>
+<li><span class="wf-steps__icon"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon></span><span>Сплачено<small>коли сплатите</small></span></li>
+</ol>
+<h2 id="month-status-1"><small><span class="wf-period"><iconify-icon aria-hidden="true" icon="tabler:calendar"></iconify-icon>Листопад 2026</span></small>Залишилося 3 дні</h2>
+<p>Орієнтовну суму побачите одразу. Виправити показники можна до 5 листопада включно.</p>
+<footer>
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer>
+</section>
+</div></div></div>
+</div>
+</figure>
+</section>
+<section aria-labelledby="mova">
+<h2 id="mova">Візуальна мова</h2>
+<table>
+<thead><tr><th scope="col">Що видно</th><th scope="col">Чому так</th><th scope="col">Де в коді</th></tr></thead>
+<tbody>
+<tr><th scope="row">Фон теплий, зони — біле скло без меж</th><td>Межі навколо кожного блока дають вигляд бланка. Тон і відступ ділять екран тихіше.</td><td><a href="zone.html">«Зона»</a></td></tr>
+<tr><th scope="row">Один колір дії — фіолетовий з теплим жовтим шаром</th><td>Людина одразу бачить наступний крок. Решта кнопок без кольору.</td><td><a href="button-primary.html">«Головна кнопка»</a>, <a href="button.html">«Вторинна кнопка»</a></td></tr>
+<tr><th scope="row">Сума — найбільший текст</th><td>Людина відкриває екран заради суми і показників.</td><td><a href="hero.html">«Велике число»</a>, <a href="tile.html">«Плитка з числом»</a></td></tr>
+<tr><th scope="row">Fixel Display для чисел і назв, Fixel Text для тексту</th><td>Одна родина шрифтів, повна кирилиця, табличні цифри.</td><td><code>--font-display</code>, <code>--font-text</code></td></tr>
+<tr><th scope="row">Стан завжди має слово</th><td>Колір сам не каже, що саме сталося.</td><td><a href="status.html">«Мітка статусу»</a></td></tr>
+<tr><th scope="row">Помилка — приглушена троянда, лише в заголовку</th><td>Червоний фон лякає, а помилка не є загрозою (<a class="job-ref" href="../../personas.html#job-e2">E2</a>).</td><td><a href="zone-alert.html">«Зона помилки»</a></td></tr>
+<tr><th scope="row">Предмети дому на ілюстраціях</th><td>Продукт про оселю, а не про мережу.</td><td><a href="illustration.html">«Ілюстрація стану»</a></td></tr>
+<tr><th scope="row">Радіус зони 24 px, кнопки — «пігулка»</th><td>Мʼяка форма тримає домашній тон.</td><td><code>--radius-lg</code>, <code>--radius-pill</code></td></tr>
+<tr><th scope="row">Іконки Tabler, лінія 2 px</th><td>Одна вага лінії на всіх екранах. Знаки прості й відомі.</td><td><a href="icon-button.html">«Кнопка-іконка»</a>, <a href="nav.html">«Глобальна навігація»</a></td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="smak">
+<h2 id="smak">Смак дизайнера</h2>
+<p>Мова почалася зі списку «подобається» і «не хочу». Запис стоїть у <a href="../../concept.md#смак-дизайнера">concept.md</a>.</p>
+<table>
+<thead><tr><th scope="col">Подобається</th><th scope="col">Що взято</th></tr></thead>
+<tbody>
+<tr><th scope="row">monobank</th><td>Характер: продукт не схожий на банк. Кольору мало, головна кнопка одна.</td></tr>
+<tr><th scope="row">Дія</th><td>Довіра без канцелярської мови. Мʼякі тони замість рамок.</td></tr>
+<tr><th scope="row">Octopus Energy</th><td>Людська мова. Дім на фото, а не схема мережі.</td></tr>
+<tr><th scope="row">Wise</th><td>Прозора сума: найбільше число і пояснення одразу під ним.</td></tr>
+</tbody>
+</table>
+<p>Чого дизайнер не хоче:</p>
+<ul>
+<li>жовтої блискавки як знака і синьо-жовтого градієнта;</li>
+<li>кремового фону з теракотою;</li>
+<li>сірих блоків замість зображень;</li>
+<li>екранів без іконок;</li>
+<li>червоної тривоги там, де тривоги немає.</li>
+</ul>
+</section>
+<section aria-labelledby="atrybuty">
+<h2 id="atrybuty">Атрибути</h2>
+<p>Пʼять атрибутів — перевірка для кожного нового рішення. Якщо рішення не підтримує жодного атрибута, воно зайве. Запис — у <a href="../../concept.md#атрибути">concept.md</a>.</p>
+<h3>Спокійний, а не тривожний</h3>
+<p>Джерело: принцип «Спокійний тон» у брифі та <a href="../../voice.md">voice.md</a>. Навіть відмова банку починається з фактів: що сталося і чи списано гроші.</p>
+<figure class="ex">
+<figcaption><code>bill-declined</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare=""><div class="wf-work" data-bare=""><div class="wf-mainbox" data-bare=""><section aria-labelledby="pay-2" class="wf-zone wf-zone--primary wf-zone--state" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-pay.png" width="600"/></figure>
+<h2 id="pay-2">Платіж не пройшов</h2>
+<p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">до сплати</span></p>
+<p><strong>Гроші не списано.</strong> Банк відхилив платіж через Google Pay.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:credit-card"></iconify-icon>Інша картка</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<h3>Доказ видно, а не сховано</h3>
+<p>Джерело: primary-персона Наталя. Вона не вірить, поки не побачить результат (<a class="job-ref" href="../../personas.html#job-e1">E1</a>). Тому після подачі екран повторює показники, дату, автора і фото.</p>
+<figure class="ex">
+<figcaption><code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare=""><div class="wf-work" data-bare=""><div class="wf-mainbox" data-bare=""><section aria-labelledby="reading-meter-3" class="wf-zone wf-zone--primary" role="status">
+<h2 id="reading-meter-3">Листопад 2026: <span class="wf-status wf-status--ok">показники прийнято</span></h2>
+<div class="wf-media">
+<span aria-hidden="true" class="cx-badge cx-badge--ok"><iconify-icon icon="tabler:circle-check"></iconify-icon></span>
+<div>
+<p>Подано <time datetime="2026-11-03T19:42">3 листопада 2026, 19:42</time> · Наталя, за фото</p>
+</div>
+</div>
+<div class="wf-cols wf-cols--even cx-accepted">
+<article aria-label="Прийняті показники">
+<h3>Лічильник № 0172 5543 · двозонний</h3>
+<dl class="wf-dl">
+<dt><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon> День</dt><dd class="wf-big">12 702<span class="wf-unit">кВт·год</span></dd>
+<dt><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon> Ніч</dt><dd class="wf-big">5 341<span class="wf-unit">кВт·год</span></dd>
+</dl>
+<h3>Сума</h3>
+<p class="wf-hero"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">орієнтовна</span></p>
+<p>Спожито 327 кВт·год: день 222, ніч 105.</p>
+</article>
+<figure class="cx-shot cx-shot--ok"><img alt="Ваше фото лічильника, 3 листопада" height="675" src="../../concept/img/us-meter.jpg" width="1200"/><span aria-hidden="true" class="cx-shot__badge"><iconify-icon icon="tabler:circle-check"></iconify-icon></span></figure>
+</div>
+<footer>
+<a class="wf-button wf-primary cx-submit" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:pencil"></iconify-icon>Виправити показники</a>
+<span class="wf-muted">для вул. Липова, 14, кв. 27</span>
+</footer>
+<table class="cx-calc">
+<caption class="wf-muted">З чого складається сума</caption>
+<thead>
+<tr>
+<th scope="col">Зона</th>
+<th class="wf-num" scope="col">3 жовтня, кВт·год</th>
+<th class="wf-num" scope="col">3 листопада, кВт·год</th>
+<th class="wf-num" scope="col">Спожито, кВт·год</th>
+<th class="wf-num" scope="col">Сума, ₴</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">День · 4,32 ₴ за кВт·год</th><td class="wf-num">12 480</td><td class="wf-num">12 702</td><td class="wf-num">222</td><td class="wf-num">959,04</td></tr>
+<tr><th scope="row">Ніч · 4,32 ₴ за кВт·год × 0,5</th><td class="wf-num">5 236</td><td class="wf-num">5 341</td><td class="wf-num">105</td><td class="wf-num">226,80</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Разом</th><td></td><td></td><td class="wf-num">327</td><td class="wf-num">1 185,84</td></tr>
+</tfoot>
+</table>
+<p class="wf-muted">Попередні показники: подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну.</p>
+</section></div></div></div>
+</div>
+</figure>
+<h3>Цифри головні, а не декор</h3>
+<p>Джерело: <a href="../../DESIGN.md">DESIGN.md</a>, «Візуальний характер», і питання «звідки ці цифри» (<a class="job-ref" href="../../personas.html#job-r6">R6</a>). Цифри мають однакову ширину, тому стовпці стоять рівно.</p>
+<figure class="ex">
+<figcaption><code>month</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare=""><aside class="wf-context" data-bare=""><section aria-label="Сума і попередні показники" class="wf-bento" data-bare="">
+<article aria-labelledby="balance-4" class="wf-tile wf-tile--balance">
+<h2 id="balance-4"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article>
+<article aria-labelledby="last-reading-4" class="wf-tile wf-tile--prev">
+<h2 id="last-reading-4"><iconify-icon aria-hidden="true" icon="tabler:gauge"></iconify-icon>Попередні показники <span class="wf-status wf-status--ok">прийнято</span></h2>
+<p class="wf-muted">Подано <time datetime="2026-10-03">3 жовтня 2026</time> · Наталя, вручну</p>
+<a class="wf-button wf-tile__btn" href="#">Історія</a>
+</article>
+<article class="wf-tile wf-tile--day">
+<h3><iconify-icon aria-hidden="true" icon="tabler:sun"></iconify-icon>День</h3>
+<p class="wf-tile__value">12 480<span class="wf-unit">кВт·год</span></p>
+</article>
+<article class="wf-tile wf-tile--night">
+<h3><iconify-icon aria-hidden="true" icon="tabler:moon"></iconify-icon>Ніч</h3>
+<p class="wf-tile__value">5 236<span class="wf-unit">кВт·год</span></p>
+</article>
+</section></aside></div>
+</div>
+</figure>
+<h3>Домашній, а не енергосистемний</h3>
+<p>Джерело: <a href="../../DESIGN.md">DESIGN.md</a>, «Візуальний характер». Ми не беремо кліше енергетики. Навіть екран відключень показує вікно, а не опору лінії.</p>
+<figure class="ex">
+<figcaption><code>outages-empty</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare=""><div class="wf-work" data-bare=""><div class="wf-mainbox" data-bare=""><section aria-labelledby="out-next-5" class="wf-zone wf-zone--primary wf-zone--empty">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-empty-outages.png" width="600"/></figure>
+<h2 id="out-next-5">Відключень не заплановано</h2>
+<p>Напишемо, щойно з’явиться відключення.</p>
+<p class="wf-muted">Графік дає ДТЕК Київські електромережі.</p>
+<footer>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:calendar-check"></iconify-icon>Подати показники</a>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<h3>Адреса завжди поруч, а не в меню</h3>
+<p>Джерело: secondary-персона Андрій. Він веде кілька рахунків (<a class="job-ref" href="../../personas.html#job-r7">R7</a>). Адреса стоїть у перемикачі рахунку і на кнопці подачі. Чи закриває людина всі адреси за один раз, ми ще не перевірили: це гіпотеза.</p>
+<figure class="ex">
+<figcaption>Перемикач і кнопка · <code>month</code></figcaption>
+<div class="stage device">
+<aside class="wf-sidebar" data-bare=""><div class="wf-account" data-bare="">
+<a aria-haspopup="menu" class="wf-switcher" href="#">
+<span class="wf-switcher__text"><b><iconify-icon aria-hidden="true" class="wf-switcher__pin" icon="tabler:map-pin"></iconify-icon>Київ</b><small>вул. Липова, 14, кв. 27</small></span>
+<iconify-icon aria-hidden="true" icon="tabler:chevron-right"></iconify-icon>
+</a>
+<p class="wf-account__meta"><span>Рахунок № 2600 418 375</span></p>
+</div></aside><div class="wf-main" data-bare=""><div class="wf-work" data-bare=""><div class="wf-mainbox" data-bare=""><section class="wf-zone wf-zone--primary"><footer>
+<a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
+</footer></section></div></div></div>
+</div>
+</figure>
+</section>
+<section aria-labelledby="vybir">
+<h2 id="vybir">Чому саме «Вечірнє вікно»</h2>
+<p>Напрямів було шість. Усі стоять у <a href="../../concept/directions.html">concept/directions.html</a>. Вибрано другий з трьох причин:</p>
+<ul>
+<li><b>Дім.</b> Вікно і лампа показують оселю без пояснень.</li>
+<li><b>Цифри.</b> Fixel Display робить суму найбільшим елементом, Fixel Text лишається тихим.</li>
+<li><b>Спокій.</b> Один теплий акцент — світло лампи. Помилка має тон приглушеної троянди.</li>
+</ul>
+<p>Бриф просить «паперовий» характер. Його дають біле тло карток і великий текст. Тепло дають світло, малюнки і мова.</p>
+<p>Тема одна — світла. Вечір лишається на тлі: розмите фото вікна під світлим градієнтом. Тексту на фото немає. Чи пасує вечірній настрій людям, які відкривають кабінет удень, — гіпотеза.</p>
+</section>
+<section aria-labelledby="dzherela">
+<h2 id="dzherela">Джерела і прийоми</h2>
+<p>Основа одна — Wise. З інших сервісів ми взяли по одному прийому. Жодного сайту ми не копіюємо. Повний запис з датою 25 листопада 2026 — у <a href="../../concept/references.md">concept/references.md</a>.</p>
+<table>
+<thead><tr><th scope="col">Сервіс</th><th scope="col">Прийом</th><th scope="col">Яке хвилювання знімає</th><th scope="col">Де в системі</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wise</th><td>Сума найбільша, пояснення одразу під нею</td><td>«Чи сума правильна» (<a class="job-ref" href="../../personas.html#job-r6">R6</a>)</td><td><a href="hero.html">«Велике число»</a></td></tr>
+<tr><th scope="row">Wise</th><td>Статус — іменований крок</td><td>«Чи прийняли» (<a class="job-ref" href="../../personas.html#job-m">M</a>)</td><td><a href="status.html">«Мітка статусу»</a></td></tr>
+<tr><th scope="row">monobank</th><td>Одна головна кнопка, решта — контур</td><td>«Що натиснути» (<a class="job-ref" href="../../personas.html#job-r5">R5</a>)</td><td><a href="button-primary.html">«Головна кнопка»</a></td></tr>
+<tr><th scope="row">Octopus Energy</th><td>Дім на першому екрані</td><td>«Це про мою оселю»</td><td><a href="illustration.html">«Ілюстрація стану»</a></td></tr>
+<tr><th scope="row">GOV.UK</th><td>Підтвердження: номер, дата, що далі</td><td>«Чи все на місці завтра» (<a class="job-ref" href="../../personas.html#job-e1">E1</a>)</td><td><a href="zone-success.html">«Зона успіху»</a></td></tr>
+<tr><th scope="row">GOV.UK</th><td>Товсте кільце фокуса</td><td>Людина бачить, де вона стоїть з клавіатури</td><td><code>--focus-ring</code></td></tr>
+<tr><th scope="row">Дія</th><td>Тонова підкладка замість рамки</td><td>Зайві лінії не заважають читати</td><td><a href="tile.html">«Плитка з числом»</a>, <a href="zone.html">«Зона»</a></td></tr>
+</tbody>
+</table>
+<p>Фото взято з Unsplash. Перелік з посиланнями — у тому самому файлі.</p>
+</section>
+<section aria-labelledby="ne-vzialy">
+<h2 id="ne-vzialy">Чого ми не взяли</h2>
+<table>
+<thead><tr><th scope="col">Не взяли</th><th scope="col">Причина</th></tr></thead>
+<tbody>
+<tr><th scope="row">Темний фіолетовий фон і рожеву кнопку Octopus Energy</th><td>Це бренд іншого сервісу.</td></tr>
+<tr><th scope="row">Жовту блискавку і синьо-жовтий градієнт</th><td>Кліше енергетики. Дозволено лише лінійну іконку <code>bolt-off</code> для відключень.</td></tr>
+<tr><th scope="row">3D-лампу і неонову лампу</th><td>Перша — рендер, а не фото. Друга жовта, тобто те саме кліше.</td></tr>
+<tr><th scope="row">Темну тему</th><td>Бриф просить «паперовий» вигляд, а людям 60+ потрібен великий темний текст на світлому.</td></tr>
+<tr><th scope="row">Гостре кутове оформлення GOV.UK</th><td>Воно дає тон установи, а не дому.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="rishennia">
+<h2 id="rishennia">Рішення дизайнера</h2>
+<p>Ці рішення відходять від загальних правил. Вони погоджені, тому не виправляйте їх без дизайнера. Повна таблиця — у <a href="../../DESIGN.md#рішення-дизайнера">DESIGN.md</a>.</p>
+<table>
+<thead><tr><th scope="col">Рішення</th><th scope="col">Що це значить для коду</th></tr></thead>
+<tbody>
+<tr><th scope="row">Білий текст на головній кнопці</th><td>Контраст нижчий за AA. Це виняток, дефект 12. На інші елементи він не діє.</td></tr>
+<tr><th scope="row">Жовтий шар у градієнті кнопки</th><td>Це світло лампи. Жовтий колір в інших місцях не вживаємо.</td></tr>
+<tr><th scope="row">Теплий персиковий фон</th><td>Фон задає рамка екрана. Компонент свого фону сторінки не має.</td></tr>
+<tr><th scope="row">Майже невидимі тіні зон</th><td>Меж навколо зон не додаємо. Тінь бере токен.</td></tr>
+<tr><th scope="row">Джерело графіка — ДТЕК Київські електромережі</th><td>Екран відключень завжди називає оператора мережі.</td></tr>
+<tr><th scope="row">Fixel і Tabler</th><td>Інших шрифтів та іконок у продукті немає.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="nove">
+<h2 id="nove">Як зробити нове рішення</h2>
+<p>Перед новим компонентом або варіантом пройдіть п’ять кроків:</p>
+<ol>
+<li>Знайдіть схожий компонент у <a href="index.html">вітрині</a>. Прочитайте його «Правило і антиправило» і межу з подібними.</li>
+<li>Назвіть атрибут, який рішення підтримує, і роботу людини з <a href="../../jtbd.md">jtbd.md</a>.</li>
+<li>Візьміть значення з <code>tokens.css</code>. Нове значення спершу стає токеном.</li>
+<li>Додайте компонент у <code>design-system/components/</code> і його сторінку у вітрину. Поєднання наявних компонентів додайте на сторінку <a href="patterns.html">«Патерни»</a>. Лише потім міняйте екран.</li>
+<li>Запустіть <code>node tools/ds/check.mjs</code>. Правила — у <a href="../../tools/ds/RULES.md">tools/ds/RULES.md</a>.</li>
+</ol>
+</section>
+<p class="pager">Наступний: <a href="color.html">Колір</a></p>
+</div>
+</body>
+</html>

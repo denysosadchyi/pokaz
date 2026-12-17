@@ -1,0 +1,108 @@
+/* Зона · design-system/components/zone.css
+   .wf-zone: --primary, --ref, --sheet, --hist; головний блок .wf-mainbox.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-main h2 { font-size: var(--fs-lg); font-weight: var(--weight-semibold); }
+/* Зони: скло з тонкою світлою лінією, м'який кут */
+.wf-zone, .wf-zone--primary, .wf-zone--ref { padding: var(--space-5); border-radius: var(--radius-lg); }
+.wf-context .wf-zone { padding: var(--space-5); }
+.wf-context .wf-zone > h2 { gap: var(--space-2); font-size: var(--fs-sm); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+.wf-context .wf-zone > h2 iconify-icon { font-size: var(--icon-sm); }
+.wf-work .wf-zone > h2 iconify-icon { font-size: var(--icon-md); }
+.wf-zone--primary > h2 > small { font-family: var(--font-text); font-size: var(--fs-sm); font-weight: var(--weight-medium); letter-spacing: 0; }
+.wf-zone--primary > p { font-size: var(--fs-md); }
+/* ── Скло: зони і плитки ── */
+.wf-zone,
+.wf-zone--primary,
+.wf-zone--ref {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+}
+/* Головна зона: світіння лампи в куті, великий термін */
+.wf-zone--primary { overflow: hidden; }
+.wf-zone--primary::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: var(--glow-zone); height: var(--glow-zone); right: var(--glow-zone-x); top: var(--glow-zone-y); background: var(--glow-lamp);
+}
+.wf-zone--primary > h2:has(> small) {
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-tight);
+  font-size: var(--fs-display);
+}
+.wf-context .wf-zone > h2 iconify-icon {
+  box-sizing: content-box;
+  padding: var(--optical-7);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass-top);
+}
+/* Блоки без меж: скло тримається на заливці і розмитті. Майже невидимі тіні зон і плиток додано нижче (правки дизайнера) */
+.wf-zone,
+.wf-zone--primary,
+.wf-zone--ref { border: 0; box-shadow: none; }
+.wf-context .wf-zone > h2 iconify-icon { box-shadow: none; }
+/* Головний блок екрана — один великий білий блок: заголовок екрана, таби кроків і головна дія.
+   Скло лишається в плитках під ним */
+.wf-zone--primary:has(> .wf-page-head) { background: var(--color-panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Головний блок: скляна обгортка із заголовком екрана.
+   У ній — білий блок із табами: поточний таб і тіло блоку — одна біла форма, інші таби — сірі */
+.wf-mainbox {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5);
+  border-radius: var(--radius-lg); background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4); backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+}
+.wf-mainbox > .wf-zone--primary::before { display: none; }
+.wf-mainbox,
+.wf-main .wf-zone:not(.wf-zone--primary) {
+  box-shadow:
+    var(--shadow-block-deep);
+}
+.wf-mainbox,
+.wf-zone:not(.wf-zone--primary),
+.wf-zone--ref {
+  box-shadow:
+    var(--shadow-block);
+}
+/* Абзац над головною кнопкою — 12 px до кнопки */
+.wf-zone--primary p:has(+ footer .wf-primary--addr) { margin-bottom: var(--space-3); }
+/* Період над заголовком головної зони: короткі лінії з обох боків, 40 × 2 px, колір лінії */
+.wf-zone--primary h2 > small { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
+/* Лінії біля періоду — оптичний центр. Центр рядка Fixel на 250/1000 над базовою лінією.
+   Оптичний центр тексту (між висотою малих і великих літер) — на ~320/1000. Тому лінії йдуть вгору на 0,07 кегля */
+.wf-zone--primary h2 > small::before, .wf-zone--primary h2 > small::after {
+  content: "";
+  flex: none;
+  width: var(--icon-lg);
+  border-radius: var(--optical-2);
+  background: var(--color-line-strong);
+  height: var(--border-hair);
+  opacity: .25;
+  transform: translateY(calc(-1 * var(--optical-em-7)));
+}
+/* Абзац під заголовком головної зони трохи менший: 15 px замість 16 px */
+.wf-work .wf-zone--primary > p { font-size: var(--fs-md); }
+/* Вкладені радіуси. Головна картка (обгортка) — 24 px і відступ 24 px.
+   За правилом «внутрішній = зовнішній − відступ» біла зона має 0 px. Кут лишаємо м'яким: 12 px */
+.wf-mainbox > .wf-zone--primary {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: visible;
+  background: none;
+  border-radius: var(--radius-inner);
+  clip-path: inset(calc(var(--size-step) / -2 - var(--space-1)) 0 0 0 round 0 0 var(--space-3) var(--space-3));
+  isolation: isolate;
+}
+/* Головна зона без кроків (форма, порожній стан, помилка, успіх) — білий аркуш, як зона під кроками на month і в «Сплатити»:
+   угорі білий, унизу білий 40 % (2026-12-10, дизайнер) */
+.wf-mainbox > .wf-zone--primary:not(:has(> .wf-steps)) {
+  clip-path: none;
+  background: linear-gradient(180deg, var(--color-panel), var(--color-panel-fade));
+}
+@container wf-main (max-width: 640px) {
+  .wf-zone--primary > h2:has(> small) { font-size: var(--fs-2xl); }
+}

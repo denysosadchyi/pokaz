@@ -1,0 +1,130 @@
+/* Глобальна навігація · design-system/components/nav.css
+   .wf-nav у лівій панелі: пункти, бейдж суми, підпис. Міні-шкала доби і її скелет — у day.css.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* ── Сайдбар ── */
+.wf-sidebar { border-right: var(--border-hair) solid var(--color-line); }
+.wf-nav ul { gap: var(--space-1); }
+.wf-nav a { min-height: var(--control-h); padding: var(--space-2) var(--space-3); white-space: normal; line-height: var(--lh-tight); gap: var(--space-3); border-radius: var(--radius-md); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.wf-nav a:hover { background: var(--bg-hover); color: var(--color-text); }
+.wf-nav a:active { background: var(--bg-active); }
+.wf-nav a[aria-current="page"] { color: var(--color-text); font-weight: var(--weight-semibold); }
+.wf-nav a iconify-icon { font-size: var(--icon-sm); }
+.wf-nav a[aria-current="page"] .wf-nav__badge { background: var(--color-page); }
+.wf-nav__sub { font-size: var(--fs-xs); color: var(--color-text-muted); }
+/* Меню: поточний пункт — біле скло з бліком, іконка кольору лампи */
+.wf-nav a[aria-current="page"] { background: var(--color-glass-top); }
+.wf-nav a[aria-current="page"] iconify-icon { color: var(--color-current); }
+/* Ліва панель: плаває над фоном — біла картка з відступом і тінню */
+.wf-sidebar { border-radius: var(--radius-lg); }
+.wf-sidebar .wf-nav a[aria-current="page"] { box-shadow: none; }
+.wf-sidebar { border: 0; box-shadow: none; }
+.wf-nav a[aria-current="page"] { box-shadow: none; }
+.wf-sidebar .wf-nav a, .wf-sidebar .wf-nav a:hover, .wf-sidebar .wf-nav a:active, .wf-sidebar .wf-nav a[aria-current="page"] { background: none; }
+.wf-sidebar .wf-nav a:hover { color: var(--color-text); }
+/* Меню: поточний пункт — текст і іконка кольору лампи (4,6:1 на білому) */
+.wf-sidebar .wf-nav a[aria-current="page"], .wf-sidebar .wf-nav a[aria-current="page"] iconify-icon { color: var(--color-current); }
+/* Пункти меню: без проміжків між пунктами */
+.wf-sidebar .wf-nav ul { gap: 0; }
+.wf-sidebar .wf-nav a { min-height: 0; padding-block: var(--space-4); }
+.wf-sidebar .wf-nav li:last-child a { padding-bottom: 0; }
+/* Пункти меню: поля 16 px з боків. Підрядок — Fixel Text звичайної товщини */
+.wf-sidebar .wf-nav a { border-radius: 0; padding-inline: var(--space-4); }
+.wf-sidebar .wf-nav__sub {
+  font-size: var(--fs-2xs);
+  font-family: var(--font-text);
+  font-weight: var(--weight-regular);
+}
+/* Пункти меню — Fixel Text Medium, товщина 500 */
+.wf-sidebar .wf-nav a, .wf-sidebar .wf-nav__text { font-family: var(--font-text); font-weight: var(--weight-medium); }
+/* Тінь блоків прозоріша: кожен шар — половина попередньої непрозорості */
+.wf-sidebar {
+  box-shadow:
+    var(--shadow-block-deep);
+}
+.wf-sidebar {
+  box-shadow:
+    var(--shadow-block);
+}
+.wf-nav__badge { display: inline-flex; align-items: center; line-height: 1; padding: var(--optical-5) var(--space-3) var(--optical-6); }
+.wf-nav__badge {
+  border: 0;
+  background: var(--color-quiet);
+  color: var(--color-text);
+  font-size: var(--fs-xs);
+  padding-inline: var(--space-2);
+}
+.wf-nav__badge { padding-top: var(--optical-6); padding-bottom: var(--optical-5); }
+/* Оптичний центр — точне правило в одиницях em. Fixel не вмикає метрики Typo, тому браузер бере Win-метрики (750/250).
+   Тоді центр великих літер і цифр на 0,1 кегля вище центру рядка. Різниця відступів зверху і знизу — 0,2 кегля, текст іде вниз на 0,1 кегля */
+.wf-nav a .wf-nav__badge { line-height: 1; padding-top: calc(var(--optical-6) + var(--optical-em-10)); padding-bottom: calc(var(--optical-6) - var(--optical-em-10)); }
+/* «Графік відключень» — окремий віджет під меню. Між меню і віджетом — 16 px фону.
+   Панель не має розмиття: розмиття всієї панелі було б видно в проміжку */
+/* Ліва панель плаває над фоном: поля 16 px, без фону, рамки і тіні. Білі — лише блоки в ній */
+.wf-sidebar {
+  margin: var(--space-4) 0 var(--space-4) var(--space-4);
+  padding: var(--space-4);
+  gap: 0;
+  background: none;
+  border: 0;
+  position: sticky;
+  top: var(--space-4);
+  align-self: start;
+  z-index: 2;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.wf-sidebar .wf-nav {
+  margin: 0 calc(-1 * var(--space-4)) 0;
+  padding: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: none;
+}
+.wf-sidebar .wf-nav li { background: var(--color-panel); }
+.wf-sidebar .wf-nav li:nth-last-child(2) { border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding-bottom: var(--space-1); }
+.wf-sidebar .wf-nav li:last-child { margin-top: var(--space-4); border-top: 0; border-radius: var(--radius-lg); }
+.wf-sidebar .wf-nav li:last-child a { padding-block: var(--space-4); align-items: flex-start; }
+.wf-sidebar .wf-nav li {
+  box-shadow: var(--shadow-nav);
+}
+/* Графік на день у віджеті: 24 години в одну смугу. Години без світла — колір «вимкнено» */
+.wf-nav__text { min-width: 0; flex: 1; }
+/* Віджет графіка: без іконки, смуга доби на всю ширину картки.
+   Смуга суцільна: години зі світлом — світлі, без світла — темні. Лінія «зараз» з часом над нею */
+.wf-sidebar .wf-nav li:last-child a > iconify-icon { display: none; }
+/* Пункти лівого меню: без ліній між пунктами, висота посилання 44 px.
+   Над першим пунктом 8 px, під останнім («Історія») 4 px */
+.wf-sidebar .wf-nav li + li { border-top: 0; }
+.wf-sidebar .wf-nav li:not(:last-child) {
+  box-shadow: var(--shadow-nav-item);
+  position: relative;
+  isolation: isolate;
+}
+.wf-sidebar .wf-nav li:first-child { padding-top: var(--space-2); }
+.wf-sidebar .wf-nav li:not(:last-child) > a {
+  height: var(--size-touch); min-height: 0; padding-block: 0; align-items: center; position: relative; isolation: isolate;
+}
+/* Ховер пункту меню — плашка на посиланні: 4 px зверху і знизу, 8 px з боків, висота 36 px.
+   Радіус 16 px = радіус картки 24 px − відступ 8 px */
+.wf-sidebar .wf-nav li:not(:last-child) > a::before {
+  content: ""; position: absolute; inset: var(--space-1) var(--space-2); z-index: -1; border-radius: var(--radius-md); pointer-events: none;
+  background: var(--bg-hover-panel); opacity: 0; transition: opacity var(--time-fast) ease;
+}
+.wf-sidebar .wf-nav li:not(:last-child) > a:hover::before { opacity: 1; }
+.wf-sidebar .wf-nav li:not(:last-child) > a:active::before { opacity: 1; background: var(--bg-active-panel); }
+/* Віджет «Графік відключень»: наведення і натиск — на всю картку */
+.wf-sidebar .wf-nav li:last-child > a { border-radius: var(--radius-lg); }
+.wf-sidebar .wf-nav li:last-child > a:hover { background: var(--bg-hover-panel); }
+.wf-sidebar .wf-nav li:last-child > a:active { background: var(--bg-active-panel); }
+/* Фокус пункту — рамка всередині: зовні її закрив би сусідній пункт */
+.wf-sidebar .wf-nav a:focus-visible { outline-offset: calc(-1 * var(--focus-ring)); border-radius: var(--radius-md); }
+.wf-sidebar .wf-nav li:last-child > a:focus-visible { border-radius: var(--radius-lg); }
+@media (prefers-reduced-motion: reduce) {
+  .wf-sidebar .wf-nav li:not(:last-child) > a::before { transition: none; }
+}
+/* ── Телефон (до 640 px): рамка в одну колонку — _frame.css. Тут — розмір і перенос у стилі ──
+   Кроки місяця — 2×2. Термін і сума — 32 px, без переносу всередині числа. Кнопки оплати — одна під одною. */
+@media (max-width: 640px) {
+  .wf-sidebar { position: static; margin: var(--space-4) var(--space-4) 0; }
+}

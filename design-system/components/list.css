@@ -1,0 +1,8 @@
+/* Список · design-system/components/list.css
+   .wf-list.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css.
+   Список довідки екрана показників має вигляд _frame.css: :where() виключає його без зміни специфічності. */
+
+:where(html:not(:has([aria-labelledby="reading-meter"]))) .wf-context .wf-list { gap: var(--space-2); padding-left: var(--space-5); font-size: var(--fs-md); }
+:where(html:not(:has([aria-labelledby="reading-meter"]))) .wf-context .wf-list li { display: list-item; }
+:where(html:not(:has([aria-labelledby="reading-meter"]))) .wf-context .wf-list li::marker { color: var(--color-brand); }

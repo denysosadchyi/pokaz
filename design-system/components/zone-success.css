@@ -1,0 +1,7 @@
+/* Зона успіху · design-system/components/zone-success.css
+   головна зона з role="status".
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Успіх: галочка в заголовку — тихий зелений; статус «підключено» — зелена пілюля */
+.wf-zone--primary[role="status"] > h2 { display: flex; align-items: center; gap: var(--space-2); }
+.wf-zone--primary[role="status"] > h2 > iconify-icon { color: var(--color-success-text); }

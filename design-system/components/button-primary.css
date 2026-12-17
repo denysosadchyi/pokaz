@@ -1,0 +1,67 @@
+/* Головна кнопка · design-system/components/button-primary.css
+   .wf-button.wf-primary, варіант з адресою .wf-primary--addr.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Головна кнопка: лампа з переходом, блік і тепле світіння */
+.wf-main button.wf-primary, .wf-button.wf-primary {
+  background: linear-gradient(180deg, var(--color-action-hover), var(--color-action));
+}
+.wf-button.wf-primary:hover { background: var(--color-action-hover); }
+.wf-primary__label {
+  font-size: var(--fs-xl);
+  letter-spacing: var(--tracking-action);
+  font-family: var(--font-display-strong);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+}
+.wf-primary__addr { font-size: var(--fs-xs); font-weight: var(--weight-regular); opacity: .8; line-height: 1; }
+/* Головна кнопка «Подати показники»: вища (88 px) і не на всю ширину — за шириною тексту, по центру */
+.wf-primary--addr {
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-3);
+  line-height: 1.15;
+  gap: var(--space-1);
+  min-height: var(--size-action-addr);
+  width: auto;
+  align-self: center;
+  padding-inline: var(--control-h-lg);
+}
+/* Назва на головній кнопці — біла (рішення дизайнера) */
+.wf-primary--addr .wf-primary__label { color: var(--color-on-action); }
+/* Адреса на головній кнопці теж біла */
+.wf-primary--addr .wf-primary__addr { color: var(--color-on-action); opacity: .9; }
+/* Тінь тексту на головній кнопці */
+.wf-primary--addr .wf-primary__label, .wf-primary--addr .wf-primary__addr { text-shadow: var(--text-shadow-action); }
+/* Головні кнопки: верхній шар — жовтий #FFD666, 50 % угорі і прозорий унизу. Без межі, тепла тінь.
+   Текст і іконка на всіх головних кнопках білі, з тінню (рішення дизайнера, дефект 12).
+   Кнопка з адресою: на всю ширину зони, висота 88 px, діагональний градієнт відтінків лампи */
+.wf-main button.wf-primary, .wf-button.wf-primary {
+  color: var(--color-on-action);
+  text-shadow: var(--text-shadow-action);
+  background-image: linear-gradient(180deg, var(--color-action-lamp), var(--color-action-lamp-fade)), linear-gradient(180deg, var(--color-action-hover), var(--color-action));
+  border: 0;
+  outline-offset: var(--focus-ring);
+  box-shadow: var(--shadow-action);
+}
+/* Звичайна головна кнопка: той самий жовтий шар поверх градієнта лампи. Раніше шар закривав градієнт, і кнопка була блідою */
+.wf-main button.wf-primary:hover, .wf-button.wf-primary:hover {
+  background-image: linear-gradient(180deg, var(--color-action-lamp), var(--color-action-lamp-fade)), linear-gradient(180deg, var(--color-action-hover), var(--color-action-hover));
+}
+/* Натиск: лампа темніша */
+.wf-main button.wf-primary:active, .wf-button.wf-primary:active {
+  background-image: linear-gradient(180deg, var(--color-action-lamp), var(--color-action-lamp-fade)), linear-gradient(180deg, var(--color-action), var(--color-action-active));
+}
+.wf-zone--primary > footer > .wf-button.wf-primary--addr {
+  text-align: center;
+  width: 100%;
+  padding-inline: var(--space-6);
+  min-height: var(--size-action-addr);
+  background: linear-gradient(180deg, var(--color-action-lamp), var(--color-action-lamp-fade)), linear-gradient(135deg, var(--color-action-from) 0%, var(--color-action) 50%, var(--color-action-to) 100%);
+}
+.wf-zone--primary > footer > .wf-button.wf-primary--addr:hover {
+  background: linear-gradient(180deg, var(--color-action-lamp), var(--color-action-lamp-fade)), linear-gradient(135deg, var(--color-action-hover-from) 0%, var(--color-action-hover) 50%, var(--color-action-hover-to) 100%);
+}
+.wf-zone--primary > footer > .wf-button.wf-primary--addr:active {
+  background: linear-gradient(180deg, var(--color-action-lamp), var(--color-action-lamp-fade)), linear-gradient(135deg, var(--color-action) 0%, var(--color-action-active) 100%);
+}

@@ -3,24 +3,24 @@
   Екран: Додати рахунок · add-account-success.html. Стан «успіх»: рахунок підключено.
   Група «Рахунки» (sitemap.md, «Екрани»). У flow M: «Подати показники» (порожній) → [Додати рахунок] → «Рахунок підключено?».
   Кроки і тексти — flows.md, R7 (перший рахунок Наталі — найпростіший шлях R7: свій рахунок, підтвердження з платіжки).
-  Компонування — _conventions.md: шапка, сайдбар, голова сторінки, .wf-layout (блок під блоком).
+  Компонування (2026-12-10, дизайнер): одна зона по центру, як bill-success — ілюстрація ill-success-account.png,
+    «Рахунок підключено», адреса, рядок рахунку й договору, рядок лічильника, одна кнопка «Подати показники».
+    Фото, період, підзаголовок і колонку «Де знайти номер рахунку» прибрано.
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Додати рахунок · успіх · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-account.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -64,51 +64,21 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Додати рахунок</h1>
-            <p>Особовий рахунок на світло</p>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-            </div>
           </div>
-          <section class="wf-zone wf-zone--primary" aria-labelledby="add-form" role="status">
-            <h2 id="add-form"><iconify-icon icon="tabler:circle-check" aria-hidden="true"></iconify-icon> Рахунок: <span class="wf-status wf-status--ok">підключено</span></h2>
-            <div class="wf-media">
-              <figure class="cx-photo"><img src="../concept/img/us-window-warm.jpg" alt="" width="1200" height="2134"></figure>
-              <div>
-                <p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
-                <dl class="wf-dl">
-                  <dt><iconify-icon icon="tabler:file-text" aria-hidden="true"></iconify-icon> Рахунок</dt><dd>№ 2600 418 375</dd>
-                  <dt><iconify-icon icon="tabler:map-pin" aria-hidden="true"></iconify-icon> Місто</dt><dd>Київ</dd>
-                  <dt><iconify-icon icon="tabler:user" aria-hidden="true"></iconify-icon> Договір</dt><dd>Наталя Коваль</dd>
-                  <dt><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon> Лічильник</dt><dd>№ 0172 5543 · двозонний</dd>
-                </dl>
-              </div>
-            </div>
+          <section class="wf-zone wf-zone--primary wf-zone--state" aria-labelledby="add-form" role="status">
+            <figure class="cx-ill"><img src="../concept/img/ill-success-account.png" alt="" width="600" height="600"></figure>
+            <h2 id="add-form">Рахунок підключено</h2>
+            <p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p>
+            <p class="wf-muted">Київ · рахунок № 2600 418 375 · договір на Наталю Коваль</p>
+            <p class="wf-muted">Лічильник № 0172 5543 · двозонний</p>
             <footer>
-              <a class="wf-button wf-primary" href="month.html"><iconify-icon icon="tabler:calendar-check" aria-hidden="true"></iconify-icon>Подати показники</a>
-              <a class="wf-button" href="reading.html"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Подати показники</a>
+              <a class="wf-button wf-primary" href="reading.html"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Подати показники</a>
             </footer>
           </section>
           </div>
 
         </div>
 
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Зона 2. Де знайти дані. Jobs: R7 («номер рахунку або адреса є під рукою?»). Дії немає. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="where">
-            <h2 id="where"><iconify-icon icon="tabler:file-text" aria-hidden="true"></iconify-icon>Де знайти номер рахунку</h2>
-            <div class="wf-media">
-              <!-- Схема платіжки: номер рахунку — угорі праворуч. Малюнок на CSS, без тексту -->
-              <div class="cx-bill" aria-hidden="true"><span class="cx-bill__logo"></span><span class="cx-bill__num"></span><i></i><i></i><i></i><i></i><span class="cx-bill__sum"></span></div>
-              <ul class="wf-list">
-                <li>У платіжці, угорі праворуч.</li>
-                <li>У договорі, на першій сторінці.</li>
-                <li>Суму платежу — у виписці банку.</li>
-              </ul>
-            </div>
-          </section>
-
-        </aside>
       </div>
     </main>
   </div>

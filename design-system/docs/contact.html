@@ -1,0 +1,138 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Рядок контакт-центру» · design-system/docs/contact.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рядок контакт-центру · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Рядок контакт-центру</h1>
+<p class="lead">Тихий рядок наприкінці зони помилки: номер, години і ціна дзвінка.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>p.wf-muted</code>. Стиль: <a href="../components/contact.css"><code>components/contact.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-muted"><b>Рядок</b> Тихий текст після рядка дій.</li>
+<li data-part="a"><b>Номер</b> Посилання <code>tel:</code>. На телефоні одразу дзвонить.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Варіант один. Текст однаковий на трьох сторінках. Власних правил CSS немає.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption><code>month-error</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>bill-error</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>bill-declined</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Стани має посилання в рядку. Вимкненого стану немає: телефон працює завжди.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a data-force="hover" href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a data-force="active" href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="alert"><p class="wf-muted">Не вийшло? Контакт-центр: <a data-force="focus" href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Рядок стоїть там, де «Повторити» може не допомогти: не завантажено суму або не пройшов платіж. Він каже все до дзвінка: номер, години, «безкоштовно».</p>
+<p>Рядок тихий. Спершу людина пробує сама, дзвінок — запасний шлях.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Рядок після кнопок, коли є помилка.</figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-144" class="wf-zone wf-zone--primary wf-zone--state" data-bare="" role="alert">
+<figure class="cx-ill"><img alt="" height="600" src="../../concept/img/ill-error-pay.png" width="600"/></figure>
+<h2 id="pay-144">Платіж не пройшов</h2>
+<p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">до сплати</span></p>
+<p><strong>Гроші не списано.</strong> Банк відхилив платіж через Google Pay.</p>
+<footer>
+<a class="wf-button wf-primary" href="#"><iconify-icon aria-hidden="true" icon="tabler:refresh"></iconify-icon>Повторити</a>
+<a class="wf-button" href="#"><iconify-icon aria-hidden="true" icon="tabler:credit-card"></iconify-icon>Інша картка</a>
+</footer>
+<p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Номер стоїть на здоровому екрані й відволікає від дії. Заберіть рядок: досить компонента <a href="actions.html">«Рядок дій»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><h2>Залишилося 3 дні</h2><p>Подайте показники до 5 листопада включно.</p><footer><a class="wf-button wf-primary wf-primary--addr" href="#"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a></footer><p class="wf-muted">Не вийшло? Контакт-центр: <a href="#">0 800 000 000</a>, щодня 8:00–20:00, безкоштовно.</p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Рядок контакт-центру</th><td>Один рядок — запасний шлях.</td></tr>
+<tr><th scope="row"><a href="zone-alert.html">Зона помилки</a></th><td>Уся розмова про помилку: факт, дані, дія.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="loading.html">Рядок завантаження</a> · Наступний: <a href="skeleton.html">Скелет</a></p>
+</div>
+</body>
+</html>

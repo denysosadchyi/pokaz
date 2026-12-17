@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  Вітрина кіта · Фундамент · «Типографіка» · design-system/docs/type.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Типографіка · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Типографіка</h1>
+<p class="lead">Головне на екрані — число: сума, показники, час. Типографіка робить його великим і рівним.</p>
+<p>Рівень: <a href="index.html#fundament">фундамент</a>. Джерело значень: <a href="../tokens.css"><code>tokens.css</code></a>. Числа й кольори на цій сторінці приходять звідти.</p>
+<section aria-labelledby="shryfty">
+<h2 id="shryfty">Шрифти</h2>
+<p>Продукт має один рід шрифту — Fixel. Він має кирилицю і рівні цифри.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--font-display</code></th><td><span class="smp smp--font" style="--v: var(--font-display)" aria-hidden="true">Показники 1 185,84 ₴</span></td><td data-token="--font-display"></td><td>Суми, час, заголовок екрана і термін подачі.</td></tr>
+<tr><th scope="row"><code>--font-display-strong</code></th><td><span class="smp smp--font" style="--v: var(--font-display-strong)" aria-hidden="true">Показники 1 185,84 ₴</span></td><td data-token="--font-display-strong"></td><td>Назва дії на головній кнопці з адресою.</td></tr>
+<tr><th scope="row"><code>--font-text</code></th><td><span class="smp smp--font" style="--v: var(--font-text)" aria-hidden="true">Показники 1 185,84 ₴</span></td><td data-token="--font-text"></td><td>Увесь інший текст екрана.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="vaha">
+<h2 id="vaha">Вага</h2>
+<p>Компонент бере токен ваги, а не число.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--weight-regular</code></th><td><span class="smp smp--weight" style="--v: var(--weight-regular)" aria-hidden="true">Показники 1 185,84 ₴</span></td><td data-token="--weight-regular"></td><td>Основний текст.</td></tr>
+<tr><th scope="row"><code>--weight-medium</code></th><td><span class="smp smp--weight" style="--v: var(--weight-medium)" aria-hidden="true">Показники 1 185,84 ₴</span></td><td data-token="--weight-medium"></td><td>Виділений текст.</td></tr>
+<tr><th scope="row"><code>--weight-semibold</code></th><td><span class="smp smp--weight" style="--v: var(--weight-semibold)" aria-hidden="true">Показники 1 185,84 ₴</span></td><td data-token="--weight-semibold"></td><td>Кнопки, заголовки і суми. На екрані цю вагу малює файл Medium. Справжній SemiBold має лише назва на кнопці з адресою.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="shkala">
+<h2 id="shkala">Шкала розмірів</h2>
+<p>Основний текст має 16 px. Число більше за свій підпис щонайменше на один крок шкали.</p>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Вигляд</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--fs-2xs</code></th><td><span class="smp smp--size" style="--v: var(--fs-2xs)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-2xs"></td><td>Підпис години на шкалі, номер рахунку.</td></tr>
+<tr><th scope="row"><code>--fs-xs</code></th><td><span class="smp smp--size" style="--v: var(--fs-xs)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-xs"></td><td>Підпис, статус, примітка під полем.</td></tr>
+<tr><th scope="row"><code>--fs-sm</code></th><td><span class="smp smp--size" style="--v: var(--fs-sm)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-sm"></td><td>Меню і назви плиток.</td></tr>
+<tr><th scope="row"><code>--fs-md</code></th><td><span class="smp smp--size" style="--v: var(--fs-md)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-md"></td><td>Основний текст.</td></tr>
+<tr><th scope="row"><code>--fs-lg</code></th><td><span class="smp smp--size" style="--v: var(--fs-lg)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-lg"></td><td>Заголовок зони.</td></tr>
+<tr><th scope="row"><code>--fs-xl</code></th><td><span class="smp smp--size" style="--v: var(--fs-xl)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-xl"></td><td>Заголовок екрана і число в плитці.</td></tr>
+<tr><th scope="row"><code>--fs-2xl</code></th><td><span class="smp smp--size" style="--v: var(--fs-2xl)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-2xl"></td><td>Велике число зони і заголовок порожнього екрана.</td></tr>
+<tr><th scope="row"><code>--fs-display</code></th><td><span class="smp smp--size" style="--v: var(--fs-display)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-display"></td><td>Термін у головній зоні.</td></tr>
+<tr><th scope="row"><code>--fs-3xl</code></th><td><span class="smp smp--size" style="--v: var(--fs-3xl)" aria-hidden="true">1 185,84 ₴</span></td><td data-token="--fs-3xl"></td><td>Сума до сплати.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="riadok">
+<h2 id="riadok">Рядок і відстань між літерами</h2>
+<table class="tok">
+<thead><tr><th scope="col">Токен</th><th scope="col">Значення</th><th scope="col">Де стоїть</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>--lh-tight</code></th><td data-token="--lh-tight"></td><td>Висота рядка великих чисел і заголовків.</td></tr>
+<tr><th scope="row"><code>--lh-text</code></th><td data-token="--lh-text"></td><td>Висота рядка основного тексту.</td></tr>
+<tr><th scope="row"><code>--tracking-display</code></th><td data-token="--tracking-display"></td><td>Великі числа: літери стоять щільніше.</td></tr>
+<tr><th scope="row"><code>--tracking-action</code></th><td data-token="--tracking-action"></td><td>Назва на головній кнопці.</td></tr>
+<tr><th scope="row"><code>--fs-unit</code></th><td data-token="--fs-unit"></td><td>Одиниця біля числа: половина його розміру.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="pravyla-tekstu">
+<h2 id="pravyla-tekstu">Правила</h2>
+<ul>
+<li>Суми, показники й години мають цифри однакової ширини. Колонки чисел не рухаються.</li>
+<li>Одиниця <code>.wf-unit</code> менша за число і має тихий колір: «1 185,84 ₴», «кВт·год».</li>
+<li>Одне головне число має <a href="hero.html">«Велике число»</a>. Другого такого числа на екрані немає.</li>
+<li>Розмір береться лише зі шкали.</li>
+</ul>
+</section>
+<p class="pager">Попередній: <a href="color.html">Колір</a> · Наступний: <a href="spacing.html">Відступи і розміри</a></p>
+</div>
+</body>
+</html>

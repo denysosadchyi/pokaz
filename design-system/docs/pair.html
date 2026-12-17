@@ -1,0 +1,247 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Пара полів» · design-system/docs/pair.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пара полів · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Пара полів</h1>
+<p class="lead">Сітка на два поля. У вузькій колонці поля стають одне під одним.</p>
+<p>Рівень: <a href="index.html#molekuly">молекула</a>. Код: <code>.wf-pair</code>. Стиль: <a href="../components/pair.css"><code>components/pair.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-182">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-182" autocomplete="off" id="acc-number-182" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-182">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-182">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-182" autocomplete="off" id="acc-proof-182" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-182">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div></fieldset></div></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-pair"><b>Сітка</b> Задає проміжок і перенос.</li>
+<li data-part=".wf-field:nth-child(1)"><b>Перше поле</b> Компонент <a href="field.html">«Поле»</a>.</li>
+<li data-part=".wf-field:nth-child(2)"><b>Друге поле</b> Тієї самої ширини.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмір один. Розташування залежить від ширини колонки, а не від модифікатора.</p>
+<div class="exs">
+<figure class="ex ex--wide">
+<figcaption>Номер і сума платежу · <code>add-account</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair">
+<div class="wf-field">
+<label for="acc-number-183">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-183" autocomplete="off" id="acc-number-183" inputmode="numeric" name="number"/>
+<small class="wf-muted" id="acc-number-hint-183">10 цифр</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-183">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-183" autocomplete="off" id="acc-proof-183" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-183">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Помилка в одному полі · <code>add-account-error</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset data-bare="one"><div class="wf-pair">
+<div aria-invalid="true" class="wf-field">
+<label for="acc-number-184">Номер особового рахунку</label>
+<input aria-describedby="acc-number-hint-184" autocomplete="off" id="acc-number-184" inputmode="numeric" name="number" value="2600 418 357"/>
+<small id="acc-number-hint-184">Звірте номер з платіжкою: 10 цифр, угорі праворуч</small>
+</div>
+<div class="wf-field">
+<label for="acc-proof-184">Сума останнього платежу, ₴</label>
+<input aria-describedby="acc-proof-hint-184" autocomplete="off" id="acc-proof-184" inputmode="decimal" name="proof"/>
+<small class="wf-muted" id="acc-proof-hint-184">Так ми перевіримо, що рахунок ваш</small>
+</div>
+</div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>«День» і «Ніч» · <code>reading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-185">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-185" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-185" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-185"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-185">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-185" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-185" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-185"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Скелети · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair">
+<div class="wf-field cx-mfield">
+<span>День, кВт·год</span>
+<span aria-hidden="true" class="wf-skeleton wf-skeleton--lg"></span>
+<small class="wf-muted" id="reading-day-prev-186"><span>Попередні: <span class="cx-num">12 480</span></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<span>Ніч, кВт·год</span>
+<span aria-hidden="true" class="wf-skeleton wf-skeleton--lg"></span>
+<small class="wf-muted" id="reading-night-prev-186"><span>Попередні: <span class="cx-num">5 236</span></span></small>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Пара ставить два поля поруч.</p>
+<p>Кожне поле має свої стани. Нижче видно, що сусіднє поле не змінюється. Усі стани поля — <a href="field.html">«Поле»</a>.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-187">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-187" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-187" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-187"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-187">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-187" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-187" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-187"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення на перше поле · <code>:hover</code></figcaption>
+<div inert class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-188">День</label>
+<div class="cx-mfield__box" data-force="hover"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-188" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-188" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-188"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-188">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-188" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-188" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-188"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус у першому полі · <code>:focus-within</code></figcaption>
+<div inert class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-189">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-189" autocomplete="off" data-avg="230" data-digits="6" data-force="focus" data-prev="12480" enterkeyhint="next" id="reading-day-189" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-189"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-189">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-189" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-189" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-189"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено обидва · <code>disabled</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-190">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-190" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" disabled="" enterkeyhint="next" id="reading-day-190" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-190"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-190">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-190" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" disabled="" enterkeyhint="next" id="reading-night-190" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-190"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Пара каже, що два значення належать разом. «День» і «Ніч» людина читає з одного лічильника. Номер рахунку і суму — з однієї платіжки.</p>
+<p>Кожне поле зберігає свій підпис, підказку і помилку. Помилка в одному полі не фарбує друге.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Два поля з одного джерела.</figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair">
+<div class="wf-field cx-mfield">
+<label for="reading-day-191">День</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:sun"></iconify-icon><input aria-describedby="reading-day-prev-191" autocomplete="off" data-avg="230" data-digits="6" data-prev="12480" enterkeyhint="next" id="reading-day-191" inputmode="numeric" name="day" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-day-prev-191"><span>Попередні: <span class="cx-num">12 480</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+<div class="wf-field cx-mfield">
+<label for="reading-night-191">Ніч</label>
+<div class="cx-mfield__box"><iconify-icon aria-hidden="true" class="cx-mfield__icon" icon="tabler:moon"></iconify-icon><input aria-describedby="reading-night-prev-191" autocomplete="off" data-avg="110" data-digits="6" data-prev="5236" enterkeyhint="next" id="reading-night-191" inputmode="numeric" name="night" spellcheck="false"/><span aria-hidden="true" class="cx-mfield__unit">кВт·год</span></div>
+<small class="wf-muted" id="reading-night-prev-191"><span>Попередні: <span class="cx-num">5 236</span></span><span aria-live="polite" class="cx-mfield__delta"></span></small>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> У парі стоїть одне поле, і половина рядка порожня. Візьміть компонент <a href="field.html">«Поле»</a> без пари.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div class="wf-pair"><div class="wf-field"><label>Сума платежу, ₴<input value="1 185,84"/></label></div></div></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Пара полів</th><td>Розкладка: два поля поруч. Назви групи немає.</td></tr>
+<tr><th scope="row"><a href="fieldset.html">Група полів</a></th><td>Зміст: група має назву, і зчитувач з екрана її читає. Усередині може стояти пара.</td></tr>
+<tr><th scope="row"><a href="field.html">Поле</a></th><td>Поле одне.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="field.html">Поле</a> · Наступний: <a href="fieldset.html">Група полів</a></p>
+</div>
+</body>
+</html>

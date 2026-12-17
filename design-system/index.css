@@ -1,0 +1,36 @@
+/* Дизайн-система «Показ» · design-system/index.css
+   Підключає токени, основу, компоненти і «Разове». Кожен екран wireframes/*.html і вітрина підключають лише цей файл
+   (після wireframes/_frame.css). Шрифти Fixel — concept/fonts/fixel.css, як і раніше.
+   Порядок @import — порядок правил старого kit.css: від нього залежить каскад. Не сортуйте за абеткою.
+   Гейт — node tools/ds/check.mjs. */
+@import "tokens.css";
+@import "components/base.css";
+@import "components/header.css";
+@import "components/icon-button.css";
+@import "components/nav.css";
+@import "components/switcher.css";
+@import "components/page-head.css";
+@import "components/zone.css";
+@import "components/tile.css";
+@import "components/status.css";
+@import "components/zone-alert.css";
+@import "components/tile-button.css";
+@import "components/button.css";
+@import "components/actions.css";
+@import "components/hero.css";
+@import "components/skeleton.css";
+@import "components/badge.css";
+@import "components/day.css";
+@import "components/button-primary.css";
+@import "components/fieldset.css";
+@import "components/pair.css";
+@import "components/field.css";
+@import "components/media.css";
+@import "components/zone-success.css";
+@import "components/list.css";
+@import "components/dl.css";
+@import "components/zone-empty.css";
+@import "components/modal.css";
+@import "components/loading.css";
+@import "components/contact.css";
+@import "components/one-off.css";

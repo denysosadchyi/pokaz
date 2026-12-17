@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Скелет» · design-system/docs/skeleton.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Скелет · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Скелет</h1>
+<p class="lead">Сірий брусок на місці тексту, числа або кнопки. Розмір близький до майбутніх даних.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-skeleton</code>. Стиль: <a href="../components/skeleton.css"><code>components/skeleton.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="">
+<div aria-hidden="true" class="cx-skeletons" data-bare="">
+<span class="wf-skeleton wf-skeleton--lg cx-skeleton--sum"></span>
+<span class="wf-skeleton cx-skeleton--label"></span>
+<span class="wf-skeleton cx-skeleton--field"></span>
+</div>
+<footer aria-hidden="true" data-bare="one">
+<span class="wf-skeleton cx-skeleton--button"></span>
+</footer>
+</section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".cx-skeleton--sum"><b>Скелет суми</b> Висота великого числа.</li>
+<li data-part=".cx-skeleton--button"><b>Скелет кнопки</b> Тримає місце рядка дій.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Базовий скелет — рядок тексту. Модифікатори задають висоту, ширину або готовий розмір.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>База і <code>--lg</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><p data-bare="one"><span class="wf-skeleton"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--lg"></span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Ширини <code>--w40</code>, <code>--w45</code>, <code>--w50</code>, <code>--w60</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><p data-bare="one"><span class="wf-skeleton wf-skeleton--w40"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w45"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w50"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w60"></span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Ширини <code>--w70</code>, <code>--w80</code>, <code>--w85</code>, <code>--w90</code>, <code>--w100</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><p data-bare="one"><span class="wf-skeleton wf-skeleton--w70"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w80"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w85"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w90"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w100"></span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>--title</code>, <code>--sub</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><p data-bare="one"><span class="wf-skeleton wf-skeleton--title"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--sub"></span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>--action</code>, <code>--touch</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><p data-bare="one"><span class="wf-skeleton wf-skeleton--lg wf-skeleton--action wf-skeleton--touch"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--lg wf-skeleton--title wf-skeleton--touch"></span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>.cx-skeleton--sum</code>, <code>--label</code>, <code>--field</code>, <code>--button</code> · <code>bill-loading</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="">
+<div aria-hidden="true" class="cx-skeletons" data-bare="">
+<span class="wf-skeleton wf-skeleton--lg cx-skeleton--sum"></span>
+<span class="wf-skeleton cx-skeleton--label"></span>
+<span class="wf-skeleton cx-skeleton--field"></span>
+</div>
+<footer aria-hidden="true" data-bare="one">
+<span class="wf-skeleton cx-skeleton--button"></span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption><code>.cx-skeleton--sub</code>, <code>--value</code> · <code>bill-loading</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><section class="wf-zone" data-bare="one"><div aria-hidden="true" class="wf-stats" data-bare="">
+<span class="wf-stat" data-bare=""><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+<span class="wf-stat" data-bare=""><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+<span class="wf-stat" data-bare=""><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+<span class="wf-stat" data-bare=""><span class="wf-skeleton cx-skeleton--label"></span><span class="wf-skeleton wf-skeleton--lg cx-skeleton--value"></span></span>
+</div></section></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Смуга розшифровки · <code>bill-loading</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><section class="wf-zone" data-bare="one"><span aria-hidden="true" class="wf-skeleton wf-breakdown-bar"></span></section></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Головна зона · <code>month-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="">
+<ol aria-hidden="true" class="wf-steps" data-bare="">
+<li data-bare="one"><span class="wf-skeleton"></span></li>
+<li data-bare="one"><span class="wf-skeleton"></span></li>
+<li data-bare="one"><span class="wf-skeleton"></span></li>
+<li data-bare="one"><span class="wf-skeleton"></span></li>
+</ol>
+<span class="wf-skeleton wf-skeleton--lg wf-skeleton--w45"></span>
+<span class="wf-skeleton wf-skeleton--w70"></span>
+<span class="wf-skeleton wf-skeleton--w60"></span>
+<footer data-bare="one">
+<span class="wf-skeleton wf-skeleton--lg wf-skeleton--w100 wf-skeleton--touch"></span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Стрічка місяців · <code>history-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--hist" data-bare="">
+<span class="wf-skeleton wf-skeleton--w60"></span>
+<ol aria-hidden="true" class="wf-hist" data-bare="">
+<li class="wf-hist__month" data-bare="">
+<header data-bare="one"><span class="wf-skeleton wf-skeleton--title"></span></header>
+<div class="wf-hist__grid" data-bare="">
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+</div>
+</li>
+<li class="wf-hist__month" data-bare="">
+<header data-bare="one"><span class="wf-skeleton wf-skeleton--title"></span></header>
+<div class="wf-hist__grid" data-bare="">
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+<div class="wf-hist__tile" data-bare=""><span class="wf-skeleton wf-skeleton--w70"></span><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w50"></span></div>
+</div>
+</li>
+</ol>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Графік · <code>outages-loading</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one">
+<span class="wf-skeleton wf-skeleton--lg wf-skeleton--w40"></span>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Поля показників · <code>reading-loading</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><div data-bare="one"><fieldset class="cx-meter" data-bare="one"><div class="wf-cols wf-cols--even wf-cols--or cx-ways" data-bare="one"><div data-bare="one"><div class="wf-pair" data-bare="">
+<div class="wf-field cx-mfield" data-bare="one">
+<span aria-hidden="true" class="wf-skeleton wf-skeleton--lg"></span>
+</div>
+<div class="wf-field cx-mfield" data-bare="one">
+<span aria-hidden="true" class="wf-skeleton wf-skeleton--lg"></span>
+</div>
+</div></div></div></fieldset></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--wide">
+<figcaption>Поля форми · <code>add-account-loading</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-busy="true" class="wf-zone wf-zone--primary" data-bare="">
+<form data-bare="one" id="add-account-form-159">
+<fieldset data-bare="one">
+<div class="wf-pair" data-bare="">
+<div class="wf-field" data-bare="one">
+<span aria-hidden="true" class="wf-skeleton cx-skeleton--field"></span>
+</div>
+<div class="wf-field" data-bare="one">
+<span aria-hidden="true" class="wf-skeleton cx-skeleton--field"></span>
+</div>
+</div>
+</fieldset>
+</form>
+<footer data-bare="one">
+<span aria-hidden="true" class="wf-skeleton cx-skeleton--button"></span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Скелет сам є станом завантаження. Він не реагує на курсор і не отримує фокус.</p>
+<p>Кнопка, яка вже на екрані під час завантаження, має <code>disabled</code>. Приклад — <a href="button-primary.html">«Головна кнопка»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Скелет стоїть, коли ми знаємо форму майбутніх даних. Екран не стрибає, коли дані прийдуть. Заголовки й незмінний текст показуємо одразу.</p>
+<p>Скелет не має тексту, тому зчитувач з екрана його не читає. Про завантаження каже рядок з <code>role="status"</code>.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Скелети повторюють форму даних, рядок каже причину.</figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section aria-labelledby="pay-160" class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="">
+<h2 id="pay-160"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-muted" role="status">Завантажуємо суму…</p>
+<div aria-hidden="true" class="cx-skeletons" data-bare="">
+<span class="wf-skeleton wf-skeleton--lg cx-skeleton--sum"></span>
+<span class="wf-skeleton cx-skeleton--label"></span>
+<span class="wf-skeleton cx-skeleton--field"></span>
+</div>
+<footer aria-hidden="true" data-bare="one">
+<span class="wf-skeleton cx-skeleton--button"></span>
+</footer>
+</section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Бруски без рядка словами, і заголовок теж сховано. Додайте компонент <a href="loading.html">«Рядок завантаження»</a> і покажіть заголовок.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><p data-bare="one"><span class="wf-skeleton wf-skeleton--lg wf-skeleton--w40"></span></p><p data-bare="one"><span class="wf-skeleton"></span></p><p data-bare="one"><span class="wf-skeleton wf-skeleton--w80"></span></p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Скелет</th><td>Показує місце і розмір даних.</td></tr>
+<tr><th scope="row"><a href="loading.html">Рядок завантаження</a></th><td>Каже словами, на що чекаємо.</td></tr>
+<tr><th scope="row"><a href="zone-empty.html">Порожня зона</a></th><td>Дані прийшли, і їх немає.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="contact.html">Рядок контакт-центру</a> · Наступний: <a href="field.html">Поле</a></p>
+</div>
+</body>
+</html>

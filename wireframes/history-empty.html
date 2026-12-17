@@ -7,26 +7,24 @@
   Варіант: «записів ще немає: людина відкрила екран з меню до перших показників».
   У flow M цього стану немає: людина приходить на [Історія показників і платежів] після «прийнято».
   Звідки прийшли: пункт «Історія» в сайдбарі. Вихід: [Подати показники] (reading.html), вікно 1–5 листопада відкрите.
-  Компонування (_conventions.md, р. 9): голова сторінки — h1 і рядок контексту;
-    робоча колонка — зона 1 «Записи за місяцями»;
-    колонка контексту — зона 2 «Нарахування», зона 3 «Лічильник». Адресу показує перемикач.
+  Компонування (_conventions.md, р. 9): голова сторінки — лише h1; робоча колонка — зона 1 «Записи за місяцями».
+    Колонки контексту немає (2026-12-10, дизайнер): у порожньому стані зони «Нарахування» і «Лічильник» не мають даних для дії.
+    Зона 1 — порожній стан: ілюстрація, заголовок, текст і дія по центру.
 -->
 <html lang="uk" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Історія · порожній · вайрфрейм</title>
-  <link rel="stylesheet" href="../_nav/nav.css?v=202611260852">
-  <script src="../_nav/tree.js?v=202611260852"></script>
-  <script src="../_nav/nav.js?v=202611260852" defer></script>
+  <link rel="stylesheet" href="../_nav/nav.css?v=202612172100">
+  <script src="../_nav/tree.js?v=202612172100"></script>
+  <script src="../_nav/nav.js?v=202612172100" defer></script>
   <link rel="stylesheet" href="_frame.css">
-  <!-- Стиль «Вечірнє вікно» (урок 6): токени, шрифти з кирилицею, іконки. Тема одна — світла -->
+  <!-- Стиль «Вечірнє вікно»: дизайн-система design-system/index.css (токени + компоненти), шрифти з кирилицею, іконки Tabler. Тема одна — світла -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../concept/fonts/fixel.css">
-  <link rel="stylesheet" href="../concept/tokens.css">
-  <link rel="stylesheet" href="_concept.css?v=3">
-  <link rel="stylesheet" href="_concept-history.css">
+  <link rel="stylesheet" href="../design-system/index.css">
   <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -70,41 +68,19 @@
           <div class="wf-mainbox">
           <div class="wf-page-head">
             <h1>Історія показників і платежів</h1>
-            <p>Нові показники і платежі — вгорі</p>
-            <div class="wf-page-info">
-              <span class="wf-period">Листопад 2026<small>вікно подачі 1–5 листопада</small></span>
-            </div>
           </div>
-          <section class="wf-zone wf-zone--primary wf-zone--hist" aria-labelledby="hist-records">
+          <section class="wf-zone wf-zone--primary wf-zone--empty wf-zone--hist" aria-labelledby="hist-records">
+            <figure class="cx-ill"><img src="../concept/img/ill-empty-history.png" alt="" width="600" height="600"></figure>
             <h2 id="hist-records">Показників і платежів ще немає</h2>
-            <figure class="cx-photo"><img src="../concept/img/us-meter.jpg" alt="" width="1200" height="675"></figure>
             <p>Коли подасте показники, вони з’являться тут: цифри, дата і хто подав. Потім тут будуть і платежі.</p>
             <footer>
-              <a class="wf-button wf-primary" href="reading.html"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Подати показники</a>
+              <a class="wf-button wf-primary wf-primary--addr" href="reading.html"><span class="wf-primary__label">Подати показники</span><small class="wf-primary__addr">вул. Липова, 14, кв. 27</small></a>
               <span class="wf-muted">до 5 листопада включно</span>
             </footer>
           </section>
           </div>
 
         </div>
-
-        <aside class="wf-context" aria-label="Довідка">
-
-          <!-- Зона 2. Нарахування. Даних немає: пояснюємо, коли вони з'являться. Дії немає. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="hist-charge">
-            <h2 id="hist-charge"><iconify-icon icon="tabler:receipt" aria-hidden="true"></iconify-icon>Нарахування</h2>
-            <p class="wf-muted">Нарахуємо, коли подасте перші показники.</p>
-          </section>
-
-          <!-- Зона 3. Лічильник. Jobs: R4 (до якого лічильника належать записи). Адресу показує перемикач, тут її немає. -->
-          <section class="wf-zone wf-zone--ref" aria-labelledby="hist-meter">
-            <h2 id="hist-meter"><iconify-icon icon="tabler:gauge" aria-hidden="true"></iconify-icon>Лічильник</h2>
-            <dl class="wf-dl">
-              <dt>Номер</dt><dd>0172 5543</dd>
-              <dt>Тип</dt><dd>двозонний: день і ніч</dd>
-            </dl>
-          </section>
-        </aside>
       </div>
     </main>
   </div>

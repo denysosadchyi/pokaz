@@ -8,6 +8,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/ste/check.py\" --hook-file",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/ds/check.mjs\" --hook",
+            "timeout": 30
           }
         ]
       }

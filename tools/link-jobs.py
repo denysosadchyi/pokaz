@@ -5,7 +5,8 @@
 заголовки h1–h6 і саме визначення job. Ідемпотентний: запускати після правок."""
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "personas.html", "ia.html", "research/research.html"]
+PAGES = ["index.html", "personas.html", "ia.html", "research/research.html"] + sorted(
+    str(p.relative_to(ROOT)) for p in (ROOT / "design-system/docs").glob("*.html"))
 CODE = re.compile(r'(?<![\w·-])(M|R[1-8]|E[1-4])(?![\w-])')
 SKIP = {"a", "svg", "script", "style", "code", "h1", "h2", "h3", "h4", "h5", "h6", "title", "head", "textarea"}
 TAG = re.compile(r'<(/?)([a-zA-Z][\w-]*)([^>]*)>', re.S)
@@ -42,7 +43,7 @@ for page in PAGES:
     p = ROOT / page; s = p.read_text()
     if page == "personas.html": s = add_ids(s)
     # старі посилання на jtbd.md на GitHub → на визначення в personas.html
-    target = "personas.html" if "/" not in page else "../personas.html"
+    target = "../" * page.count("/") + "personas.html"
     if page == "personas.html": target = ""
     s = re.sub(r'https://github\.com/denysosadchyi/pokaz/blob/main/jtbd\.md#(main-job|([re]\d)-[^"]*)',
                lambda m: f'{target}#job-{"m" if m.group(1)=="main-job" else m.group(2)}', s)

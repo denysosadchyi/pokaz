@@ -4,7 +4,7 @@
    Класи каркаса мають префікс wf-, щоб не перетинатися з навігатором репо (repo-nav). */
 
 :root {
-  --wf-device-w: 1280px;   /* головна ширина: десктоп, бриф р. 9. Другу ширину додамо в уроці 10 */
+  --wf-device-w: 1280px;   /* головна ширина: десктоп, бриф, «Принципи UX» */
   --wf-sidebar-w: 264px;
   --wf-gap: 20px;
   --wf-radius: 4px;
@@ -40,7 +40,7 @@ body {
   background: var(--wf-surface);
   border: 1px solid var(--wf-line-strong);
   display: grid;
-  grid-template-columns: var(--wf-sidebar-w) 1fr;
+  grid-template-columns: var(--wf-sidebar-w) minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   grid-template-areas: "chrome chrome" "header header" "sidebar main";
 }
@@ -96,7 +96,6 @@ body {
   border: 1px solid var(--wf-line-strong); border-radius: var(--wf-radius);
   background: var(--wf-surface); color: inherit; font: inherit;
 }
-.wf-switcher[disabled] { color: var(--wf-muted); border-style: dashed; }
 .wf-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .wf-nav a {
   display: flex; align-items: center; gap: 10px;
@@ -242,12 +241,9 @@ body {
 /* Малий плейсхолдер графіки: порожні стани зон */
 .wf-ph--sm { width: 144px; min-height: 0; aspect-ratio: 1 / 1; margin-bottom: 16px; font-size: 11px; line-height: 1.35; }
 
-/* Дві рівні колонки: фото і ручний ввід — рівноправні шляхи (бриф, р. 2) */
+/* Дві рівні колонки: фото і ручний ввід — рівноправні шляхи (бриф, рішення 2) */
 .wf-cols--even { grid-template-columns: 1fr 1fr; }
 .wf-row--top { align-items: start; }
-
-/* Вимкнена дія: видно, що вона зараз недоступна */
-.wf-main button[disabled] { opacity: .45; cursor: not-allowed; }
 
 /* Таблиця: підпис зліва, відступ від кнопок зони */
 .wf-main caption { text-align: left; padding-bottom: 8px; }
@@ -445,8 +441,39 @@ body {
 .wf-tile--prev { grid-area: prev; }
 .wf-tile--day { grid-area: day; }
 .wf-tile--night { grid-area: night; }
-@media (max-width: 640px) {
+/* Вузьке вікно (до 1200 px): рамка в одну колонку. Сайдбар (рахунок, меню, графік) — над вмістом.
+   Навігатор сайту займає 280 px, тому дві колонки рамки тут не вміщаються */
+@media (max-width: 1200px) {
+  .device { grid-template-columns: minmax(0, 1fr); grid-template-areas: "chrome" "header" "sidebar" "main"; }
+  .device .wf-sidebar { position: static; margin: var(--space-4) var(--space-4) 0; }
+}
+/* Телефон: навігатор стоїть над рамкою, тому бічний відступ не потрібен */
+@media (max-width: 480px) {
+  body { padding: 0; }
+}
+/* Малий телефон: у шапці — знак, фото і «Налаштування». Ім'я і роль лишаються для екранного диктора */
+@media (max-width: 380px) {
+  .device .wf-header { padding: 0 var(--space-4); }
+  .device .wf-user { position: relative; }
+  .device .wf-user__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Вузька робоча область (телефон і планшет): колонки — одна під одною.
+   Умова — ширина .wf-main, а не вікна: поруч стоять сайдбар і навігатор сайту */
+@container wf-main (max-width: 640px) {
+  .wf-cols, .wf-cols--even { grid-template-columns: minmax(0, 1fr); }
+  .wf-work { grid-template-columns: minmax(0, 1fr); }
+  .wf-mainbox, .wf-zone, .wf-field { min-width: 0; }
+  .wf-field { grid-template-columns: minmax(0, 1fr); }
+  .wf-main .wf-skeleton { max-width: 100%; }
+  .wf-steps li { white-space: normal; }
+  .wf-main .cx-calc { display: block; max-width: 100%; overflow-x: auto; } /* таблиця з 5 колонками гортається вбік */
+  .cx-skeletons { grid-template-columns: minmax(0, 1fr); }
+  .wf-page-head { grid-template-columns: minmax(0, 1fr); }
+  .wf-page-head > .wf-page-info, .wf-page-head > .wf-period { grid-column: 1; grid-row: auto; text-align: left; }
+  .wf-pair { grid-template-columns: minmax(0, 1fr); } /* поля пари стоять одне під одним */
   .wf-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "bal bal" "prev prev" "day night"; }
+  .wf-hist__tile { min-width: 0; }
+  .wf-hist__tile > *, .wf-hist__tile > * > time, .wf-hist__month > footer > * { white-space: normal; }
 }
 /* Кнопка «Додати адресу» під списком адрес у меню перемикача */
 .wf-menu__add { margin: 4px 0; justify-content: center; width: 100%; box-sizing: border-box; }
@@ -455,13 +482,8 @@ a.wf-switcher { color: inherit; text-decoration: none; }
 
 /* Головна зона над бенто — така сама плитка: сірий фон, без рамки */
 
-/* Плейсхолдер лого перед назвою продукту */
+/* Відступ між знаком і назвою продукту */
 .wf-product { gap: 8px; }
-.wf-logo {
-  flex: none; display: grid; place-items: center; width: 32px; height: 32px;
-  border: 1px dashed var(--wf-line-strong); border-radius: 8px; background: var(--wf-zone);
-  font-size: 9px; font-weight: 400; color: var(--wf-muted); text-transform: uppercase; letter-spacing: .02em;
-}
 /* Рядок адреси в меню: сама адреса (перемикає) + окрема іконка редагування праворуч */
 .wf-menu__row { display: flex; align-items: center; gap: 2px; border-radius: var(--wf-radius); }
 .wf-menu__row > .wf-menu__item { flex: 1; min-width: 0; }
@@ -621,3 +643,51 @@ a.wf-switcher { color: inherit; text-decoration: none; }
 .wf-days h3 { margin: 0; font-size: 14px; font-weight: 600; }
 .wf-days p { margin: 2px 0 0; font-size: 13px; color: var(--wf-muted); font-variant-numeric: tabular-nums; }
 .wf-days .wf-day { margin: 0; }
+
+/* ── Рамка в стилі «Вечірнє вікно» (урок 6) ──
+   Рамка .device, смуга браузера, поля і проміжки сітки сторінки. Їх бере кожен екран, з кітом і без нього.
+   Компонентів тут немає: вони в design-system/components/ (підключає design-system/index.css). Значення — токени з design-system/tokens.css. */
+/* Рамка продукту. Поза рамкою — сірий сайт, як раніше */
+.device {
+  border: 0;
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--fs-md);
+  line-height: var(--lh-text);
+  box-shadow: var(--shadow-float);
+  background: var(--page-grain), var(--page-mesh), var(--color-page) url("../concept/img/bg-blur.jpg") 50% 40% / cover no-repeat;
+  overflow: clip;
+}
+.device ::selection { background: var(--color-action); color: var(--color-on-lamp); }
+.device :focus-visible { outline: var(--focus-ring) solid var(--color-focus); outline-offset: var(--focus-ring); } /* кут рамки = кут елемента */
+.device a { text-underline-offset: var(--focus-ring); }
+
+/* Смуга браузера і поле адреси */
+.device::before {
+  border-bottom: var(--border-hair) solid var(--color-line);
+  background: radial-gradient(circle, var(--color-line-strong) 5px, transparent 5.5px) 10px 50% / 14px 14px no-repeat,
+    radial-gradient(circle, var(--color-line-strong) 5px, transparent 5.5px) 28px 50% / 14px 14px no-repeat,
+    radial-gradient(circle, var(--color-line-strong) 5px, transparent 5.5px) 46px 50% / 14px 14px no-repeat,
+    var(--color-glass);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  background-color: var(--color-glass);
+  border-bottom-color: var(--color-glass-edge);
+}
+.device::after {
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  background: var(--color-quiet);
+}
+/* Межа лівої панелі — скло */
+.wf-sidebar { border-right-color: var(--color-glass-edge); }
+/* Сітка сторінки: поля робочої області 16 px, проміжки 12 px. Довідка — контейнер для вузьких бенто */
+.wf-main { padding: var(--space-4); gap: var(--space-4); }
+.wf-layout, .wf-work, .wf-context { gap: var(--space-3); }
+.wf-main { container: wf-main / inline-size; }
+.wf-context { container-type: inline-size; }
+/* Примітка під рамкою — частина сірого сайту, не продукту */
+.wf-note { border-radius: var(--radius-md); }

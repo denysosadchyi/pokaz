@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Велике число» · design-system/docs/hero.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Велике число · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Велике число</h1>
+<p class="lead">Найбільший текст зони: сума, час або адреса. Поруч може стояти мітка статусу.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-hero, .wf-big</code>. Стиль: <a href="../components/hero.css"><code>components/hero.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p class="wf-hero"><span class="wf-big">18:00–22:00<span class="wf-unit">сьогодні</span></span> <span class="wf-status">заплановано</span></p></section></div></div></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-big"><b>Значення</b> Fixel Display, табличні цифри.</li>
+<li data-part=".wf-unit"><b>Одиниця</b> Менша за число: «₴» або «сьогодні».</li>
+<li data-part=".wf-status"><b>Мітка</b> Компонент <a href="status.html">«Мітка статусу»</a>.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмірів два: базовий і <code>.wf-hero--sum</code> для суми на <code>bill</code>.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Сума, <code>.wf-hero--sum</code> · <code>bill</code></figcaption>
+<div class="stage device stage--bill">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--sheet" data-bare="one"><p class="wf-hero wf-hero--sum"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">до сплати</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Сума після подачі · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-cols wf-cols--even cx-accepted" data-bare="one"><article data-bare="one"><p class="wf-hero"><span class="wf-big">1 185,84<span class="wf-unit">₴</span></span> <span class="wf-status">орієнтовна</span></p></article></div></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Час · <code>outages</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p class="wf-hero"><span class="wf-big">18:00–22:00<span class="wf-unit">сьогодні</span></span> <span class="wf-status">заплановано</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Адреса · <code>add-account-success</code></figcaption>
+<div class="stage device stage--add-account">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary wf-zone--state" data-bare="one" role="status"><p class="wf-hero"><span class="wf-big">вул. Липова, 14, кв. 27</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption><code>dd.wf-big</code> у списку · <code>reading-success</code></figcaption>
+<div class="stage device stage--reading">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one" role="status"><div class="wf-cols wf-cols--even cx-accepted" data-bare="one"><article data-bare="one"><dl class="wf-dl" data-bare="">
+<dd class="wf-big">12 702<span class="wf-unit">кВт·год</span></dd>
+<dd class="wf-big">5 341<span class="wf-unit">кВт·год</span></dd>
+</dl></article></div></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Своїх станів взаємодії немає. Число показує суму або термін.</p>
+<p>Дію з сумою має <a href="button-primary.html">«Головна кнопка»</a>.</p>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Велике число відповідає на головне питання екрана: скільки платити, коли не буде світла. На екрані воно одне. Під ним стоїть пояснення: звідки сума (<a class="job-ref" href="../../personas.html#job-r3">R3</a>).</p>
+<p>Сума завжди в українському форматі: «1 185,84 ₴».</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Одне значення з одиницею і станом.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><p class="wf-hero"><span class="wf-big">18:00–22:00<span class="wf-unit">сьогодні</span></span> <span class="wf-status">заплановано</span></p></section></div></div></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Три великі числа поруч: головного немає. Для рівних значень візьміть компонент <a href="tile.html">«Плитка з числом»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><p class="wf-hero"><span class="wf-big">959,04<span class="wf-unit">₴</span></span></p><p class="wf-hero"><span class="wf-big">226,80<span class="wf-unit">₴</span></span></p><p class="wf-hero"><span class="wf-big">0,00<span class="wf-unit">₴</span></span></p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Велике число</th><td>Одне значення на екран.</td></tr>
+<tr><th scope="row"><a href="tile.html">Плитка з числом</a></th><td>Кілька рівних значень, кожне з назвою.</td></tr>
+<tr><th scope="row"><a href="dl.html">Список визначень</a></th><td>Пари «назва — значення» для звірки.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="icon-button.html">Кнопка-іконка</a> · Наступний: <a href="day.html">Шкала доби</a></p>
+</div>
+</body>
+</html>

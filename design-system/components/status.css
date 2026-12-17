@@ -1,0 +1,23 @@
+/* Мітка статусу · design-system/components/status.css
+   .wf-status, .wf-status--ok.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+/* Статус-пілюля: нейтральна; «прийнято» — тихий зелений (стан, а не декор) */
+.wf-status {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-wait-bg);
+  color: var(--color-wait-text);
+  font-size: var(--fs-xs);
+  font-weight: var(--weight-medium);
+}
+.wf-status--ok, .wf-tile h2 .wf-status--ok { background: var(--color-success-bg); color: var(--color-success-text); }
+.wf-tile h2 .wf-status { font-weight: var(--weight-medium); }
+/* Оптичний центр тексту в пігулках. Висота рядка 1, тож текст займає рівно кегль.
+   У Fixel гліфи сидять трохи нижче центру кегля, тому знизу на 1 px більше відступу. Висота пігулок майже та сама */
+.wf-status { display: inline-flex; align-items: center; line-height: 1; padding: var(--optical-5) var(--space-3) var(--optical-6); }
+/* Оптичний центр — виправлення. Метрики Fixel Text: при висоті рядка 1 центр великих літер на 0,5 % кегля нижче центру рядка,
+   але браузер ставить текст на ~1 px вище. Тому текст іде вниз: зверху відступ більший, ніж знизу */
+.wf-status { padding-top: var(--optical-6); padding-bottom: var(--optical-5); }
+/* Пігулка статусу має малі літери. Оптичний центр — середина малої літери, а не великої. Заміри пікселів дали зсув −.06em */
+.wf-main .wf-status { line-height: 1; padding-top: calc(var(--optical-6) - var(--optical-em-6)); padding-bottom: calc(var(--optical-6) + var(--optical-em-6)); }

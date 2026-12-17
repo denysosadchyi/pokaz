@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  Вітрина кіта · «Кнопка в плитці» · design-system/docs/tile-button.html.
+  Приклади — жива розмітка екранів. Стиль дає ../index.css, тож правку кіта видно тут одразу.
+  Приклади мають локальні шляхи до зображень, href="#" і унікальні id.
+-->
+<html lang="uk" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кнопка в плитці · Показ</title>
+  <link rel="stylesheet" href="../../_nav/nav.css?v=202612172100">
+  <script src="../../_nav/tree.js?v=202612172100"></script>
+  <script src="../../_nav/nav.js?v=202612172100" defer></script>
+  <link rel="stylesheet" href="../../wireframes/_frame.css">
+  <link rel="stylesheet" href="../../concept/fonts/fixel.css">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <script src="../../wireframes/_digits.js" defer></script>
+  <script src="docs.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="doc" role="main">
+<h1>Кнопка в плитці</h1>
+<p class="lead">Вторинна кнопка малого розміру всередині плитки або довідкової зони. Базовий клас — <code>.wf-button</code>.</p>
+<p>Рівень: <a href="index.html#atomy">атом</a>. Код: <code>.wf-tile__btn</code>. Стиль: <a href="../components/tile-button.css"><code>components/tile-button.css</code></a>. Реєстр: <a href="../inventory.md">inventory.md</a>. Усі компоненти: <a href="index.html">вітрина</a>.</p>
+<section aria-labelledby="anatomiia">
+<h2 id="anatomiia">Анатомія</h2>
+<div class="anat">
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+<ol class="parts">
+<li data-part=".wf-tile__btn"><b>Кнопка</b> Стоїть у тій самій плитці, що й число.</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="varianty">
+<h2 id="varianty">Варіанти і розміри</h2>
+<p>Розмір один. Вміст — текст або іконка з текстом.</p>
+<div class="exs">
+<figure class="ex">
+<figcaption>Текст у плитці · <code>month</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Текст у довідковій зоні · <code>history</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-zone wf-zone--ref" data-bare="one">
+<footer data-bare="">
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+<a class="wf-button wf-tile__btn" href="#">Подати показники</a>
+</footer>
+</section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Іконка і текст · <code>bill</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare="one"><a class="wf-button wf-tile__btn" href="#"><iconify-icon aria-hidden="true" icon="tabler:history"></iconify-icon>Історія</a></section></div></div></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="stany">
+<h2 id="stany">Стани взаємодії</h2>
+<p>Стани ті самі, що у <a href="button.html">«Вторинна кнопка»</a>. Сама плитка на курсор не реагує.</p>
+<div class="exs exs--states">
+<figure class="ex">
+<figcaption>Наживо: наведіть курсор, натисніть, пройдіть клавішею Tab</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Наведення · <code>:hover</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<a class="wf-button wf-tile__btn" data-force="hover" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Натиск · <code>:active</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<a class="wf-button wf-tile__btn" data-force="active" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Фокус з клавіатури · <code>:focus-visible</code></figcaption>
+<div inert class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<a class="wf-button wf-tile__btn" data-force="focus" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex">
+<figcaption>Вимкнено · <code>disabled</code></figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article class="wf-tile wf-tile--balance" data-bare="one">
+<a aria-disabled="true" class="wf-button wf-tile__btn">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+</div>
+</section>
+<section aria-labelledby="koly-vzhyvaty">
+<h2 id="koly-vzhyvaty">Коли вживати</h2>
+<p>Кнопка веде від числа до його екрана: від суми — до «Сплатити», від платежів — до «Історія». На <code>month</code> головна дія — подати показники, тому оплата має малу кнопку в плитці.</p>
+</section>
+<section aria-labelledby="pravylo">
+<h2 id="pravylo">Правило і антиправило</h2>
+<div class="exs">
+<figure class="ex ex--ok">
+<figcaption><b>Правило.</b> Кнопка стоїть поруч із сумою, до якої належить.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><aside class="wf-context" data-bare="one"><section class="wf-bento" data-bare="one"><article aria-labelledby="balance-52" class="wf-tile wf-tile--balance" data-bare="">
+<h2 id="balance-52"><iconify-icon aria-hidden="true" icon="tabler:wallet"></iconify-icon>До сплати за листопад</h2>
+<p class="wf-tile__value">1 185,84<span class="wf-unit">₴</span></p>
+<span class="wf-status">до сплати</span>
+<p class="wf-muted">Листопад — за показниками від 3 листопада.</p>
+<a class="wf-button wf-tile__btn" href="#">Сплатити</a>
+</article></section></aside></div>
+</div>
+</figure>
+<figure class="ex ex--no">
+<figcaption><b>Антиправило.</b> Головна дія екрана схована в малій кнопці. Візьміть компонент <a href="button-primary.html">«Головна кнопка»</a> у <a href="actions.html">«Рядок дій»</a>.</figcaption>
+<div class="stage device">
+<div class="wf-main" data-bare="one"><div class="wf-work" data-bare="one"><div class="wf-mainbox" data-bare="one"><section class="wf-zone wf-zone--primary" data-bare=""><h2>Залишилося 3 дні</h2><p data-bare="">Подайте показники до 5 листопада включно. <a class="wf-button wf-tile__btn" href="#">Подати показники</a></p></section></div></div></div>
+</div>
+</figure>
+</div>
+<h3>Межа з подібними</h3>
+<table>
+<thead><tr><th scope="col">Компонент</th><th scope="col">Коли брати</th></tr></thead>
+<tbody>
+<tr><th scope="row">Кнопка в плитці</th><td>Належить числу в плитці.</td></tr>
+<tr><th scope="row"><a href="button.html">Вторинна кнопка</a></th><td>Належить усій зоні, стоїть у рядку дій.</td></tr>
+<tr><th scope="row"><a href="button-primary.html">Головна кнопка</a></th><td>Належить екрану.</td></tr>
+</tbody>
+</table>
+</section>
+<p class="pager">Попередній: <a href="button.html">Вторинна кнопка</a> · Наступний: <a href="icon-button.html">Кнопка-іконка</a></p>
+</div>
+</body>
+</html>

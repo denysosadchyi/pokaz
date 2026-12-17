@@ -1,0 +1,28 @@
+/* Поле · design-system/components/field.css
+   .wf-field: мітка, поле вводу, підказка.
+   Колір — лише semantic-ролі з tokens.css. Геометрія — primitive з tokens.css. */
+
+.wf-mainbox .wf-field { gap: var(--space-2); }
+.wf-mainbox .wf-field > label, .wf-mainbox .wf-field > span {
+  font-size: var(--fs-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+.wf-mainbox .wf-field input {
+  min-height: var(--control-h);
+  padding: 0 var(--space-4);
+  border: var(--border-control) solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-field);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+}
+.wf-mainbox .wf-field input:hover { border-color: var(--color-text-muted); }
+.wf-mainbox .wf-field input:focus-visible { border-color: var(--color-focus); outline-offset: 0; border-radius: var(--radius-md); }
+.wf-mainbox .wf-field small { margin: 0; font-size: var(--fs-xs); color: var(--color-text-muted); }
+/* Поле з помилкою: межа і підказка кольору троянди, без червоного фону (voice.md).
+   Поле показників .cx-mfield має свій вигляд помилки: one-off.css, шар «Подати показники» */
+.wf-mainbox .wf-field:not(.cx-mfield)[aria-invalid="true"] input { border-width: var(--border-control); border-color: var(--color-error-text); }
+.wf-mainbox .wf-field:not(.cx-mfield)[aria-invalid="true"] small { color: var(--color-error-text); font-weight: var(--weight-medium); }

@@ -20,7 +20,7 @@
 - **Ключова задача:** внести показники вручну або за фото і знати суму.
 - **Модель:** кабінет одного постачальника. Він має багато об'єктів і багато людей з ролями: власник, учасник, спостерігач.
 - **Платформа:** десктопний веб, далі адаптив до телефона.
-- **Стек прототипу:** React + Vite + TypeScript, дані на моках.
+- **Стек прототипу за брифом** — React, Vite і TypeScript. Поточні [екрани](wireframes/) написано на HTML, CSS і JavaScript.
 
 Повний бриф: [CLAUDE.md](CLAUDE.md).
 
@@ -40,9 +40,9 @@
 | [concept.md](concept.md) | Смак дизайнера, атрибути, шість напрямів, вибір напряму 2 «Вечірнє вікно», критика, порівняння екранів, таблиця дефектів |
 | [concept/directions.html](concept/directions.html) · [на сайті](https://denysosadchyi.github.io/pokaz/concept/directions.html) | Шість напрямів стилю: постери в двох темах і макети Codex |
 | [concept.html](concept.html) · [на сайті](https://denysosadchyi.github.io/pokaz/concept.html) | Стенд стилю: колір, шрифти, форма, фото, іконки, три компоненти, контраст, дефекти |
-| [concept/tokens.css](concept/tokens.css) | Токени стилю (світла тема) — єдине джерело значень |
+| [design-system/tokens.css](design-system/tokens.css) | Токени стилю (світла тема) — єдине джерело значень |
 | [concept/contrast.md](concept/contrast.md) | Таблиця контрасту WCAG AA; її пише `node tools/contrast.mjs` |
-| [wireframes/_concept.css](wireframes/_concept.css) | Шкіра стилю для екранів `month*` і `outages*` |
+| [design-system/index.css](design-system/index.css) | Дизайн-система: токени і компоненти. Її підключає кожен екран |
 
 ## Артефакти
 
